@@ -1,0 +1,118 @@
+B|Honda|motosiklet|modeller
+M|CBR
+M|CB
+M|Africa Twin
+M|Forza
+M|PCX
+M|Activa
+M|SH
+M|NC750X
+B|Yamaha|motosiklet|modeller
+M|YZF-R
+M|MT
+M|Tracer
+M|Tenere
+M|XMAX
+M|NMAX
+M|Tricity
+M|Fazer
+B|Kawasaki|motosiklet|modeller
+M|Ninja
+M|Z
+M|Versys
+M|Vulcan
+M|KLX
+M|KX
+B|Suzuki|motosiklet|modeller
+M|GSX-R
+M|GSX-S
+M|V-Strom
+M|Burgman
+M|Hayabusa
+M|DR-Z
+B|KTM|motosiklet|modeller
+M|Duke
+M|RC
+M|Adventure
+M|EXC
+M|SX
+B|BMW Motorrad|motosiklet|modeller
+M|R 1250 GS
+M|R 1300 GS
+M|S 1000 RR
+M|F 850 GS
+M|F 900 R
+M|C 400
+M|G 310 R
+B|Ducati|motosiklet|modeller
+M|Panigale
+M|Monster
+M|Multistrada
+M|Scrambler
+M|Diavel
+M|Streetfighter
+B|Triumph|motosiklet|modeller
+M|Street Triple
+M|Speed Triple
+M|Tiger
+M|Bonneville
+M|Trident
+M|Rocket 3
+B|Harley-Davidson|motosiklet|modeller
+M|Sportster
+M|Street Glide
+M|Fat Boy
+M|Road King
+M|Pan America
+B|Vespa|motosiklet|modeller
+M|Primavera
+M|Sprint
+M|GTS
+M|LX
+B|Piaggio|motosiklet|modeller
+M|Medley
+M|Liberty
+M|Beverly
+M|MP3
+B|Aprilia|motosiklet|modeller
+M|RSV4
+M|Tuono
+M|RS 660
+M|SR GT
+M|Tuareg 660
+B|Bajaj|motosiklet|modeller
+M|Pulsar
+M|Dominar
+M|Avenger
+B|TVS|motosiklet|modeller
+M|Apache
+M|Ntorq
+M|Jupiter
+B|CF Moto|motosiklet|modeller
+M|450 SR
+M|650 MT
+M|800 MT
+M|Papio
+B|Royal Enfield|motosiklet|modeller
+M|Classic 350
+M|Himalayan
+M|Interceptor 650
+M|Continental GT 650
+M|Meteor
+B|Benelli|motosiklet|modeller
+M|TRK 502
+M|Leoncino
+M|Imperiale 400
+M|TNT
+B|RKS|motosiklet|modeller
+M|Bold
+M|Sport
+M|Thunder
+B|Mondial|motosiklet|modeller
+M|Drift
+M|Hipster
+M|Flash
+B|Kuba|motosiklet|modeller
+M|Blueshark
+M|Cityline
+M|Dragon

@@ -14,7 +14,7 @@ type NumKey = 'yilMin' | 'yilMax' | 'fiyatMin' | 'fiyatMax' | 'kmMin' | 'kmMax' 
 type ListKey = 'yakit' | 'vites' | 'kasa' | 'cekis' | 'renk' | 'hasar'
 type BoolKey = 'ilkSahibi' | 'garanti' | 'servis' | 'takas' | 'kredi' | 'onecikan'
 export interface Filters {
-  q: string; kategori: string; marka: string; model: string; nesil: string; paket: string
+  q: string; kategori: string; marka: string; model: string; nesil: string; surum: string; paket: string
   il: string; ilce: string; tarih: number; turbo: '' | '1' | '0'; silindir: number[]; sirala: Sort
   yilMin?: number; yilMax?: number; fiyatMin?: number; fiyatMax?: number; kmMin?: number; kmMax?: number
   ccMin?: number; ccMax?: number; hpMin?: number; hpMax?: number
@@ -23,14 +23,14 @@ export interface Filters {
 }
 
 export const emptyFilters: Filters = {
-  q: '', kategori: '', marka: '', model: '', nesil: '', paket: '', il: '', ilce: '', tarih: 0, turbo: '', silindir: [], sirala: 'newest',
+  q: '', kategori: '', marka: '', model: '', nesil: '', surum: '', paket: '', il: '', ilce: '', tarih: 0, turbo: '', silindir: [], sirala: 'newest',
   yakit: [], vites: [], kasa: [], cekis: [], renk: [], hasar: [],
   ilkSahibi: false, garanti: false, servis: false, takas: false, kredi: false, onecikan: false,
 }
 const nums: NumKey[] = ['yilMin', 'yilMax', 'fiyatMin', 'fiyatMax', 'kmMin', 'kmMax', 'ccMin', 'ccMax', 'hpMin', 'hpMax']
 const lists: ListKey[] = ['yakit', 'vites', 'kasa', 'cekis', 'renk', 'hasar']
 const bools: BoolKey[] = ['ilkSahibi', 'garanti', 'servis', 'takas', 'kredi', 'onecikan']
-const strs = ['q', 'kategori', 'marka', 'model', 'nesil', 'paket', 'il', 'ilce'] as const
+const strs = ['q', 'kategori', 'marka', 'model', 'nesil', 'surum', 'paket', 'il', 'ilce'] as const
 
 export function parseFilters(sp: URLSearchParams): Filters {
   const f: Filters = { ...emptyFilters, silindir: [], yakit: [], vites: [], kasa: [], cekis: [], renk: [], hasar: [] }
@@ -62,6 +62,7 @@ export function toParams(f: Filters): URLSearchParams {
 /** Sunucu sorgusu için tek bir eşitlik filtresi: en derin seçili düzey (kimlikler benzersiz olduğundan üst düzeyler zaten kapsanır). */
 export function scopeOf(f: Filters): Scope | null {
   if (f.paket) return { field: 'packageId', id: f.paket }
+  if (f.surum) return { field: 'variantId', id: f.surum }
   if (f.nesil) return { field: 'generationId', id: f.nesil }
   if (f.model) return { field: 'modelId', id: f.model }
   if (f.marka) return { field: 'brandId', id: f.marka }
@@ -88,7 +89,7 @@ export function applyFilters(list: Vehicle[], f: Filters, now = Date.now()): Veh
   const out = list.filter((v) =>
     (!t || `${v.brand} ${v.model} ${v.generation ?? ''} ${v.package ?? ''} ${v.title}`.toLocaleLowerCase('tr').includes(t)) &&
     (!f.kategori || v.categoryId === f.kategori) && (!f.marka || v.brandId === f.marka) && (!f.model || v.modelId === f.model) &&
-    (!f.nesil || v.generationId === f.nesil) && (!f.paket || v.packageId === f.paket) &&
+    (!f.nesil || v.generationId === f.nesil) && (!f.surum || v.variantId === f.surum) && (!f.paket || v.packageId === f.paket) &&
     inRange(v.year, f.yilMin, f.yilMax) && inRange(v.price, f.fiyatMin, f.fiyatMax) && inRange(v.mileage, f.kmMin, f.kmMax) &&
     inRange(v.engineCc, f.ccMin, f.ccMax) && inRange(v.enginePowerHp, f.hpMin, f.hpMax) &&
     (!f.yakit.length || f.yakit.includes(v.fuel)) && (!f.vites.length || f.vites.includes(v.transmission)) &&
@@ -111,13 +112,14 @@ export const activeCount = (f: Filters) => { const p = toParams(f); p.delete('si
 
 const fmt = (n: number) => n.toLocaleString('tr-TR')
 export interface Badge { key: string; label: string; clear: Partial<Filters> }
-export function badges(f: Filters, nameOf: (kind: 'kategori' | 'marka' | 'model' | 'nesil' | 'paket', id: string) => string): Badge[] {
+export function badges(f: Filters, nameOf: (kind: 'kategori' | 'marka' | 'model' | 'nesil' | 'surum' | 'paket', id: string) => string): Badge[] {
   const b: Badge[] = []
   if (f.q) b.push({ key: 'q', label: `“${f.q}”`, clear: { q: '' } })
-  if (f.kategori) b.push({ key: 'kategori', label: nameOf('kategori', f.kategori), clear: { kategori: '', marka: '', model: '', nesil: '', paket: '' } })
-  if (f.marka) b.push({ key: 'marka', label: nameOf('marka', f.marka), clear: { marka: '', model: '', nesil: '', paket: '' } })
-  if (f.model) b.push({ key: 'model', label: nameOf('model', f.model), clear: { model: '', nesil: '', paket: '' } })
-  if (f.nesil) b.push({ key: 'nesil', label: nameOf('nesil', f.nesil), clear: { nesil: '', paket: '' } })
+  if (f.kategori) b.push({ key: 'kategori', label: nameOf('kategori', f.kategori), clear: { kategori: '', marka: '', model: '', nesil: '', surum: '', paket: '' } })
+  if (f.marka) b.push({ key: 'marka', label: nameOf('marka', f.marka), clear: { marka: '', model: '', nesil: '', surum: '', paket: '' } })
+  if (f.model) b.push({ key: 'model', label: nameOf('model', f.model), clear: { model: '', nesil: '', surum: '', paket: '' } })
+  if (f.nesil) b.push({ key: 'nesil', label: nameOf('nesil', f.nesil), clear: { nesil: '', surum: '', paket: '' } })
+  if (f.surum) b.push({ key: 'surum', label: nameOf('surum', f.surum), clear: { surum: '', paket: '' } })
   if (f.paket) b.push({ key: 'paket', label: nameOf('paket', f.paket), clear: { paket: '' } })
   const range = (key: string, label: string, a: NumKey, z: NumKey, unit = '', plain = false) => {
     const fmt = (n: number) => (plain ? String(n) : n.toLocaleString('tr-TR'))

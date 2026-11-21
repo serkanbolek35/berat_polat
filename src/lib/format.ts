@@ -13,7 +13,7 @@ export const formatDate = (t?: Timestamp) =>
 
 const tr: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', İ: 'i' }
 export const slugify = (s: string) =>
-  s.replace(/[çğıöşüİ]/g, (c) => tr[c]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  s.replace(/[çğıöşüİ]/g, (c) => tr[c]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 // SEO uyumlu adres: /arac/bmw-320i-sport-line-<firestoreId>
 export const vehiclePath = (v: Pick<Vehicle, 'id' | 'title'>) => `/arac/${slugify(v.title)}-${v.id}`

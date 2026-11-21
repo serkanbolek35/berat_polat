@@ -1,0 +1,366 @@
+B|BMW|otomobil,suv,elektrikli-araclar|derin
+M|1 Serisi
+G|E81|2007|2012|Hatchback 3 kapı
+G|E82|2007|2013|Coupe
+G|E87|2004|2013|Hatchback 5 kapı
+G|E88|2008|2013|Cabrio
+G|F20|2011|2019|Hatchback 5 kapı
+G|F21|2012|2019|Hatchback 3 kapı
+G|F40|2019|2024|Hatchback
+G|F70|2024|-|Hatchback
+V|116i|B|E81,E87,F20,F21
+V|118i|B|E81,E82,E87,E88,F20,F21,F40
+V|120i|B|E81,E82,E87,E88,F20,F21,F40
+V|125i|B|E82,E88,F20,F21
+V|130i|B|E81,E87
+V|135i|B|E82,E88
+V|M135i;M140i|B|F20,F21
+V|M135i|B|F40
+V|116d;118d;120d|D|E81,E87,F20,F21,F40
+V|120d|D|E82,E88
+V|123d|D|E81,E82,E87,E88
+P|Sport Line;M Sport|F20,F21,F40|-|-
+P|Urban Line|F20,F21|-|-
+P|EfficientDynamics|F20,F21|-|-
+M|2 Serisi
+G|F22|2014|2021|Coupe
+G|F23|2014|2021|Cabrio
+G|F44|2019|2025|Gran Coupe
+G|F45|2014|2021|Active Tourer
+G|F46|2015|2021|Gran Tourer
+G|G42|2021|-|Coupe
+G|U06|2021|-|Active Tourer
+G|F74|2025|-|Gran Coupe
+V|218i;220i;228i;230i;M235i;M240i|B|F22,F23
+V|218d;220d;225d|D|F22,F23
+V|218i;220i;M235i xDrive|B|F44
+V|216d;218d;220d|D|F44,F45,F46
+V|218i;220i;225i|B|F45
+V|218i;220i|B|F46
+V|225xe|P|F45,F46
+V|218i;220i;230i;M240i xDrive|B|G42
+V|220d|D|G42
+V|218i;220i|B|U06
+V|218d;220d|D|U06
+V|225e xDrive|P|U06
+P|Sport Line;M Sport|F22,F23,F44,G42|-|-
+P|Luxury Line;Modern Line|F22,F23|-|-
+M|3 Serisi
+G|E21|1975|1983|Sedan
+G|E30|1982|1994|Sedan
+G|E36|1990|2000|Sedan
+G|E46|1998|2006|Sedan
+G|E90|2004|2011|Sedan
+G|E91|2005|2012|Touring
+G|E92|2005|2013|Coupe
+G|E93|2007|2013|Cabrio
+G|F30|2011|2019|Sedan
+G|F31|2012|2019|Touring
+G|F34|2013|2020|Gran Turismo
+G|F35|2012|2019|Sedan (uzun akslı)
+G|G20|2018|-|Sedan
+G|G21|2019|-|Touring
+G|G28|2020|-|Sedan (uzun akslı)
+G|G80|2020|-|Sedan (M3)
+V|315;316;318i;320;320i;323i|B|E21
+V|316i;318i;320i;325i|B|E30
+V|324d|D|E30
+V|316i;318i;320i;323i;325i;328i|B|E36
+V|318tds;325tds|D|E36
+V|316i;318i;320i;323i;325i;328i;330i|B|E46
+V|318d;320d;330d|D|E46
+V|316i;318i;320i;323i;325i;328i;330i;335i|B|E90
+V|316d;318d;320d;325d;330d;335d|D|E90
+V|318i;320i;325i;330i;335i|B|E91
+V|318d;320d;325d;330d|D|E91
+V|320i;325i;328i;330i;335i|B|E92
+V|320d;325d;330d;335d|D|E92
+V|320i;325i;328i;335i|B|E93
+V|320d;325d|D|E93
+V|316i;318i;320i;328i;330i;335i;340i|B|F30,F31
+V|316d;318d;320d;325d;330d;335d|D|F30,F31
+V|330e|P|F30
+V|320i;328i;335i;340i|B|F34
+V|318d;320d;325d;330d;335d|D|F34
+V|318i;320i;330i;M340i|B|G20,G21
+V|330e|P|G20,G21
+V|318d;320d;330d;M340d|D|G20,G21
+V|M3;M3 Competition|B|G80
+P|Sport Line;Modern Line;Luxury Line;M Sport|F30,F31,F34|-|-
+P|EfficientDynamics|E90,F30|-|-
+P|Sport Line;Luxury Line;M Sport|G20,G21|-|-
+P|M Sport|E90,E91,E92,E93|-|-
+M|4 Serisi
+G|F32|2013|2020|Coupe
+G|F33|2013|2020|Cabrio
+G|F36|2014|2021|Gran Coupe
+G|G22|2020|-|Coupe
+G|G23|2020|-|Cabrio
+G|G26|2021|-|Gran Coupe
+G|G82|2020|-|Coupe (M4)
+G|G83|2021|-|Cabrio (M4)
+V|418i;420i;428i;430i;435i;440i|B|F32,F33,F36
+V|418d;420d;425d;430d;435d|D|F32,F33,F36
+V|420i;430i;M440i|B|G22,G23,G26
+V|420d;430d;M440d|D|G22,G23,G26
+V|M4;M4 Competition|B|G82,G83
+V|M4 CS;M4 CSL|B|G82
+P|Sport Line;Modern Line;Luxury Line;M Sport|F32,F33,F36|-|-
+P|Sport Line;M Sport|G22,G23,G26|-|-
+M|5 Serisi
+G|E12|1972|1981|Sedan
+G|E28|1981|1988|Sedan
+G|E34|1988|1996|Sedan
+G|E39|1995|2003|Sedan
+G|E60|2003|2010|Sedan
+G|E61|2004|2010|Touring
+G|F07|2009|2017|Gran Turismo
+G|F10|2009|2016|Sedan
+G|F11|2010|2017|Touring
+G|G30|2016|2023|Sedan
+G|G31|2017|2024|Touring
+G|G38|2017|2023|Sedan (uzun akslı)
+G|G60|2023|-|Sedan
+G|G61|2024|-|Touring
+V|518;520;520i;525;528;528i|B|E12
+V|518;518i;520i;525i;528i;535i;M535i|B|E28
+V|524td|D|E28
+V|518i;520i;525i;530i;535i;540i|B|E34
+V|525tds|D|E34
+V|520i;523i;525i;528i;530i;540i|B|E39
+V|520d;525d;530d|D|E39
+V|520i;523i;525i;530i;535i;540i;545i;550i|B|E60
+V|520d;525d;530d;535d|D|E60
+V|520i;525i;530i|B|E61
+V|520d;525d;530d;535d|D|E61
+V|528i;535i;550i|B|F07
+V|520d;530d;535d|D|F07
+V|520i;523i;528i;530i;535i;550i|B|F10,F11
+V|518d;520d;525d;530d;535d;520d xDrive;525d xDrive;530d xDrive|D|F10,F11
+V|520i;530i;540i;M550i xDrive|B|G30,G31
+V|518d;520d;525d;530d;540d;520d xDrive;530d xDrive|D|G30,G31
+V|530e|P|G30,G31
+V|520i;530i;540i xDrive|B|G60,G61
+V|520d|D|G60,G61
+V|530e;550e xDrive|P|G60,G61
+P|Modern Line;Luxury Line;M Sport|F10,F11|2013|2016||v|BMW Group basın bilgisi (F10 LCI, 2013-2014): Modern Line, Luxury Line, M Sport paketleri
+P|Standart;Comfort;Premium|F10|-|-|TR|v|arabam.com ilan paket sınıflandırması (BMW 5 Serisi F10)
+P|Executive;Executive Plus;Executive M Sport;Executive Luxury Line|F10|-|-|TR||donanimhaber.com forum anlatımları; resmî liste ile doğrulanmalı
+P|Sport Line|F10,F11|-|-
+P|Sport Line;Modern Line;Luxury Line;M Sport|F07|-|-
+P|EfficientDynamics|F10|-|-
+P|Sport Line;Luxury Line;M Sport|G30,G31|-|-
+P|Luxury Line;M Sport|G60,G61|-|-
+M|6 Serisi
+G|E24|1976|1989|Coupe
+G|E63|2003|2010|Coupe
+G|E64|2004|2010|Cabrio
+G|F06|2011|2018|Gran Coupe
+G|F12|2011|2018|Cabrio
+G|F13|2011|2018|Coupe
+G|G32|2017|2023|Gran Turismo
+V|628CSi;630CS;633CSi;635CSi|B|E24
+V|630i;645Ci;650i|B|E63,E64
+V|640i;650i;640i xDrive;650i xDrive|B|F06,F12,F13
+V|640d|D|F06,F12,F13
+V|630i;640i xDrive|B|G32
+V|620d;630d;640d xDrive|D|G32
+M|7 Serisi
+G|E23|1977|1987|Sedan
+G|E32|1986|1994|Sedan
+G|E38|1994|2001|Sedan
+G|E65|2001|2008|Sedan
+G|E66|2001|2008|Sedan (uzun akslı)
+G|F01|2008|2015|Sedan
+G|F02|2008|2015|Sedan (uzun akslı)
+G|G11|2015|2022|Sedan
+G|G12|2015|2022|Sedan (uzun akslı)
+G|G70|2022|-|Sedan
+V|728;728i;730;732i;733i;735i|B|E23
+V|730i;735i;740i;750i|B|E32
+V|728i;735i;740i;750i|B|E38
+V|725tds;730d;740d|D|E38
+V|730i;735i;740i;745i;750i;760i|B|E65,E66
+V|730d;740d|D|E65,E66
+V|740i;750i;760i|B|F01,F02
+V|730d;740d|D|F01,F02
+V|730i;740i;750i xDrive;M760Li xDrive|B|G11,G12
+V|730d;740d xDrive|D|G11,G12
+V|740e|P|G11,G12
+V|740i;760i xDrive|B|G70
+V|740d xDrive|D|G70
+V|750e xDrive|P|G70
+M|M2
+G|F87|2015|2021|Coupe
+G|G87|2022|-|Coupe
+V|M2|B|F87,G87
+V|M2 Competition;M2 CS|B|F87
+M|M3
+G|E30 M3|1986|1991|Sedan
+G|E36 M3|1992|1999|Sedan
+G|E46 M3|2000|2006|Coupe
+G|E90/E92/E93|2007|2013|Sedan/Coupe/Cabrio
+G|F80|2014|2018|Sedan
+G|G80 M3|2020|-|Sedan
+G|G81|2022|-|Touring
+V|M3|B|*
+V|M3 Competition|B|F80,G80 M3,G81
+V|M3 CS|B|F80,G80 M3
+V|M3 CSL|B|E46 M3
+M|M4
+G|F82|2014|2020|Coupe
+G|F83|2014|2020|Cabrio
+G|G82 M4|2020|-|Coupe
+G|G83 M4|2021|-|Cabrio
+V|M4|B|*
+V|M4 Competition|B|*
+V|M4 CS|B|F82,G82 M4
+V|M4 CSL|B|G82 M4
+M|M5
+G|E28 M5|1985|1988|Sedan
+G|E34 M5|1988|1995|Sedan
+G|E39 M5|1998|2003|Sedan
+G|E60 M5|2005|2010|Sedan
+G|F10 M5|2011|2016|Sedan
+G|F90|2017|2023|Sedan
+G|G90|2024|-|Sedan
+V|M5|B|*
+V|M5 Competition|B|F10 M5,F90
+M|M6
+G|E24 M6|1983|1989|Coupe
+G|E63 M6|2005|2010|Coupe
+G|F12 M6|2012|2018|Coupe/Cabrio/Gran Coupe
+V|M6|B|*
+V|M6 Competition|B|F12 M6
+M|M8
+G|F91|2019|2025|Coupe
+G|F92|2019|2025|Cabrio
+G|F93|2020|2025|Gran Coupe
+V|M8;M8 Competition|B|*
+M|X1|suv
+G|E84|2009|2015|SUV
+G|F48|2015|2022|SUV
+G|U11|2022|-|SUV
+V|sDrive16d;sDrive18d;sDrive20d;xDrive20d;xDrive23d|D|E84
+V|sDrive18i;sDrive20i;xDrive20i;xDrive28i|B|E84
+V|sDrive16d;sDrive18d;xDrive18d;xDrive20d;xDrive25d|D|F48
+V|sDrive18i;sDrive20i;xDrive20i;xDrive25i|B|F48
+V|xDrive25e|P|F48
+V|sDrive18i;sDrive20i;xDrive23i|B|U11
+V|sDrive18d;xDrive20d|D|U11
+V|xDrive25e|P|U11
+P|xLine;M Sport;Sport Line|F48|-|-
+P|xLine;M Sport|U11|-|-
+M|X2|suv
+G|F39|2017|2023|SUV
+G|U10|2023|-|SUV
+V|sDrive16d;sDrive18d;xDrive20d|D|F39
+V|sDrive18i;sDrive20i;xDrive20i;xDrive25i|B|F39
+V|sDrive18i;sDrive20i|B|U10
+M|X3|suv
+G|E83|2003|2010|SUV
+G|F25|2010|2017|SUV
+G|G01|2017|2024|SUV
+G|G45|2024|-|SUV
+V|2.0i;2.5i;3.0i|B|E83
+V|2.0d;3.0d|D|E83
+V|xDrive20i;xDrive28i;xDrive35i|B|F25
+V|sDrive18d;sDrive20d;xDrive18d;xDrive20d;xDrive30d;xDrive35d|D|F25
+V|sDrive20i;xDrive20i;xDrive30i;M40i|B|G01
+V|xDrive30e|P|G01
+V|sDrive18d;xDrive20d;xDrive30d;M40d|D|G01
+P|xLine;M Sport|F25,G01|-|-
+P|M Sport;xLine|G45|-|-
+M|X4|suv
+G|F26|2014|2018|SUV Coupe
+G|G02|2018|2025|SUV Coupe
+V|xDrive20i;xDrive28i;xDrive35i|B|F26
+V|xDrive20d;xDrive30d;xDrive35d|D|F26
+V|xDrive20i;xDrive30i;M40i|B|G02
+V|xDrive20d;xDrive30d;M40d|D|G02
+M|X5|suv
+G|E53|1999|2006|SUV
+G|E70|2006|2013|SUV
+G|F15|2013|2018|SUV
+G|G05|2018|-|SUV
+V|3.0i;4.4i;4.6is;4.8is|B|E53
+V|3.0d|D|E53
+V|xDrive30i;xDrive35i;xDrive48i;xDrive50i|B|E70
+V|xDrive30d;xDrive35d;xDrive40d;M50d|D|E70
+V|xDrive35i;xDrive50i|B|F15
+V|sDrive25d;xDrive25d;xDrive30d;xDrive40d;M50d|D|F15
+V|xDrive40e|P|F15
+V|xDrive30i;xDrive40i;xDrive50i;M50i|B|G05
+V|xDrive25d;xDrive30d;xDrive40d;M50d|D|G05
+V|xDrive45e|P|G05
+P|xLine;M Sport|G05|-|-
+M|X6|suv
+G|E71|2008|2014|SUV Coupe
+G|F16|2014|2019|SUV Coupe
+G|G06|2019|-|SUV Coupe
+V|xDrive35i;xDrive50i|B|E71,F16
+V|xDrive30d;xDrive40d;M50d|D|E71,F16
+V|xDrive30i;xDrive40i;M50i|B|G06
+V|xDrive30d;xDrive40d;M50d|D|G06
+M|X7|suv
+G|G07|2018|-|SUV
+V|xDrive40i;xDrive50i;M60i xDrive|B|G07
+V|xDrive30d;xDrive40d;M50d|D|G07
+M|XM|suv
+G|G09|2022|-|SUV
+V|XM;XM Label Red|P|G09
+M|X3 M|suv
+G|F97|2019|2024|SUV
+V|X3 M;X3 M Competition|B|F97
+M|X4 M|suv
+G|F98|2019|2025|SUV Coupe
+V|X4 M;X4 M Competition|B|F98
+M|X5 M|suv
+G|E70 X5 M|2009|2013|SUV
+G|F85|2015|2018|SUV
+G|F95|2019|-|SUV
+V|X5 M|B|*
+V|X5 M Competition|B|F95
+M|X6 M|suv
+G|E71 X6 M|2009|2014|SUV Coupe
+G|F86|2015|2019|SUV Coupe
+G|F96|2019|-|SUV Coupe
+V|X6 M|B|*
+V|X6 M Competition|B|F96
+M|Z3
+G|E36/7|1995|2002|Roadster
+G|E36/8|1998|2002|Coupe
+V|1.9;2.0;2.2i;2.8;3.0i|B|*
+M|Z4
+G|E85|2002|2008|Roadster
+G|E86|2006|2008|Coupe
+G|E89|2009|2016|Roadster
+G|G29|2018|-|Roadster
+V|2.0i;2.2i;2.5i;3.0i;3.0si|B|E85
+V|3.0si|B|E86
+V|sDrive18i;sDrive20i;sDrive23i;sDrive28i;sDrive30i;sDrive35i;sDrive35is|B|E89
+V|sDrive20i;sDrive30i;M40i|B|G29
+M|Z8
+G|E52|1999|2003|Roadster
+V|Z8|B|E52
+M|i3|elektrikli-araclar
+G|I01|2013|2022|Hatchback
+V|i3;i3s|E|I01
+M|i4|elektrikli-araclar
+G|G26 i4|2021|-|Gran Coupe
+V|eDrive35;eDrive40;M50|E|G26 i4
+M|i5|elektrikli-araclar
+G|G60 i5|2023|-|Sedan
+V|eDrive40;M60 xDrive|E|G60 i5
+M|i7|elektrikli-araclar
+G|G70 i7|2022|-|Sedan
+V|eDrive50;xDrive60;M70 xDrive|E|G70 i7
+M|iX|elektrikli-araclar,suv
+G|I20|2021|-|SUV
+V|xDrive40;xDrive50;M60|E|I20
+M|iX3|elektrikli-araclar,suv
+G|G08|2020|-|SUV
+V|iX3|E|G08
+M|i8|otomobil
+G|I12|2014|2020|Coupe
+V|i8|P|I12

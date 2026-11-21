@@ -1,0 +1,629 @@
+B|Renault|otomobil,suv,elektrikli-araclar,kamyonet,minibus|kismi
+M|Clio
+GG|Clio I,1990,1998,Hatchback;Clio II,1998,2005,Hatchback;Clio III,2005,2012,Hatchback;Clio IV,2012,2019,Hatchback;Clio V,2019,2026,Hatchback;Clio VI,2026,-,Hatchback
+P|Joy;Touch;Icon|Clio IV|-|-
+P|Joy;Touch;Icon;Techno;RS Line;Esprit Alpine|Clio V|-|-
+M|Megane
+GG|Megane I,1995,2002,Hatchback;Megane II,2002,2009,Hatchback;Megane III,2008,2016,Hatchback;Megane IV,2016,2023,Hatchback;Megane E-Tech,2022,-,Elektrikli SUV
+P|Joy;Touch;Icon|Megane IV|-|-
+M|Symbol
+GG|Symbol I,1999,2008,Sedan;Symbol II,2008,2012,Sedan;Symbol III,2012,2020,Sedan
+M|Fluence
+GG|Fluence,2009,2016,Sedan
+M|Laguna
+GG|Laguna I,1993,2001,Hatchback;Laguna II,2001,2007,Hatchback;Laguna III,2007,2015,Hatchback
+M|Talisman
+GG|Talisman,2015,2022,Sedan
+M|Captur|suv
+GG|Captur I,2013,2019,SUV;Captur II,2019,-,SUV
+M|Kadjar|suv
+GG|Kadjar,2015,2022,SUV
+M|Austral|suv
+GG|Austral,2022,-,SUV
+M|Scenic
+GG|Scenic I,1996,2003,Minivan;Scenic II,2003,2009,Minivan;Scenic III,2009,2016,Minivan;Scenic IV,2016,2022,Minivan;Scenic E-Tech,2024,-,Elektrikli SUV
+M|Kangoo|kamyonet,minibus
+GG|Kangoo I,1997,2007,Van;Kangoo II,2007,2021,Van;Kangoo III,2021,-,Van
+M|Express|kamyonet
+GG|Express I,1985,1998,Van;Express II,2021,-,Van
+M|Master|kamyonet,minibus
+GG|Master I,1980,1997,Van;Master II,1997,2010,Van;Master III,2010,2024,Van;Master IV,2024,-,Van
+M|Trafic|kamyonet,minibus
+GG|Trafic I,1980,2001,Van;Trafic II,2001,2014,Van;Trafic III,2014,2024,Van
+M|Zoe|elektrikli-araclar
+GG|Zoe,2012,2024,Hatchback
+M|R5|elektrikli-araclar
+GG|R5 E-Tech,2024,-,Hatchback
+B|Fiat|otomobil,suv,kamyonet,minibus|kismi
+M|Egea
+GG|Egea (Tipo 356),2015,-,Sedan/Hatchback/SW
+P|Easy;Urban;Lounge;Cross|Egea (Tipo 356)|-|-
+M|Linea
+GG|Linea,2007,2018,Sedan
+M|Punto
+GG|Punto I,1993,1999,Hatchback;Punto II,1999,2005,Hatchback;Punto (199),2012,2018,Hatchback
+M|Grande Punto
+GG|Grande Punto,2005,2012,Hatchback
+M|Bravo
+GG|Bravo I,1995,2001,Hatchback;Bravo II,2007,2014,Hatchback
+M|Brava
+GG|Brava,1995,2001,Hatchback
+M|Albea
+GG|Albea,2002,2012,Sedan
+M|Siena
+GG|Siena,1996,2016,Sedan
+M|Tipo
+GG|Tipo (160),1988,1995,Hatchback
+M|500
+GG|500 (312),2007,2024,Hatchback;500e,2020,-,Elektrikli
+M|500X|suv
+GG|500X,2014,-,SUV
+M|Panda
+GG|Panda (141),1980,2003,Hatchback;Panda (169),2003,2012,Hatchback;Panda (319),2012,2024,Hatchback
+M|Doblo|kamyonet,minibus
+GG|Doblo (223),2000,2010,Minivan;Doblo (263),2010,2022,Minivan;Doblo (2022),2022,-,Minivan
+M|Fiorino|kamyonet
+GG|Fiorino (146),1988,2007,Van;Fiorino (225),2007,-,Van
+M|Ducato|kamyonet,minibus
+GG|Ducato (280),1981,1994,Van;Ducato (230),1994,2002,Van;Ducato (244),2002,2006,Van;Ducato (250),2006,2021,Van;Ducato (2021),2021,-,Van
+B|Ford|otomobil,suv,pick-up,kamyonet,minibus|kismi
+M|Fiesta
+GG|Fiesta Mk5,1995,2002,Hatchback;Fiesta Mk6,2002,2008,Hatchback;Fiesta Mk7,2008,2017,Hatchback;Fiesta Mk8,2017,2023,Hatchback
+P|Trend;Titanium;ST-Line;ST|Fiesta Mk8|-|-
+M|Focus
+GG|Focus Mk1,1998,2004,Hatchback;Focus Mk2,2004,2011,Hatchback;Focus Mk3,2010,2018,Hatchback;Focus Mk4,2018,2025,Hatchback
+P|Trend;Titanium;ST-Line;ST|Focus Mk3,Focus Mk4|-|-
+M|Mondeo
+GG|Mondeo Mk1-2,1993,2000,Sedan;Mondeo Mk3,2000,2007,Sedan;Mondeo Mk4,2007,2014,Sedan;Mondeo Mk5,2014,2022,Sedan
+M|Fusion
+GG|Fusion,2002,2012,Hatchback
+M|Puma|suv
+GG|Puma (2019),2019,-,SUV
+P|Titanium;ST-Line;ST;Vignale|Puma (2019)|-|-
+M|Kuga|suv
+GG|Kuga Mk1,2008,2012,SUV;Kuga Mk2,2012,2019,SUV;Kuga Mk3,2019,-,SUV
+P|Titanium;ST-Line;Vignale|Kuga Mk3|-|-
+M|Ecosport|suv
+GG|Ecosport,2013,2022,SUV
+M|Edge|suv
+GG|Edge,2015,-,SUV
+M|Mustang
+GG|Mustang S197,2005,2014,Coupe;Mustang S550,2015,2023,Coupe;Mustang S650,2023,-,Coupe
+M|Ranger|pick-up
+GG|Ranger T6,2011,2022,Pick-up;Ranger T6.2 (2022),2022,-,Pick-up
+M|Courier|kamyonet
+GG|Tourneo Courier,2014,-,Van
+M|Connect|kamyonet,minibus
+GG|Transit Connect,2002,2013,Van;Transit Connect (2013),2013,2022,Van;Transit Connect (2022),2022,-,Van
+M|Custom|kamyonet,minibus
+GG|Transit Custom,2012,2023,Van;Transit Custom (2023),2023,-,Van
+M|Transit|kamyonet,minibus
+GG|Transit Mk6,2000,2006,Van;Transit Mk7,2006,2013,Van;Transit Mk8,2013,-,Van
+B|Toyota|otomobil,suv,pick-up,arazi-araclari,kamyonet,minibus|kismi
+M|Corolla
+GG|Corolla E120,2000,2007,Sedan;Corolla E150,2007,2013,Sedan;Corolla E170,2013,2019,Sedan;Corolla E210,2018,-,Sedan
+P|Dream;Flame;Passion;Vision|Corolla E210|-|-
+M|Yaris
+GG|Yaris XP10,1999,2005,Hatchback;Yaris XP90,2005,2011,Hatchback;Yaris XP130,2011,2020,Hatchback;Yaris XP210,2020,-,Hatchback
+M|Auris
+GG|Auris E150,2006,2012,Hatchback;Auris E180,2012,2018,Hatchback
+M|Avensis
+GG|Avensis T250,2003,2008,Sedan;Avensis T270,2008,2018,Sedan
+M|Camry
+GG|Camry XV50,2011,2017,Sedan;Camry XV70,2017,-,Sedan
+M|C-HR|suv
+GG|C-HR,2016,-,SUV
+M|RAV4|suv
+GG|RAV4 XA30,2005,2012,SUV;RAV4 XA40,2012,2018,SUV;RAV4 XA50,2018,-,SUV
+M|Hilux|pick-up
+GG|Hilux N80,2005,2015,Pick-up;Hilux AN120,2015,-,Pick-up
+M|Land Cruiser|arazi-araclari,suv
+GG|Land Cruiser J100,1998,2007,Arazi;Land Cruiser J200,2007,2021,Arazi;Land Cruiser J250,2023,-,Arazi
+M|Prius
+GG|Prius XW20,2003,2009,Hatchback;Prius XW30,2009,2015,Hatchback;Prius XW50,2015,2023,Hatchback
+M|Proace|kamyonet,minibus
+GG|Proace,2013,2016,Van;Proace (2016),2016,-,Van
+B|Honda|otomobil,suv,motosiklet|kismi
+M|Civic
+GG|Civic EG,1991,1995,Hatchback;Civic EK,1995,2000,Hatchback;Civic ES,2000,2005,Hatchback;Civic FD,2005,2011,Sedan;Civic FB,2011,2016,Sedan;Civic FC,2016,2021,Sedan;Civic FE,2021,-,Sedan
+M|Accord
+GG|Accord CG,1997,2002,Sedan;Accord CL,2002,2008,Sedan;Accord CU,2008,2015,Sedan;Accord CR,2013,2018,Sedan
+M|Jazz
+GG|Jazz GD,2001,2008,Hatchback;Jazz GE,2008,2015,Hatchback;Jazz GK,2015,2020,Hatchback;Jazz GR,2020,-,Hatchback
+M|City
+GG|City GM,2008,2013,Sedan;City GN,2020,-,Sedan
+M|CR-V|suv
+GG|CR-V RD,1996,2001,SUV;CR-V RD4,2001,2006,SUV;CR-V RE,2006,2012,SUV;CR-V RM,2012,2018,SUV;CR-V RW,2017,2022,SUV;CR-V RS,2022,-,SUV
+M|HR-V|suv
+GG|HR-V GH,1998,2006,SUV;HR-V RU,2015,2021,SUV;HR-V RV,2021,-,SUV
+M|Prelude
+GG|Prelude,1978,2001,Coupe
+M|Integra
+GG|Integra,1985,2006,Coupe
+M|NSX
+GG|NSX NA1,1990,2005,Coupe;NSX NC1,2016,2022,Coupe
+B|Hyundai|otomobil,suv,elektrikli-araclar,kamyonet|kismi
+M|i10
+GG|i10 PA,2007,2013,Hatchback;i10 IA,2013,2019,Hatchback;i10 AC3,2019,-,Hatchback
+M|i20
+GG|i20 PB,2008,2014,Hatchback;i20 GB,2014,2020,Hatchback;i20 BC3,2020,-,Hatchback
+P|Jump;Style;Elite|i20 GB|-|-
+M|i30
+GG|i30 FD,2007,2011,Hatchback;i30 GD,2011,2017,Hatchback;i30 PD,2017,-,Hatchback
+M|Accent
+GG|Accent LC,1999,2005,Sedan;Accent MC,2005,2011,Sedan
+M|Accent Blue
+GG|Accent Blue RB,2011,2018,Sedan
+M|Elantra
+GG|Elantra HD,2006,2010,Sedan;Elantra MD,2011,2015,Sedan;Elantra AD,2016,2020,Sedan;Elantra CN7,2020,-,Sedan
+M|Sonata
+GG|Sonata NF,2004,2010,Sedan;Sonata YF,2010,2014,Sedan;Sonata LF,2014,2019,Sedan;Sonata DN8,2019,-,Sedan
+M|Tucson|suv
+GG|Tucson JM,2004,2010,SUV;Tucson LM,2010,2015,SUV;Tucson TL,2015,2020,SUV;Tucson NX4,2020,-,SUV
+M|Santa Fe|suv
+GG|Santa Fe SM,2000,2006,SUV;Santa Fe CM,2006,2012,SUV;Santa Fe DM,2012,2018,SUV;Santa Fe TM,2018,2023,SUV;Santa Fe MX5,2023,-,SUV
+M|Kona|suv
+GG|Kona OS,2017,2023,SUV;Kona SX2,2023,-,SUV
+M|Bayon|suv
+GG|Bayon,2021,-,SUV
+M|Ioniq|elektrikli-araclar
+GG|Ioniq AE,2016,2022,Hatchback
+B|Kia|otomobil,suv,elektrikli-araclar|kismi
+M|Picanto
+GG|Picanto SA,2004,2011,Hatchback;Picanto TA,2011,2017,Hatchback;Picanto JA,2017,-,Hatchback
+M|Rio
+GG|Rio JB,2005,2011,Hatchback;Rio UB,2011,2017,Hatchback;Rio YB,2017,-,Hatchback
+M|Ceed
+GG|Ceed ED,2006,2012,Hatchback;Ceed JD,2012,2018,Hatchback;Ceed CD,2018,-,Hatchback
+M|Cerato
+GG|Cerato LD,2004,2009,Sedan;Cerato TD,2009,2013,Sedan
+M|Forte
+GG|Forte YD,2012,2018,Sedan;Forte BD,2018,-,Sedan
+M|Optima
+GG|Optima TF,2010,2015,Sedan;Optima JF,2015,2020,Sedan
+M|Stonic|suv
+GG|Stonic YB,2017,-,SUV
+M|Sportage|suv
+GG|Sportage JE,2004,2010,SUV;Sportage SL,2010,2015,SUV;Sportage QL,2015,2021,SUV;Sportage NQ5,2021,-,SUV
+M|Sorento|suv
+GG|Sorento BL,2002,2009,SUV;Sorento XM,2009,2014,SUV;Sorento UM,2014,2020,SUV;Sorento MQ4,2020,-,SUV
+M|Niro|suv
+GG|Niro DE,2016,2022,SUV;Niro SG2,2022,-,SUV
+M|EV3|elektrikli-araclar,suv
+GG|EV3,2024,-,SUV
+M|EV6|elektrikli-araclar,suv
+GG|EV6,2021,-,SUV
+M|EV9|elektrikli-araclar,suv
+GG|EV9,2023,-,SUV
+B|Peugeot|otomobil,suv,elektrikli-araclar,kamyonet,minibus|kismi
+M|106
+GG|106,1991,2003,Hatchback
+M|107
+GG|107,2005,2014,Hatchback
+M|108
+GG|108,2014,2021,Hatchback
+M|206
+GG|206,1998,2009,Hatchback
+M|207
+GG|207,2006,2014,Hatchback
+M|208
+GG|208 I,2012,2019,Hatchback;208 II,2019,-,Hatchback
+M|301
+GG|301,2012,-,Sedan
+M|306
+GG|306,1993,2002,Hatchback
+M|307
+GG|307,2001,2008,Hatchback
+M|308
+GG|308 T7,2007,2013,Hatchback;308 T9,2013,2021,Hatchback;308 P5,2021,-,Hatchback
+M|406
+GG|406,1995,2004,Sedan
+M|407
+GG|407,2004,2011,Sedan
+M|508
+GG|508 I,2010,2018,Sedan;508 II,2018,-,Sedan
+M|2008|suv
+GG|2008 I,2013,2019,SUV;2008 II,2019,-,SUV
+M|3008|suv
+GG|3008 I,2008,2016,SUV;3008 II,2016,-,SUV
+M|4007|suv
+GG|4007,2007,2012,SUV
+M|5008|suv
+GG|5008 I,2009,2017,Minivan;5008 II,2017,-,SUV
+M|Rifter|kamyonet,minibus
+GG|Rifter,2018,-,Minivan
+M|Partner|kamyonet,minibus
+GG|Partner I,1996,2008,Van;Partner II,2008,2018,Van;Partner III,2018,-,Van
+M|Expert|kamyonet,minibus
+GG|Expert I,1995,2006,Van;Expert II,2007,2016,Van;Expert III,2016,-,Van
+M|Boxer|kamyonet,minibus
+GG|Boxer I,1994,2006,Van;Boxer II,2006,-,Van
+B|Citroën|otomobil,suv,kamyonet,minibus|kismi
+M|C1
+GG|C1 I,2005,2014,Hatchback;C1 II,2014,2022,Hatchback
+M|C2
+GG|C2,2003,2009,Hatchback
+M|C3
+GG|C3 I,2002,2009,Hatchback;C3 II,2009,2016,Hatchback;C3 III,2016,-,Hatchback
+M|C3 Aircross|suv
+GG|C3 Aircross,2017,-,SUV
+M|C4
+GG|C4 I,2004,2010,Hatchback;C4 II,2010,2018,Hatchback;C4 III,2020,-,Hatchback
+M|C4 Cactus|suv
+GG|C4 Cactus,2014,2020,SUV
+M|C5
+GG|C5 I,2001,2008,Sedan;C5 II,2008,2017,Sedan
+M|C5 Aircross|suv
+GG|C5 Aircross,2018,-,SUV
+M|C-Elysée
+GG|C-Elysée,2012,-,Sedan
+M|Berlingo|kamyonet,minibus
+GG|Berlingo I,1996,2008,Van;Berlingo II,2008,2018,Van;Berlingo III,2018,-,Van
+M|Jumpy|kamyonet,minibus
+GG|Jumpy I,1994,2006,Van;Jumpy II,2007,2016,Van;Jumpy III,2016,-,Van
+M|Jumper|kamyonet,minibus
+GG|Jumper I,1994,2006,Van;Jumper II,2006,-,Van
+M|Ami|elektrikli-araclar
+GG|Ami,2020,-,Mikro elektrikli
+B|Opel|otomobil,suv,kamyonet,minibus|kismi
+M|Corsa
+GG|Corsa A,1982,1993,Hatchback;Corsa B,1993,2000,Hatchback;Corsa C,2000,2006,Hatchback;Corsa D,2006,2014,Hatchback;Corsa E,2014,2019,Hatchback;Corsa F,2019,-,Hatchback
+M|Astra
+GG|Astra F,1991,1998,Hatchback;Astra G,1998,2004,Hatchback;Astra H,2004,2009,Hatchback;Astra J,2009,2015,Hatchback;Astra K,2015,2021,Hatchback;Astra L,2021,-,Hatchback
+M|Vectra
+GG|Vectra A,1988,1995,Sedan;Vectra B,1995,2002,Sedan;Vectra C,2002,2008,Sedan
+M|Insignia
+GG|Insignia A,2008,2017,Sedan;Insignia B,2017,2022,Sedan
+M|Meriva
+GG|Meriva A,2003,2010,Minivan;Meriva B,2010,2017,Minivan
+M|Zafira
+GG|Zafira A,1999,2005,Minivan;Zafira B,2005,2014,Minivan;Zafira C,2011,2019,Minivan
+M|Mokka|suv
+GG|Mokka A,2012,2019,SUV;Mokka B,2020,-,SUV
+M|Crossland|suv
+GG|Crossland X,2017,2020,SUV;Crossland,2020,-,SUV
+M|Grandland|suv
+GG|Grandland X,2017,2021,SUV;Grandland,2021,-,SUV
+M|Frontera|suv
+GG|Frontera,2024,-,SUV
+M|Combo|kamyonet,minibus
+GG|Combo C,2001,2011,Van;Combo D,2011,2018,Van;Combo E,2018,-,Van
+M|Vivaro|kamyonet,minibus
+GG|Vivaro A,2001,2014,Van;Vivaro B,2014,2019,Van;Vivaro C,2019,-,Van
+B|Škoda|otomobil,suv,elektrikli-araclar|kismi
+M|Fabia
+GG|Fabia I,1999,2007,Hatchback;Fabia II,2007,2014,Hatchback;Fabia III,2014,2021,Hatchback;Fabia IV,2021,-,Hatchback
+M|Scala
+GG|Scala,2019,-,Hatchback
+M|Rapid
+GG|Rapid (NH),2012,2019,Liftback
+M|Octavia
+GG|Octavia I,1996,2010,Liftback;Octavia II,2004,2013,Liftback;Octavia III,2013,2020,Liftback;Octavia IV,2020,-,Liftback
+M|Superb
+GG|Superb I,2001,2008,Sedan;Superb II,2008,2015,Liftback;Superb III,2015,2023,Liftback;Superb IV,2023,-,Liftback
+M|Kamiq|suv
+GG|Kamiq,2019,-,SUV
+M|Karoq|suv
+GG|Karoq,2017,-,SUV
+M|Kodiaq|suv
+GG|Kodiaq I,2016,2024,SUV;Kodiaq II,2024,-,SUV
+M|Yeti|suv
+GG|Yeti,2009,2017,SUV
+M|Enyaq|elektrikli-araclar,suv
+GG|Enyaq iV,2020,-,SUV
+B|SEAT|otomobil,suv|kismi
+M|Ibiza
+GG|Ibiza 6K,1993,2002,Hatchback;Ibiza 6L,2002,2008,Hatchback;Ibiza 6J,2008,2017,Hatchback;Ibiza 6F,2017,-,Hatchback
+M|Cordoba
+GG|Cordoba 6K,1993,2002,Sedan;Cordoba 6L,2002,2009,Sedan
+M|Leon
+GG|Leon 1M,1999,2005,Hatchback;Leon 1P,2005,2012,Hatchback;Leon 5F,2012,2020,Hatchback;Leon KL,2020,-,Hatchback
+M|Toledo
+GG|Toledo 1L,1991,1999,Sedan;Toledo 1M,1998,2004,Sedan;Toledo NH,2012,2019,Sedan
+M|Altea
+GG|Altea 5P,2004,2015,Minivan
+M|Arona|suv
+GG|Arona,2017,-,SUV
+M|Ateca|suv
+GG|Ateca,2016,-,SUV
+M|Tarraco|suv
+GG|Tarraco,2018,-,SUV
+B|CUPRA|otomobil,suv,elektrikli-araclar|kismi
+M|Formentor|suv
+GG|Formentor,2020,-,SUV
+M|Born|elektrikli-araclar
+GG|Born,2021,-,Hatchback
+M|Tavascan|elektrikli-araclar,suv
+GG|Tavascan,2024,-,SUV
+M|Leon (CUPRA)
+GG|Cupra Leon,2020,-,Hatchback
+B|Dacia|otomobil,suv,elektrikli-araclar,kamyonet|kismi
+M|Logan
+GG|Logan I,2004,2012,Sedan;Logan II,2012,2020,Sedan;Logan III,2020,-,Sedan
+M|Sandero
+GG|Sandero I,2008,2012,Hatchback;Sandero II,2012,2020,Hatchback;Sandero III,2020,-,Hatchback
+M|Stepway
+GG|Sandero Stepway II,2013,2020,Crossover;Sandero Stepway III,2020,-,Crossover
+M|Duster|suv
+GG|Duster I,2010,2017,SUV;Duster II,2017,2023,SUV;Duster III,2024,-,SUV
+M|Lodgy
+GG|Lodgy,2012,2022,Minivan
+M|Dokker|kamyonet
+GG|Dokker,2012,2021,Van
+M|Jogger
+GG|Jogger,2021,-,Station Wagon
+M|Spring|elektrikli-araclar
+GG|Spring,2021,-,Hatchback
+M|Bigster|suv
+GG|Bigster,2025,-,SUV
+B|Nissan|otomobil,suv,pick-up,elektrikli-araclar|kismi
+M|Micra
+GG|Micra K11,1992,2002,Hatchback;Micra K12,2002,2010,Hatchback;Micra K13,2010,2016,Hatchback;Micra K14,2016,2023,Hatchback
+M|Note
+GG|Note E11,2006,2013,Minivan;Note E12,2013,2019,Minivan
+M|Almera
+GG|Almera N16,2000,2006,Sedan
+M|Primera
+GG|Primera P11,1996,2002,Sedan;Primera P12,2002,2008,Sedan
+M|Qashqai|suv
+GG|Qashqai J10,2006,2013,SUV;Qashqai J11,2013,2021,SUV;Qashqai J12,2021,-,SUV
+M|Juke|suv
+GG|Juke F15,2010,2019,SUV;Juke F16,2019,-,SUV
+M|X-Trail|suv
+GG|X-Trail T30,2001,2007,SUV;X-Trail T31,2007,2013,SUV;X-Trail T32,2013,2021,SUV;X-Trail T33,2022,-,SUV
+M|Navara|pick-up
+GG|Navara D22,1997,2014,Pick-up;Navara D40,2005,2015,Pick-up;Navara D23,2014,-,Pick-up
+M|Pathfinder|suv
+GG|Pathfinder R51,2005,2012,SUV;Pathfinder R52,2012,2021,SUV
+M|Leaf|elektrikli-araclar
+GG|Leaf ZE0,2010,2017,Hatchback;Leaf ZE1,2017,-,Hatchback
+B|Volvo|otomobil,suv,elektrikli-araclar|kismi
+M|S40
+GG|S40 I,1995,2004,Sedan;S40 II,2004,2012,Sedan
+M|S60
+GG|S60 I,2000,2009,Sedan;S60 II,2010,2018,Sedan;S60 III,2018,-,Sedan
+M|S70
+GG|S70,1997,2000,Sedan
+M|S80
+GG|S80 I,1998,2006,Sedan;S80 II,2006,2016,Sedan
+M|S90
+GG|S90 I,1996,1998,Sedan;S90 II,2016,-,Sedan
+M|V40
+GG|V40 I,1995,2004,Station Wagon;V40 II,2012,2019,Hatchback
+M|V50
+GG|V50,2004,2012,Station Wagon
+M|V60
+GG|V60 I,2010,2018,Station Wagon;V60 II,2018,-,Station Wagon
+M|V70
+GG|V70 I,1996,2000,Station Wagon;V70 II,2000,2007,Station Wagon;V70 III,2007,2016,Station Wagon
+M|V90
+GG|V90 II,2016,-,Station Wagon
+M|XC40|suv
+GG|XC40,2017,-,SUV
+M|XC60|suv
+GG|XC60 I,2008,2017,SUV;XC60 II,2017,-,SUV
+M|XC70|suv
+GG|XC70 II,2007,2016,Station Wagon
+M|XC90|suv
+GG|XC90 I,2002,2014,SUV;XC90 II,2014,-,SUV
+M|C30
+GG|C30,2006,2013,Hatchback
+M|C70
+GG|C70 I,1997,2005,Coupe;C70 II,2006,2013,Cabrio
+B|Mazda|otomobil,suv|modeller
+M|Mazda 2
+M|Mazda 3
+M|Mazda 6
+M|CX-3|suv
+M|CX-30|suv
+M|CX-5|suv
+M|CX-60|suv
+M|MX-5
+B|Mitsubishi|otomobil,suv,pick-up|modeller
+M|Colt
+M|Lancer
+M|Carisma
+M|ASX|suv
+M|Outlander|suv
+M|Pajero|suv,arazi-araclari
+M|L200|pick-up
+M|Eclipse Cross|suv
+B|Suzuki|otomobil,suv,arazi-araclari,motosiklet|modeller
+M|Swift
+M|Baleno
+M|Vitara|suv
+M|Grand Vitara|suv
+M|Jimny|arazi-araclari
+M|S-Cross|suv
+M|SX4
+M|Ignis
+B|Subaru|otomobil,suv|modeller
+M|Impreza
+M|Legacy
+M|Outback|suv
+M|Forester|suv
+M|XV|suv
+M|WRX
+B|Lexus|otomobil,suv|modeller
+M|IS
+M|ES
+M|GS
+M|LS
+M|CT
+M|UX|suv
+M|NX|suv
+M|RX|suv
+B|Infiniti|otomobil,suv|modeller
+M|Q30
+M|Q50
+M|QX50|suv
+M|QX70|suv
+B|Porsche|otomobil,suv,elektrikli-araclar|kismi
+M|911
+GG|911 (964),1988,1994,Coupe;911 (993),1993,1998,Coupe;911 (996),1997,2005,Coupe;911 (997),2004,2012,Coupe;911 (991),2011,2019,Coupe;911 (992),2018,-,Coupe
+V|Carrera;Carrera S;Carrera 4S;Targa;GT3;GT3 RS;Turbo;Turbo S|B|911 (997),911 (991),911 (992)
+M|718 Cayman
+GG|718 Cayman (982),2016,-,Coupe
+M|718 Boxster
+GG|718 Boxster (982),2016,-,Roadster
+M|Panamera
+GG|Panamera 970,2009,2016,Sedan;Panamera 971,2016,2023,Sedan;Panamera 976,2023,-,Sedan
+M|Cayenne|suv
+GG|Cayenne 955/957,2002,2010,SUV;Cayenne 958,2010,2018,SUV;Cayenne 9Y0,2017,-,SUV
+M|Macan|suv
+GG|Macan 95B,2014,-,SUV;Macan Elektrik,2024,-,Elektrikli SUV
+M|Taycan|elektrikli-araclar
+GG|Taycan 9J1,2019,-,Sedan
+B|Jaguar|otomobil,suv|modeller
+M|XE
+M|XF
+M|XJ
+M|F-Pace|suv
+M|E-Pace|suv
+M|F-Type
+B|Land Rover|suv,arazi-araclari|kismi
+M|Defender|arazi-araclari,suv
+GG|Defender L316,1983,2016,Arazi;Defender L663,2019,-,Arazi
+M|Discovery|suv,arazi-araclari
+GG|Discovery 3 (L319),2004,2009,SUV;Discovery 4 (L319),2009,2016,SUV;Discovery 5 (L462),2016,-,SUV
+M|Discovery Sport|suv
+GG|Discovery Sport L550,2014,-,SUV
+M|Freelander|suv
+GG|Freelander 1,1997,2006,SUV;Freelander 2 (L359),2006,2014,SUV
+M|Range Rover|suv,arazi-araclari
+GG|Range Rover L322,2002,2012,SUV;Range Rover L405,2012,2021,SUV;Range Rover L460,2021,-,SUV
+M|Range Rover Sport|suv
+GG|Range Rover Sport L320,2005,2013,SUV;Range Rover Sport L494,2013,2022,SUV;Range Rover Sport L461,2022,-,SUV
+M|Range Rover Evoque|suv
+GG|Evoque L538,2011,2019,SUV;Evoque L551,2019,-,SUV
+M|Range Rover Velar|suv
+GG|Velar L560,2017,-,SUV
+B|MINI|otomobil,suv,elektrikli-araclar|kismi
+M|Cooper
+GG|Mini R50/R53,2001,2006,Hatchback;Mini R56,2006,2013,Hatchback;Mini F56,2014,2023,Hatchback;Mini J01,2024,-,Hatchback
+M|Countryman|suv
+GG|Countryman R60,2010,2016,SUV;Countryman F60,2016,2023,SUV;Countryman U25,2023,-,SUV
+M|Clubman
+GG|Clubman R55,2007,2014,Station Wagon;Clubman F54,2015,2023,Station Wagon
+B|Alfa Romeo|otomobil,suv|modeller
+M|Giulia
+M|Giulietta
+M|Stelvio|suv
+M|MiTo
+M|156
+M|159
+B|Jeep|suv,arazi-araclari,pick-up|kismi
+M|Renegade|suv
+GG|Renegade BU,2014,-,SUV
+M|Compass|suv
+GG|Compass MK,2006,2016,SUV;Compass MP,2017,-,SUV
+M|Cherokee|suv
+GG|Cherokee KL,2013,2023,SUV
+M|Grand Cherokee|suv,arazi-araclari
+GG|Grand Cherokee WJ,1998,2004,SUV;Grand Cherokee WK,2004,2010,SUV;Grand Cherokee WK2,2010,2021,SUV;Grand Cherokee WL,2021,-,SUV
+M|Wrangler|arazi-araclari
+GG|Wrangler JK,2006,2018,Arazi;Wrangler JL,2018,-,Arazi
+M|Gladiator|pick-up
+GG|Gladiator JT,2019,-,Pick-up
+M|Avenger|suv
+GG|Avenger,2023,-,SUV
+B|Chrysler|otomobil|modeller
+M|300C
+M|Voyager
+M|PT Cruiser
+B|Dodge|otomobil,suv,pick-up|modeller
+M|Charger
+M|Challenger
+M|Durango|suv
+M|RAM|pick-up
+B|Chevrolet|otomobil,suv,pick-up|modeller
+M|Aveo
+M|Cruze
+M|Captiva|suv
+M|Spark
+M|Camaro
+M|Lacetti
+B|Cadillac|otomobil,suv|modeller
+M|CTS
+M|ATS
+M|Escalade|suv
+M|XT5|suv
+B|DS Automobiles|otomobil,suv|modeller
+M|DS 3
+M|DS 4
+M|DS 7|suv
+M|DS 9
+B|Tesla|otomobil,suv,elektrikli-araclar,pick-up|kismi
+M|Model S|elektrikli-araclar
+GG|Model S,2012,-,Sedan
+M|Model 3|elektrikli-araclar
+GG|Model 3,2017,2023,Sedan;Model 3 Highland,2023,-,Sedan
+V|Standard Range;Long Range;Performance;Rear-Wheel Drive|E|Model 3,Model 3 Highland
+M|Model X|elektrikli-araclar,suv
+GG|Model X,2015,-,SUV
+M|Model Y|elektrikli-araclar,suv
+GG|Model Y,2020,-,SUV
+V|Standard Range;Long Range;Performance;Rear-Wheel Drive;Dual Motor|E|Model Y
+M|Cybertruck|pick-up,elektrikli-araclar
+GG|Cybertruck,2023,-,Pick-up
+B|BYD|otomobil,suv,elektrikli-araclar|modeller
+M|Atto 3|elektrikli-araclar,suv
+M|Dolphin|elektrikli-araclar
+M|Seal|elektrikli-araclar
+M|Seal U|elektrikli-araclar,suv
+M|Han|elektrikli-araclar
+M|Tang|elektrikli-araclar,suv
+M|Seagull|elektrikli-araclar
+B|MG|otomobil,suv,elektrikli-araclar|modeller
+M|MG3
+M|MG4|elektrikli-araclar
+M|MG5|elektrikli-araclar
+M|ZS|suv
+M|HS|suv
+M|Marvel R|elektrikli-araclar,suv
+M|Cyberster|elektrikli-araclar
+B|Chery|otomobil,suv|modeller
+M|Tiggo 4|suv
+M|Tiggo 7|suv
+M|Tiggo 8|suv
+M|Omoda 5|suv
+B|OMODA|otomobil,suv|modeller
+M|Omoda 5|suv
+M|Omoda 9|suv
+B|JAECOO|suv|modeller
+M|Jaecoo 7|suv
+M|Jaecoo 5|suv
+B|TOGG|otomobil,suv,elektrikli-araclar|kismi
+M|T10X|elektrikli-araclar,suv
+GG|T10X,2023,-,SUV
+V|V1 RWD Standart Menzil;V2 RWD Standart Menzil;V1 RWD Uzun Menzil;V2 RWD Uzun Menzil;V2 4More Obsidiyen|E|T10X|v|TOGG fiyat listeleri 2026 (webtekno.com, arabam.com); webrazzi.com (2023 sürüm farkları: 52,4 kWh ve 88,5 kWh batarya)
+M|T10F|elektrikli-araclar
+GG|T10F,2025,-,Sedan
+V|V1 RWD Standart Menzil;V1 RWD Uzun Menzil;V2 RWD Uzun Menzil;V2 4More|E|T10F|v|TOGG fiyat listeleri 2026 (webtekno.com, arabam.com)
+B|Smart|otomobil,elektrikli-araclar|modeller
+M|ForTwo
+M|ForFour
+M|#1|elektrikli-araclar,suv
+M|#3|elektrikli-araclar,suv
+B|Geely|otomobil,suv,elektrikli-araclar|modeller
+M|Emgrand
+M|Coolray|suv
+M|Geometry C|elektrikli-araclar
+B|Lynk & Co|otomobil,suv|modeller
+M|01|suv
+M|03
+M|05|suv
+B|Genesis|otomobil,suv|modeller
+M|G70
+M|G80
+M|G90
+M|GV70|suv
+M|GV80|suv
+B|SsangYong / KG Mobility|suv,pick-up,otomobil|modeller
+M|Korando|suv
+M|Tivoli|suv
+M|Rexton|suv
+M|Musso|pick-up
+B|Isuzu|pick-up,suv,kamyonet,kamyon|modeller
+M|D-Max|pick-up
+M|MU-X|suv

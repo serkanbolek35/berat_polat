@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useVehicles, useSettings } from '../hooks/useVehicles'
 import { useCatalogScoped } from '../hooks/useCatalog'
 import Dropdown from '../components/Dropdown'
+import { active } from '../lib/catalogRefs'
 import { useTitle } from '../hooks/useTitle'
 import VehicleCard from '../components/VehicleCard'
 import { Empty, ErrorBox, Skeletons } from '../components/States'
@@ -51,8 +52,8 @@ export default function Home() {
             <p className="mt-5 text-lg text-neutral-300">{s.heroSubtitle || 'Kaliteli araçlar, şeffaf bilgiler ve güvenilir hizmet.'}</p>
           </motion.div>
           <form onSubmit={search} className="mt-12 grid gap-3 rounded-3xl border border-neutral-800 bg-[#141415] p-5 md:grid-cols-[1fr_1fr_1fr_1fr_auto] md:items-end">
-            <Dropdown dark label="Marka" allLabel="Tüm Markalar" value={q.marka} options={cat.brands} onChange={(id) => setQ({ ...q, marka: id, model: '' })} />
-            <Dropdown dark label="Model" allLabel="Tüm Modeller" value={q.model} options={cat.models} disabled={!q.marka} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" onChange={(id) => setQ({ ...q, model: id })} />
+            <Dropdown dark label="Marka" allLabel="Tüm Markalar" value={q.marka} options={active(cat.brands)} onChange={(id) => setQ({ ...q, marka: id, model: '' })} />
+            <Dropdown dark label="Model" allLabel="Tüm Modeller" value={q.model} options={active(cat.models)} disabled={!q.marka} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" onChange={(id) => setQ({ ...q, model: id })} />
             <label className="text-xs text-neutral-400">Yakıt
               <select className="input input-dark mt-1.5" value={q.yakit} onChange={(e) => setQ({ ...q, yakit: e.target.value })}>
                 <option value="">Hepsi</option>

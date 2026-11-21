@@ -48,12 +48,9 @@ Site ayarları: `siteSettings/main` belgesi (`phone, whatsapp (905551234567), in
 - Mesaj formu yalnızca doğrulanmış `create` yapabilir; okuma yöneticiye aittir.
 - Yetkiler arayüze değil, Firestore ve Storage kurallarına dayanır.
 
-## Katalog (Aşama 4)
+## Katalog
 
-`/admin/katalog`: boşsa **Başlangıç verisini yükle** ile kategoriler, ~50 marka ve yaygın modeller eklenir; gerisini kendiniz genişletin. Nesil ve paketler boş başlar.
-Formda seçim sırası: kategori → marka (kategoriye göre süzülür) → model → nesil → paket. Listede olmayan değer için "Listede yok, elle yaz" seçeneği vardır.
-Marka veya model adını değiştirince o adı kullanan ilanlar da güncellenir. Marka/model silmek mevcut ilanları etkilemez (ilanlarda ad metin olarak saklanır).
-Donanım sekmesinden eklenen özel donanımlar araç formunda hazır listenin yanında görünür.
+Bkz. aşağıdaki "Araç kataloğu (Aşama 6)" bölümü.
 
 ## Site ayarları
 
@@ -101,3 +98,39 @@ Kaba tahmin: 60 araçlı bir galeride filtresiz ilk ziyaret yaklaşık 60 araç 
 ### Seçim menüleri
 Kategori, marka, model, nesil/şasi ve paket tıklayınca açılan menülerdir (yazı alanı yok): seçenekler doğrudan listelenir, seçili olan onay işaretiyle görünür, listenin başında "Tüm Markalar / Tüm Modeller…" sıfırlama seçeneği bulunur. Seçince, dışarı tıklayınca veya Esc ile kapanır; ok tuşları ve Enter ile de kullanılır. Mobilde menü ekranın altından açılan bir panel olarak gelir.
 Üst seçim yapılmadıysa alt menü devre dışıdır ("Önce marka seçin"); üst seçim değişince uyumsuz alt seçimler temizlenir. Tüm seçenekler Firestore'daki katalogdan gelir; ana sayfadaki arama kutusu da aynı menüleri kullanır.
+
+## Araç kataloğu (Aşama 6)
+
+Hiyerarşi: **Kategori → Marka → Model → Nesil/Şasi kodu → Motor/Sürüm → Paket**. Her düzey ayrı koleksiyondur
+(`vehicleCategories`, `vehicleBrands`, `vehicleModels`, `vehicleGenerations`, `vehicleVariants`, `vehiclePackages`), kayıtlar kimlikle birbirine bağlıdır ve her kayıtta `isActive` vardır.
+Kimlikler addan/üst öğeden türetilir (`bmw`, `bmw-5-serisi`, `bmw-5-serisi-f10`, `bmw-5-serisi-f10--520d`, `bmw-5-serisi-f10--m-sport`), bu yüzden aynı kayıt iki kez oluşmaz.
+Motor/sürüm paketten, paket şasi kodundan ayrı tutulur. Paket bir nesle veya bir model + yıl aralığına bağlanır; istenirse yalnızca belirli sürümlere bağlanabilir. Paketlerde `market`, `verified` ve `source` alanları vardır.
+
+### Kataloğu Firestore'a yükleme (iki yol)
+1. **Yönetim panelinden:** `/admin/katalog` → *İçe / dışa aktar* → *Başlangıç kataloğunu yükle*.
+2. **Komut satırından:** `serviceAccountKey.json` dosyasını proje köküne koyup `npm run catalog:seed`.
+İkisi de **yalnızca eksik kayıtları ekler**; mevcut kayıtların (yönetici düzenlemeleri dahil) üzerine yazmaz ve tekrar çalıştırmak yinelenen kayıt oluşturmaz.
+Kaynak dosyalar `catalog/*.txt` içindedir (biçim: `catalog/README.txt`). Düzenleyip `npm run catalog:build` çalıştırınca `public/catalog-seed.json` ve `catalog/REPORT.md` yeniden üretilir; derleme sırasında hatalı satır (örn. tanımsız nesil kodu) yakalanır.
+
+### Yönetim paneli (`/admin/katalog`)
+Marka, model, nesil (şasi kodu, kasa, üretim yılları), motor/sürüm ve paket ekleme, düzenleme, pasife alma ve silme; kategori ve donanım yönetimi; markalar ve modeller içinde arama; JSON/CSV içe aktarma (önce doğrulanır, hata varsa hiçbir şey yazılmaz) ve JSON dışa aktarma.
+- İlanlarda kullanılan bir kayıt (veya onun alt kayıtlarından biri) **silinemez**; pasife alınır. Pasif kayıtlar genel sitede ve formlarda görünmez, ilanlar etkilenmez.
+- Ad değiştirince o kaydı kullanan ilanlardaki okunabilir ad da güncellenir (kimlik değişmez).
+- CSV sütunları: `tip,id,ad,markaId,modelId,nesilId,kategoriIds,baslangic,bitis,kasa,yakit,pazar,dogrulandi,aktif,surumIds` (tip: kategori, marka, model, nesil, surum, paket; liste alanlarında `|` kullanın).
+
+### Araç formu ve genel filtreler
+Form ve genel site aynı katalogu kullanır. İlan, okunabilir adlarla birlikte `categoryId, brandId, modelId, generationId, variantId, packageId` kimliklerini saklar; üst-alt uyumsuzluğu kayıtta reddedilir. Listede olmayan bir kayıt gerekirse form, katalog sayfasına yönlendirir (böylece ikinci, tutarsız bir veri kümesi oluşmaz).
+Eski (yalnızca ad içeren) ilanlar formda açılınca adları otomatik katalog kimliklerine eşlenir; eşleşmeyenler elle seçilir. Mevcut ilanların hiçbiri otomatik değiştirilmez.
+Genel filtrede Motor/Sürüm menüsü nesil seçilince, Paket menüsü model seçilince açılır; paketler seçili nesil, yıl aralığı ve sürüme göre süzülür.
+
+### Veri kalitesi ve kapsam (önemli)
+Güncel sayılar `catalog/REPORT.md` içindedir: 18 kategori, 93 marka, 662 model, 865 nesil/şasi, 1.866 motor/sürüm, 354 paket.
+- **Derin (4 marka):** BMW, Mercedes-Benz, Audi, Volkswagen: istediğiniz şasi kodları, üretim yılları, motor sürümleri ve paketlerin bir kısmı.
+- **Kısmi (22 marka):** modeller ve ana nesiller; sürüm ve paket büyük oranda eksik.
+- **Yalnızca modeller (67 marka):** nesil/sürüm/paket yok (ticari araç, motosiklet, tarım ve iş makinesi markalarının tamamı ile bazı binek markaları).
+- Nesil yılları, sürüm eşleşmeleri ve paket adları **resmî kataloglarla satır satır doğrulanmamıştır**. Yalnızca 11 paket ve 15 sürüm kaynakla doğrulanmıştır (BMW F10 paketleri, Mercedes W214 Türkiye paketleri/sürümleri, TOGG sürümleri; kaynak kaydın `source` alanında). Diğer tüm paketler `verified:false` ile işaretlidir ve araç formunda "(doğrulanmamış)" görünür. Pazar bilgisi yalnızca doğrulanmış kayıtlarda doludur.
+- Bu katalog "tamamdır" iddiasında değildir; eksikleri yönetim panelinden veya `catalog/*.txt` üzerinden tamamlayın. Doğrulanmamış bir paketi doğruladığınızda kaydı düzenleyip "Doğrulandı" kutusunu işaretleyin.
+
+### Testler
+`npm test` (vitest + jsdom): katalog doğrulaması ve tekrar çalıştırma güvenliği; BMW F10, BMW F30 ve Mercedes W214 için gerçek formu adım adım doldurma → kayıt → genel sitede tıklamalı filtrelerle bulma; üst seçim değişince alt seçimlerin temizlenmesi; silme koruması, pasife alma, yeniden adlandırma, içe aktarma. Testler **bellek içi sahte bir Firestore** kullanır; gerçek Firebase'e bağlanmaz, bu yüzden güvenlik kuralları ve indeksler bu testlerle sınanmış değildir.
+Testler sırasında bulunup düzeltilen hatalar: sayısal alan (km/fiyat/yıl) silinince kutuda "NaN" görünmesi; form alanlarının her tuş vuruşunda yeniden oluşturulup imlecin kaybolması.

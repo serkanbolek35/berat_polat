@@ -6,12 +6,12 @@ import type { Filters } from '../lib/filters'
 import { dateOptions, damageOptions } from '../lib/filters'
 import { bodyOptionsFor, colors, cylinderOptions, driveTypes, fuels, transmissions } from '../data/options'
 import { provinces } from '../data/provinces'
-import type { Brand, Category, Generation, Model, Pkg } from '../hooks/useCatalog'
+import type { CatalogData } from '../hooks/useCatalog'
+import { active, packagesFor, variantsFor } from '../lib/catalogRefs'
 
 export type Patch = Partial<Filters>
 export type OnChange = (patch: Patch, opts?: { replace?: boolean }) => void
-interface Catalog { categories: Category[]; brands: Brand[]; models: Model[]; generations: Generation[]; packages: Pkg[] }
-interface Props { value: Filters; onChange: OnChange; catalog: Catalog; scoped: Vehicle[] }
+interface Props { value: Filters; onChange: OnChange; catalog: CatalogData; scoped: Vehicle[] }
 
 const nf = new Intl.NumberFormat('tr-TR')
 const label = 'mb-1 block text-xs font-medium text-neutral-600'
@@ -65,13 +65,18 @@ function Checks<T extends string | number>({ name, options, selected, onChange }
 export default function FilterPanel({ value: f, onChange, catalog: c, scoped }: Props) {
   const yearNow = new Date().getFullYear() + 1
   const years = useMemo(() => Array.from({ length: yearNow - 1969 }, (_, i) => yearNow - i), [yearNow])
-  const categoryName = c.categories.find((x) => x.id === f.kategori)?.name
+  const categories = active(c.categories)
+  const categoryName = categories.find((x) => x.id === f.kategori)?.name
 
-  // Hiyerarşi: yalnızca seçili üst öğeye ait seçenekler
-  const brands = c.brands.filter((b) => !f.kategori || !b.categories?.length || b.categories.includes(categoryName ?? ''))
-  const models = f.marka ? c.models.filter((m) => m.brandId === f.marka) : []
-  const gens = f.model ? c.generations.filter((g) => g.modelId === f.model) : []
-  const pkgs = f.model ? c.packages.filter((p) => p.modelId === f.model && (!f.nesil || !p.generationId || p.generationId === f.nesil)) : []
+  // Hiyerarşi: yalnızca seçili üst öğeye ait, aktif seçenekler
+  const brands = active(c.brands).filter((b) => !f.kategori || !b.categoryIds?.length || b.categoryIds.includes(f.kategori))
+  const models = f.marka ? active(c.models).filter((m) => m.brandId === f.marka && (!f.kategori || !m.categoryIds?.length || m.categoryIds.includes(f.kategori))) : []
+  const gens = f.model ? active(c.generations).filter((g) => g.modelId === f.model) : []
+  const genObj = gens.find((g) => g.id === f.nesil)
+  const variants = f.nesil ? variantsFor(c.variants, f.nesil) : []
+  const variantObj = variants.find((v) => v.id === f.surum)
+  const genName = (id?: string | null) => c.generations.find((g) => g.id === id)?.name
+  const pkgs = f.model ? packagesFor(c.packages, f.model, genObj, variantObj).map((p) => ({ id: p.id, name: genObj ? p.name : `${p.name}${p.generationId ? ` · ${genName(p.generationId) ?? ''}` : ''}` })) : []
 
   // Hiyerarşik olmayan gruplar: yalnızca seçili kategori/marka/model kapsamındaki araçlarda bulunan değerler (+ seçili olanlar)
   const present = (get: (v: Vehicle) => string | undefined, all: string[], sel: string[]) => {
@@ -99,10 +104,11 @@ export default function FilterPanel({ value: f, onChange, catalog: c, scoped }: 
 
       <Group title="Kategori, marka ve model" open>
         <div className="space-y-3">
-          <Dropdown label="Kategori" allLabel="Tüm Kategoriler" value={f.kategori} options={c.categories} onChange={(id) => onChange({ kategori: id, marka: '', model: '', nesil: '', paket: '', kasa: [] })} />
-          <Dropdown label="Marka" allLabel="Tüm Markalar" value={f.marka} options={brands} emptyHint="Bu kategoride marka yok" onChange={(id) => onChange({ marka: id, model: '', nesil: '', paket: '' })} />
-          <Dropdown label="Model" allLabel="Tüm Modeller" value={f.model} options={models} disabled={!f.marka} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" onChange={(id) => onChange({ model: id, nesil: '', paket: '' })} />
-          <Dropdown label="Nesil / Şasi" allLabel="Tüm Nesiller" value={f.nesil} options={gens} disabled={!f.model} disabledHint="Önce model seçin" emptyHint="Tanımlı nesil yok" onChange={(id) => onChange({ nesil: id, paket: '' })} />
+          <Dropdown label="Kategori" allLabel="Tüm Kategoriler" value={f.kategori} options={categories} emptyHint="Katalog boş" onChange={(id) => onChange({ kategori: id, marka: '', model: '', nesil: '', surum: '', paket: '', kasa: [] })} />
+          <Dropdown label="Marka" allLabel="Tüm Markalar" value={f.marka} options={brands} emptyHint="Bu kategoride marka yok" onChange={(id) => onChange({ marka: id, model: '', nesil: '', surum: '', paket: '' })} />
+          <Dropdown label="Model" allLabel="Tüm Modeller" value={f.model} options={models} disabled={!f.marka} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" onChange={(id) => onChange({ model: id, nesil: '', surum: '', paket: '' })} />
+          <Dropdown label="Nesil / Şasi" allLabel="Tüm Nesiller" value={f.nesil} options={gens.map((g) => ({ id: g.id, name: g.startYear ? `${g.name} (${g.startYear}–${g.endYear ?? ''})` : g.name }))} disabled={!f.model} disabledHint="Önce model seçin" emptyHint="Tanımlı nesil yok" onChange={(id) => onChange({ nesil: id, surum: '', paket: '' })} />
+          <Dropdown label="Motor / Sürüm" allLabel="Tüm Sürümler" value={f.surum} options={variants} disabled={!f.nesil} disabledHint="Önce nesil seçin" emptyHint="Tanımlı sürüm yok" onChange={(id) => onChange({ surum: id, paket: '' })} />
           <Dropdown label="Paket" allLabel="Tüm Paketler" value={f.paket} options={pkgs} disabled={!f.model} disabledHint="Önce model seçin" emptyHint="Tanımlı paket yok" onChange={(id) => onChange({ paket: id })} />
         </div>
       </Group>

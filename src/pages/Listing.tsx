@@ -36,8 +36,8 @@ export default function Listing({ status }: { status: 'published' | 'sold' }) {
   useEffect(() => { if (drawer) { setDraft(f); const o = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = o } } }, [drawer]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!drawer) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && setDrawer(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [drawer])
 
-  const nameOf = (kind: 'kategori' | 'marka' | 'model' | 'nesil' | 'paket', id: string) =>
-    ({ kategori: catalog.categories, marka: catalog.brands, model: catalog.models, nesil: catalog.generations, paket: catalog.packages }[kind] as { id: string; name: string }[]).find((x) => x.id === id)?.name ?? id
+  const nameOf = (kind: 'kategori' | 'marka' | 'model' | 'nesil' | 'surum' | 'paket', id: string) =>
+    ({ kategori: catalog.categories, marka: catalog.brands, model: catalog.models, nesil: catalog.generations, surum: catalog.variants, paket: catalog.packages }[kind] as { id: string; name: string }[]).find((x) => x.id === id)?.name ?? id
   const result = useMemo(() => applyFilters(vehicles, f), [vehicles, f])
   const draftCount = useMemo(() => applyFilters(vehicles, draft).length, [vehicles, draft])
   const pages = Math.max(1, Math.ceil(result.length / PAGE))

@@ -1,0 +1,123 @@
+B|Audi|otomobil,suv,elektrikli-araclar|derin
+M|A1
+GG|8X,2010,2018,Hatchback;GB,2018,2025,Hatchback
+V|1.2 TFSI;1.4 TFSI;S1|B|8X
+V|1.6 TDI|D|8X
+V|1.0 TFSI;25 TFSI;30 TFSI;35 TFSI;40 TFSI|B|GB
+M|A2
+GG|8Z,1999,2005,Hatchback
+V|1.4;1.6 FSI|B|8Z
+V|1.2 TDI;1.4 TDI|D|8Z
+M|A3
+GG|8L,1996,2003,Hatchback;8P,2003,2013,Hatchback;8V,2012,2020,Hatchback;8Y,2020,-,Hatchback
+V|1.6;1.8T|B|8L
+V|1.9 TDI|D|8L
+V|1.2 TFSI;1.4 TFSI;1.6;1.8 TFSI;2.0 TFSI;S3|B|8P
+V|1.6 TDI;1.9 TDI;2.0 TDI|D|8P
+V|1.0 TFSI;1.2 TFSI;1.4 TFSI;1.5 TFSI;2.0 TFSI;S3;RS3|B|8V
+V|1.6 TDI;2.0 TDI|D|8V
+V|30 TFSI;35 TFSI;S3;RS3|B|8Y
+V|35 TDI|D|8Y
+V|40 TFSI e|P|8Y
+P|Attraction;Ambiente;Ambition;S line|8P|-|-
+P|Attraction;Ambition;Sport;S line;Design|8V|-|-
+P|Advanced;S line;Business|8Y|-|-
+M|A4
+GG|B5,1994,2001,Sedan;B6,2000,2004,Sedan;B7,2004,2008,Sedan;B8,2007,2015,Sedan;B9,2015,-,Sedan
+V|1.6;1.8;1.8T;2.4;2.6;2.8;S4|B|B5
+V|1.9 TDI;2.5 TDI|D|B5
+V|1.6;1.8T;2.0;2.4;3.0|B|B6
+V|1.9 TDI;2.5 TDI|D|B6
+V|1.6;1.8 T;2.0;2.0 TFSI;3.2 FSI;S4;RS4|B|B7
+V|2.0 TDI;2.7 TDI;3.0 TDI|D|B7
+V|1.8 TFSI;2.0 TFSI;3.0 TFSI;S4;RS4|B|B8
+V|2.0 TDI;3.0 TDI|D|B8
+V|35 TFSI;40 TFSI;45 TFSI;S4;RS4|B|B9
+V|30 TDI;35 TDI;40 TDI;45 TDI|D|B9
+P|Attraction;Ambiente;Ambition;S line|B8|-|-
+P|Design;Sport;S line;Advanced;Business|B9|-|-
+M|A5
+GG|8T,2007,2016,Coupe;F5,2016,2020,Coupe;F5 facelift,2020,2024,Coupe
+V|1.8 TFSI;2.0 TFSI;3.0 TFSI;S5;RS5|B|8T,F5,F5 facelift
+V|2.0 TDI;3.0 TDI|D|8T,F5,F5 facelift
+P|S line;Sport|F5,F5 facelift|-|-
+M|A6
+GG|C4,1994,1997,Sedan;C5,1997,2004,Sedan;C6,2004,2011,Sedan;C7,2011,2018,Sedan;C8,2018,-,Sedan
+V|1.8;2.0;2.6;2.8|B|C4
+V|1.9 TDI|D|C4
+V|1.8T;2.4;2.8;3.0;S6;RS6|B|C5
+V|1.9 TDI;2.5 TDI|D|C5
+V|2.0 TFSI;2.4;2.8 FSI;3.0 TFSI;3.2 FSI;4.2;S6;RS6|B|C6
+V|2.0 TDI;2.7 TDI;3.0 TDI|D|C6
+V|1.8 TFSI;2.0 TFSI;3.0 TFSI;S6;RS6|B|C7
+V|2.0 TDI;3.0 TDI|D|C7
+V|40 TFSI;45 TFSI;55 TFSI;S6;RS6|B|C8
+V|35 TDI;40 TDI;50 TDI|D|C8
+P|Design;Sport;S line|C7|-|-
+P|Design;Sport;S line;Advanced|C8|-|-
+M|A7
+GG|4G,2010,2018,Sportback;4K,2018,-,Sportback
+V|2.8 FSI;3.0 TFSI;2.0 TFSI;S7;RS7|B|4G
+V|3.0 TDI|D|4G
+V|45 TFSI;55 TFSI;S7;RS7|B|4K
+V|40 TDI;50 TDI|D|4K
+M|A8
+GG|D2,1994,2002,Sedan;D3,2002,2010,Sedan;D4,2010,2017,Sedan;D5,2017,-,Sedan
+V|2.8;3.7;4.2;6.0 W12;S8|B|D2
+V|2.5 TDI;3.3 TDI|D|D2
+V|3.0;3.2 FSI;4.2;6.0;S8|B|D3
+V|3.0 TDI;4.2 TDI|D|D3
+V|3.0 TFSI;4.0 TFSI;6.3 W12;S8|B|D4
+V|3.0 TDI;4.2 TDI|D|D4
+V|55 TFSI;S8|B|D5
+V|50 TDI|D|D5
+V|60 TFSI e|P|D5
+M|Q2|suv
+GG|GA,2016,-,SUV
+V|1.0 TFSI;1.4 TFSI;1.5 TFSI;SQ2|B|GA
+V|1.6 TDI;2.0 TDI|D|GA
+P|Design;Sport;S line;Advanced|GA|-|-
+M|Q3|suv
+GG|8U,2011,2018,SUV;F3,2018,-,SUV
+V|1.4 TFSI;2.0 TFSI;RS Q3|B|8U
+V|2.0 TDI|D|8U
+V|35 TFSI;40 TFSI;RS Q3|B|F3
+V|35 TDI|D|F3
+V|45 TFSI e|P|F3
+P|S line|8U|-|-
+P|Advanced;S line;Business|F3|-|-
+M|Q4 e-tron|elektrikli-araclar,suv
+GG|FZ,2021,-,SUV
+V|Q4 35 e-tron;Q4 40 e-tron;Q4 45 e-tron quattro;Q4 50 e-tron quattro|E|FZ
+M|Q5|suv
+GG|8R,2008,2017,SUV;FY,2017,-,SUV
+V|2.0 TFSI;3.2 FSI;SQ5|B|8R
+V|2.0 TDI;3.0 TDI|D|8R
+V|45 TFSI;SQ5|B|FY
+V|35 TDI;40 TDI|D|FY
+V|50 TFSI e;55 TFSI e|P|FY
+P|Advanced;S line|FY|-|-
+M|Q7|suv
+GG|4L,2005,2015,SUV;4M,2015,-,SUV
+V|3.6 FSI;4.2 FSI|B|4L
+V|3.0 TDI;4.2 TDI|D|4L
+V|55 TFSI;SQ7|B|4M
+V|45 TDI;50 TDI|D|4M
+M|Q8|suv
+GG|4M8,2018,-,SUV
+V|55 TFSI;SQ8;RS Q8|B|4M8
+V|50 TDI|D|4M8
+M|TT
+GG|8N,1998,2006,Coupe;8J,2006,2014,Coupe;8S,2014,2023,Coupe
+V|1.8T;3.2 V6;TT RS|B|8N,8J,8S
+V|TTS|B|8J,8S
+V|2.0 TFSI|B|8J,8S
+M|R8
+GG|42,2006,2015,Coupe;4S,2015,2023,Coupe
+V|4.2 V8;5.2 V10;V10 plus|B|*
+M|e-tron|elektrikli-araclar,suv
+GG|GE,2018,2023,SUV
+V|e-tron 50 quattro;e-tron 55 quattro;e-tron S|E|GE
+M|e-tron GT|elektrikli-araclar
+GG|J1,2021,-,Coupe
+V|e-tron GT quattro;RS e-tron GT|E|J1

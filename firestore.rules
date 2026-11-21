@@ -18,6 +18,7 @@ service cloud.firestore {
     match /vehicleBrands/{id}       { allow read: if true; allow write: if isAdmin(); }
     match /vehicleModels/{id}       { allow read: if true; allow write: if isAdmin(); }
     match /vehicleGenerations/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /vehicleVariants/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /vehiclePackages/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /vehicleEquipment/{id}    { allow read: if true; allow write: if isAdmin(); }
 

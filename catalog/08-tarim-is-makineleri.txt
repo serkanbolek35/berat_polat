@@ -1,0 +1,64 @@
+B|New Holland|traktor,is-makineleri|modeller
+M|T4|traktor
+M|T5|traktor
+M|T6|traktor
+M|TD|traktor
+M|TT|traktor
+M|W Serisi Loder|is-makineleri
+B|Massey Ferguson|traktor|modeller
+M|MF 240|traktor
+M|MF 285|traktor
+M|MF 3600|traktor
+M|MF 5700|traktor
+M|MF 7700|traktor
+B|John Deere|traktor,is-makineleri|modeller
+M|5E|traktor
+M|5M|traktor
+M|6M|traktor
+M|6R|traktor
+M|8R|traktor
+B|Case IH|traktor|modeller
+M|Farmall|traktor
+M|Maxxum|traktor
+M|Puma|traktor
+M|Magnum|traktor
+B|Deutz-Fahr|traktor|modeller
+M|Agrotron|traktor
+M|Agrofarm|traktor
+M|5 Serisi|traktor
+M|6 Serisi|traktor
+B|Claas|traktor|modeller
+M|Arion|traktor
+M|Axion|traktor
+M|Axos|traktor
+B|Başak Traktör|traktor|modeller
+M|Başak 2080|traktor
+M|Başak 5080|traktor
+B|Tümosan|traktor|modeller
+M|8000 Serisi|traktor
+M|5000 Serisi|traktor
+B|Hattat|traktor|modeller
+M|T Serisi|traktor
+B|JCB|is-makineleri|modeller
+M|3CX|is-makineleri
+M|4CX|is-makineleri
+M|JS Paletli Ekskavatör|is-makineleri
+M|Telehandler|is-makineleri
+B|Caterpillar|is-makineleri|modeller
+M|Paletli Ekskavatör|is-makineleri
+M|Kepçe Loder|is-makineleri
+M|Dozer|is-makineleri
+M|Greyder|is-makineleri
+B|Komatsu|is-makineleri|modeller
+M|Paletli Ekskavatör|is-makineleri
+M|Lastikli Loder|is-makineleri
+M|Dozer|is-makineleri
+M|Forklift|is-makineleri
+B|Volvo Construction Equipment|is-makineleri|modeller
+M|Ekskavatör|is-makineleri
+M|Lastikli Yükleyici|is-makineleri
+M|Dumper|is-makineleri
+B|Bobcat|is-makineleri|modeller
+M|Mini Yükleyici|is-makineleri
+M|Mini Ekskavatör|is-makineleri
+M|Teleskopik Yükleyici|is-makineleri

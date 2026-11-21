@@ -13,6 +13,7 @@ interface Props {
   disabledHint?: string         // üst seçim yapılmadığında gösterilen metin
   emptyHint?: string            // üst seçim var ama seçenek yoksa
   dark?: boolean
+  error?: string
 }
 
 const useIsMobile = () => {
@@ -25,7 +26,7 @@ const useIsMobile = () => {
 }
 
 /** Tıklayınca açılan seçim menüsü: yazı alanı yok, seçenekler doğrudan listelenir. */
-export default function Dropdown({ label, allLabel, value, options, onChange, disabled, disabledHint, emptyHint, dark }: Props) {
+export default function Dropdown({ label, allLabel, value, options, onChange, disabled, disabledHint, emptyHint, dark, error }: Props) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const root = useRef<HTMLDivElement>(null); const btn = useRef<HTMLButtonElement>(null); const list = useRef<HTMLUListElement>(null)
@@ -81,6 +82,8 @@ export default function Dropdown({ label, allLabel, value, options, onChange, di
         <span className={`truncate ${selected ? '' : dark ? 'text-neutral-400' : 'text-neutral-500'}`}>{shownText}</span>
         <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
+
+      {error && <span role="alert" className="mt-1 block text-sm text-red-700">{error}</span>}
 
       <AnimatePresence>
         {open && !mobile && (

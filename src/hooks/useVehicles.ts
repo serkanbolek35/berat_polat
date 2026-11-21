@@ -3,7 +3,7 @@ import { collection, doc, limit as fsLimit, onSnapshot, orderBy, query, where } 
 import { db } from '../lib/firebase'
 import type { Vehicle } from '../types'
 
-export interface Scope { field: 'categoryId' | 'brandId' | 'modelId' | 'generationId' | 'packageId'; id: string }
+export interface Scope { field: 'categoryId' | 'brandId' | 'modelId' | 'generationId' | 'variantId' | 'packageId'; id: string }
 interface Options { featured?: boolean; max?: number; scope?: Scope | null }
 
 /** Gerçek zamanlı: durum değiştiğinde araç ilgili listeden otomatik düşer/eklenir. */

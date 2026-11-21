@@ -1,35 +1,38 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useForm, type FieldPath } from 'react-hook-form'
+import { useForm, type FieldPath, type UseFormRegister } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { deleteField, doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore'
 import { db } from '../lib/firebase'
-import { newVehicleId, resolveCatalog, saveVehicle, uploadPdf } from '../lib/vehicleOps'
-import { bodyOptionsFor, categories, colors, damageStatuses, driveTypes, equipmentGroups, fuels, panelNames, panelStates, transmissions } from '../data/options'
+import { newVehicleId, saveVehicle, uploadPdf } from '../lib/vehicleOps'
+import { bodyOptionsFor, colors, damageStatuses, driveTypes, equipmentGroups, fuels, panelNames, panelStates, transmissions } from '../data/options'
 import { provinces } from '../data/provinces'
 import type { Vehicle, VehicleImage } from '../types'
 import PhotoManager from './PhotoManager'
-import { useCatalog } from '../hooks/useCatalog'
+import { useCatalogScoped, useEquipment } from '../hooks/useCatalog'
+import Dropdown from '../components/Dropdown'
+import { active, deriveVehicleCatalogFields, matchLegacy, packagesFor, variantsFor } from '../lib/catalogRefs'
+import { Link } from 'react-router-dom'
 import VehicleCard from '../components/VehicleCard'
 
 const optNum = z.number().optional()
 const schema = z.object({
-  category: z.string().min(1, 'Kategori seçin.'),
-  brand: z.string().trim().min(1, 'Marka yazın.'),
-  model: z.string().trim().min(1, 'Model yazın.'),
-  generation: z.string().optional(), package: z.string().optional(), stockNo: z.string().optional(),
-  year: z.number({ invalid_type_error: 'Model yılını girin.' }).int().min(1950, 'Yıl geçersiz.').max(new Date().getFullYear() + 1, 'Yıl geçersiz.'),
+  categoryId: z.string().min(1, 'Kategori seçin.'),
+  brandId: z.string().min(1, 'Marka seçin.'),
+  modelId: z.string().min(1, 'Model seçin.'),
+  generationId: z.string().optional(), variantId: z.string().optional(), packageId: z.string().optional(), stockNo: z.string().optional(),
+  year: z.number({ required_error: 'Model yılını girin.', invalid_type_error: 'Model yılını girin.' }).int().min(1950, 'Yıl geçersiz.').max(new Date().getFullYear() + 1, 'Yıl geçersiz.'),
   bodyType: z.string().optional(), color: z.string().optional(),
   cylinders: optNum, turbo: z.boolean(), firstOwner: z.boolean(), warranty: z.boolean(), authorizedService: z.boolean(),
   province: z.string().optional(), district: z.string().optional(),
   fuel: z.string().min(1, 'Yakıt türünü seçin.'), engineCc: optNum, enginePowerHp: optNum,
   transmission: z.string().min(1, 'Vites türünü seçin.'), driveType: z.string().optional(),
-  mileage: z.number({ invalid_type_error: 'Kilometreyi girin.' }).min(0, 'Kilometre geçersiz.'),
+  mileage: z.number({ required_error: 'Kilometreyi girin.', invalid_type_error: 'Kilometreyi girin.' }).min(0, 'Kilometre geçersiz.'),
   damageStatus: z.string().optional(), panelsVerified: z.boolean(), tramerAmount: optNum, expertNotes: z.string().optional(),
   panels: z.record(z.string()), equipment: z.array(z.string()),
   title: z.string().trim().min(3, 'İlan başlığı yazın.'), description: z.string().optional(),
-  price: z.number({ invalid_type_error: 'Fiyatı girin.' }).positive('Fiyatı girin.'),
+  price: z.number({ required_error: 'Fiyatı girin.', invalid_type_error: 'Fiyatı girin.' }).positive('Fiyatı girin.'),
   currency: z.enum(['TRY', 'EUR', 'USD']),
   negotiable: z.boolean(), exchange: z.boolean(), financing: z.boolean(), featured: z.boolean(),
   videoUrl: z.string().url('Geçerli bir bağlantı girin.').optional().or(z.literal('')),
@@ -37,7 +40,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>
 
 const steps: { name: string; fields: FieldPath<FormValues>[] }[] = [
-  { name: 'Kimlik', fields: ['category', 'brand', 'model', 'year'] },
+  { name: 'Kimlik', fields: ['categoryId', 'brandId', 'modelId', 'year'] },
   { name: 'Teknik', fields: ['fuel', 'transmission', 'mileage'] },
   { name: 'Hasar', fields: ['tramerAmount'] },
   { name: 'Donanım', fields: [] },
@@ -46,27 +49,27 @@ const steps: { name: string; fields: FieldPath<FormValues>[] }[] = [
   { name: 'Önizleme', fields: [] },
 ]
 const empty: FormValues = {
-  category: 'Otomobil', brand: '', model: '', year: new Date().getFullYear(), fuel: '', transmission: '', mileage: 0,
-  damageStatus: 'Belirtilmemiş', panelsVerified: false, turbo: false, firstOwner: false, warranty: false, authorizedService: false, panels: {}, equipment: [], title: '', price: 0, currency: 'TRY',
+  categoryId: '', brandId: '', modelId: '', generationId: '', variantId: '', packageId: '', year: new Date().getFullYear(), fuel: '', transmission: '', mileage: undefined as unknown as number,
+  damageStatus: 'Belirtilmemiş', panelsVerified: false, turbo: false, firstOwner: false, warranty: false, authorizedService: false, panels: {}, equipment: [], title: '', price: undefined as unknown as number, currency: 'TRY',
   negotiable: false, exchange: false, financing: false, featured: false,
 }
-function CatalogSelect({ label, value, options, onChange, error }: { label: string; value: string; options: string[]; onChange: (v: string) => void; error?: string }) {
-  const [custom, setCustom] = useState(false)
-  const isCustom = custom || (value !== '' && !options.includes(value))
-  return (
-    <label className="block text-sm font-medium">{label}
-      {isCustom ? (
-        <span className="mt-1.5 flex gap-2"><input className="input" value={value} onChange={(e) => onChange(e.target.value)} />
-          <button type="button" className="shrink-0 text-xs underline" onClick={() => { setCustom(false); onChange('') }}>Listeden seç</button></span>
-      ) : (
-        <select className="input mt-1.5" value={value} onChange={(e) => { if (e.target.value === '__other') { setCustom(true); onChange('') } else onChange(e.target.value) }}>
-          <option value="">Seçin</option>{options.map((o) => <option key={o}>{o}</option>)}<option value="__other">Listede yok, elle yaz</option></select>
-      )}
-      {error && <span role="alert" className="mt-1 block text-sm text-red-700">{error}</span>}
-    </label>
-  )
+// valueAsNumber boş alanı NaN yapıp kutuya "NaN" yazdırıyordu; bunun yerine boş/geçersiz değer undefined olur.
+const toNum = (v: unknown) => { const n = Number(v); return v === '' || v == null || Number.isNaN(n) ? undefined : n }
+const opt = { setValueAs: toNum }
+const req = { setValueAs: toNum }
+
+// Bu yardımcı bileşenler form bileşeninin DIŞINDA tanımlı olmalı: içeride tanımlanırsa her çizimde yeni bileşen sayılır,
+// alanlar sıfırlanır ve yazarken odak kaybolur.
+type Reg = UseFormRegister<FormValues>
+function F({ label, err, children }: { label: string; err?: string; children: React.ReactNode }) {
+  return <label className="block text-sm font-medium">{label}{children}{err && <span role="alert" className="mt-1 block text-sm text-red-700">{err}</span>}</label>
 }
-const opt = { setValueAs: (v: string) => (v === '' || v == null ? undefined : Number(v)) }
+function Check({ r, name, label }: { r: Reg; name: 'panelsVerified' | 'turbo' | 'firstOwner' | 'warranty' | 'authorizedService' | 'negotiable' | 'exchange' | 'financing' | 'featured'; label: string }) {
+  return <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-[#ff6a13]" {...r(name)} />{label}</label>
+}
+function Select({ r, name, list, placeholder }: { r: Reg; name: 'fuel' | 'transmission' | 'driveType' | 'bodyType' | 'color' | 'damageStatus' | 'province'; list: string[]; placeholder?: string }) {
+  return <select className="input mt-1.5" {...r(name)}><option value="">{placeholder ?? 'Seçin'}</option>{list.map((x) => <option key={x}>{x}</option>)}</select>
+}
 
 export default function VehicleForm() {
   const { id: param } = useParams(); const nav = useNavigate()
@@ -81,6 +84,7 @@ export default function VehicleForm() {
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const savedRef = useRef(!isNew)
+  const [legacy, setLegacy] = useState<Partial<Record<'category' | 'brand' | 'model' | 'generation' | 'variant' | 'package', string>> | null>(null)
 
   const { register, handleSubmit, trigger, watch, setValue, getValues, reset, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: empty })
 
@@ -90,6 +94,7 @@ export default function VehicleForm() {
       if (!s.exists()) { setMsg({ ok: false, t: 'Araç bulunamadı.' }); return }
       const v = { id: s.id, images: [], ...s.data() } as unknown as Vehicle
       setExisting(v); setImages(v.images ?? []); setPdf(v.expertReportUrl)
+      if (!v.brandId && v.brand) setLegacy({ category: v.category, brand: v.brand, model: v.model, generation: v.generation, variant: v.variant, package: v.package }) // eski ilan: adlar katalog kimliklerine eşlenecek
       reset({ ...empty, ...(Object.fromEntries(Object.keys(empty).map((k) => [k, (v as unknown as Record<string, unknown>)[k]]).filter(([, x]) => x !== undefined)) as Partial<FormValues>), videoUrl: v.videoUrl ?? '' })
       setReady(true)
     })
@@ -97,37 +102,48 @@ export default function VehicleForm() {
 
   const w = watch()
   const eq = w.equipment ?? []
-  const cat = useCatalog()
+  const cat = useCatalogScoped(w.brandId, w.modelId)
+  const equipment = useEquipment()
   const pick = (name: FieldPath<FormValues>, v: string, clear: FieldPath<FormValues>[] = []) => {
     setValue(name, v as never, { shouldDirty: true, shouldValidate: !!errors[name as keyof typeof errors] })
     clear.forEach((k) => setValue(k, '' as never, { shouldDirty: true }))
   }
-  const catOpts = cat.categories.length ? cat.categories.map((x) => x.name) : categories
-  const brandOpts = cat.brands.filter((b) => !b.categories?.length || b.categories.includes(w.category)).map((b) => b.name)
-  const brandObj = cat.brands.find((b) => b.name === w.brand)
-  const modelObj = brandObj ? cat.models.find((m) => m.brandId === brandObj.id && m.name === w.model) : undefined
-  const modelOpts = brandObj ? cat.models.filter((m) => m.brandId === brandObj.id).map((m) => m.name) : []
-  const genObj = modelObj ? cat.generations.find((g) => g.modelId === modelObj.id && g.name === w.generation) : undefined
-  const genOpts = modelObj ? cat.generations.filter((g) => g.modelId === modelObj.id).map((g) => g.name) : []
-  const pkgOpts = modelObj ? cat.packages.filter((x) => x.modelId === modelObj.id && (!genObj || !x.generationId || x.generationId === genObj.id)).map((x) => x.name) : []
+  const categories = active(cat.categories)
+  const categoryName = categories.find((x) => x.id === w.categoryId)?.name
+  const brandOpts = active(cat.brands).filter((b) => !w.categoryId || !b.categoryIds?.length || b.categoryIds.includes(w.categoryId))
+  const modelOpts = w.brandId ? active(cat.models).filter((m) => m.brandId === w.brandId && (!w.categoryId || !m.categoryIds?.length || m.categoryIds.includes(w.categoryId))) : []
+  const genOpts = w.modelId ? active(cat.generations).filter((g) => g.modelId === w.modelId) : []
+  const genObj = genOpts.find((g) => g.id === w.generationId)
+  const varOpts = w.generationId ? variantsFor(cat.variants, w.generationId) : []
+  const varObj = varOpts.find((v) => v.id === w.variantId)
+  const genName = (id?: string | null) => cat.generations.find((g) => g.id === id)?.name
+  const pkgOpts = w.modelId ? packagesFor(cat.packages, w.modelId, genObj, varObj).map((p) => ({ id: p.id, name: `${genObj ? p.name : `${p.name}${p.generationId ? ` · ${genName(p.generationId) ?? ''}` : ''}`}${p.verified ? '' : ' (doğrulanmamış)'}` })) : []
+  const names = useMemo(() => deriveVehicleCatalogFields(w, cat), [w, cat])
+  // Eski ilanlar: yüklenebilen katalog dilimleri geldikçe adları kimliklere eşle
+  useEffect(() => {
+    if (!legacy) return
+    const m = matchLegacy(legacy, cat); const cur = getValues()
+    ;(['categoryId', 'brandId', 'modelId', 'generationId', 'variantId', 'packageId'] as const).forEach((k) => { if (m[k] && !cur[k]) setValue(k, m[k]!, { shouldDirty: true }) })
+  }, [legacy, cat, getValues, setValue])
   const eqGroups = useMemo(() => {
     const g: Record<string, string[]> = Object.fromEntries(Object.entries(equipmentGroups).map(([k, v]) => [k, [...v]]))
-    cat.equipment.forEach((e) => { g[e.group] ??= []; if (!Object.values(g).some((l) => l.includes(e.name))) g[e.group].push(e.name) })
+    equipment.forEach((e) => { g[e.group] ??= []; if (!Object.values(g).some((l) => l.includes(e.name))) g[e.group].push(e.name) })
     return g
-  }, [cat.equipment])
+  }, [equipment])
 
   const persist = async (values: FormValues, status: Vehicle['status']) => {
     setBusy(true); setMsg(null)
     try {
-      const ids = await resolveCatalog(values, cat)
+      const d = deriveVehicleCatalogFields(values, cat)
+      if (d.errors.length) { setMsg({ ok: false, t: d.errors.join(' ') }); setBusy(false); return }
       const verified = values.panelsVerified
       const panels = verified ? Object.fromEntries(panelNames.map((p) => [p, values.panels?.[p] ?? 'Orijinal'])) : {}
       const count = (...st: string[]) => Object.values(panels).filter((x) => st.includes(x)).length
+      const orDelete = (id?: string) => id || deleteField()
       const data: Record<string, unknown> = {
         ...values, panels, paintedCount: count('Boyalı', 'Lokal Boyalı'), replacedCount: count('Değişen'),
-        brand: ids.brandName ?? values.brand, model: ids.modelName ?? values.model, generation: ids.generationName ?? deleteField(), package: ids.packageName ?? deleteField(),
-        categoryId: ids.categoryId ?? deleteField(), brandId: ids.brandId ?? deleteField(), modelId: ids.modelId ?? deleteField(),
-        generationId: ids.generationId ?? deleteField(), packageId: ids.packageId ?? deleteField(),
+        category: d.category ?? deleteField(), brand: d.brand ?? '', model: d.model ?? '', generation: d.generation ?? deleteField(), variant: d.variant ?? deleteField(), package: d.package ?? deleteField(),
+        categoryId: values.categoryId, brandId: values.brandId, modelId: values.modelId, generationId: orDelete(values.generationId), variantId: orDelete(values.variantId), packageId: orDelete(values.packageId),
         videoUrl: values.videoUrl || deleteField(), images, status, expertReportUrl: pdf ?? deleteField(),
       }
       if (status === 'published' && !existing?.listedAt) data.listedAt = serverTimestamp()
@@ -150,20 +166,10 @@ export default function VehicleForm() {
   }
 
   const preview = useMemo<Vehicle>(() => ({
-    ...(w as unknown as Vehicle), id: vid, listingNo: existing?.listingNo ?? 'Otomatik', status: 'published', images, price: w.price || 0,
-  }), [w, vid, images, existing])
+    ...(w as unknown as Vehicle), category: names.category ?? '', brand: names.brand ?? '', model: names.model ?? '', generation: names.generation, package: names.package, id: vid, listingNo: existing?.listingNo ?? 'Otomatik', status: 'published', images, price: w.price || 0, mileage: w.mileage ?? 0,
+  }), [w, vid, images, existing, names])
 
   if (!ready) return <p className="text-neutral-600">{msg?.t ?? 'Yükleniyor…'}</p>
-
-  const F = ({ label, name, err, children }: { label: string; name?: string; err?: string; children: React.ReactNode }) => (
-    <label className="block text-sm font-medium">{label}{children}{err && <span role="alert" className="mt-1 block text-sm text-red-700">{err}</span>}{name && null}</label>
-  )
-  const Check = ({ name, label }: { name: 'panelsVerified' | 'turbo' | 'firstOwner' | 'warranty' | 'authorizedService' | 'negotiable' | 'exchange' | 'financing' | 'featured'; label: string }) => (
-    <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-[#ff6a13]" {...register(name)} />{label}</label>
-  )
-  const Select = ({ name, list, placeholder }: { name: 'category' | 'fuel' | 'transmission' | 'driveType' | 'bodyType' | 'color' | 'damageStatus' | 'province'; list: string[]; placeholder?: string }) => (
-    <select className="input mt-1.5" {...register(name)}><option value="">{placeholder ?? 'Seçin'}</option>{list.map((x) => <option key={x}>{x}</option>)}</select>
-  )
 
   return (
     <div className="max-w-4xl">
@@ -176,36 +182,38 @@ export default function VehicleForm() {
 
       <form onSubmit={(e) => e.preventDefault()} className="mt-6 rounded-2xl bg-white p-6" noValidate>
         {step === 0 && <div className="grid gap-4 sm:grid-cols-2">
-          <CatalogSelect label="Kategori" value={w.category} options={catOpts} error={errors.category?.message} onChange={(v) => pick('category', v)} />
+          <Dropdown label="Kategori" allLabel="Seçiniz" value={w.categoryId} options={categories} emptyHint="Katalog boş" error={errors.categoryId?.message} onChange={(id) => pick('categoryId', id, ['brandId', 'modelId', 'generationId', 'variantId', 'packageId'])} />
           <F label="Stok no"><input className="input mt-1.5" {...register('stockNo')} /></F>
-          <CatalogSelect label="Marka" value={w.brand} options={brandOpts} error={errors.brand?.message} onChange={(v) => pick('brand', v, ['model', 'generation', 'package'])} />
-          <CatalogSelect label="Model" value={w.model} options={modelOpts} error={errors.model?.message} onChange={(v) => pick('model', v, ['generation', 'package'])} />
-          <CatalogSelect label="Nesil" value={w.generation ?? ''} options={genOpts} onChange={(v) => pick('generation', v, ['package'])} />
-          <CatalogSelect label="Paket" value={w.package ?? ''} options={pkgOpts} onChange={(v) => pick('package', v)} />
-          <F label="Model yılı" err={errors.year?.message}><input className="input mt-1.5" inputMode="numeric" {...register('year', { valueAsNumber: true })} /></F>
-          <F label="Kasa tipi / alt kategori"><Select name="bodyType" list={bodyOptionsFor(w.category)} /></F>
-          <F label="Renk"><Select name="color" list={colors} /></F>
+          <Dropdown label="Marka" allLabel="Seçiniz" value={w.brandId} options={brandOpts} emptyHint="Bu kategoride marka yok" error={errors.brandId?.message} onChange={(id) => pick('brandId', id, ['modelId', 'generationId', 'variantId', 'packageId'])} />
+          <Dropdown label="Model" allLabel="Seçiniz" value={w.modelId} options={modelOpts} disabled={!w.brandId} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" error={errors.modelId?.message} onChange={(id) => pick('modelId', id, ['generationId', 'variantId', 'packageId'])} />
+          <Dropdown label="Nesil / Şasi" allLabel="Seçilmedi" value={w.generationId ?? ''} options={genOpts.map((g) => ({ id: g.id, name: g.startYear ? `${g.name} (${g.startYear}–${g.endYear ?? ''})` : g.name }))} disabled={!w.modelId} disabledHint="Önce model seçin" emptyHint="Tanımlı nesil yok" onChange={(id) => pick('generationId', id, ['variantId', 'packageId'])} />
+          <Dropdown label="Motor / Sürüm" allLabel="Seçilmedi" value={w.variantId ?? ''} options={varOpts} disabled={!w.generationId} disabledHint="Önce nesil seçin" emptyHint="Tanımlı sürüm yok" onChange={(id) => pick('variantId', id, ['packageId'])} />
+          <Dropdown label="Paket" allLabel="Seçilmedi" value={w.packageId ?? ''} options={pkgOpts} disabled={!w.modelId} disabledHint="Önce model seçin" emptyHint="Tanımlı paket yok" onChange={(id) => pick('packageId', id)} />
+          <p className="text-sm text-neutral-600 sm:col-span-2">Listede olmayan bir marka, model, nesil, sürüm veya paket mi var? <Link className="underline" to="/admin/katalog" target="_blank">Katalogdan ekleyin</Link>, sonra bu sayfada yeniden seçin. Böylece ilan filtrelerde doğru görünür.</p>
+          <F label="Model yılı" err={errors.year?.message}><input className="input mt-1.5" inputMode="numeric" {...register('year', req)} /></F>
+          <F label="Kasa tipi / alt kategori"><Select r={register} name="bodyType" list={bodyOptionsFor(categoryName)} /></F>
+          <F label="Renk"><Select r={register} name="color" list={colors} /></F>
         </div>}
 
         {step === 1 && <div className="grid gap-4 sm:grid-cols-2">
-          <F label="Yakıt" err={errors.fuel?.message}><Select name="fuel" list={fuels} /></F>
-          <F label="Vites" err={errors.transmission?.message}><Select name="transmission" list={transmissions} /></F>
-          <F label="Çekiş"><Select name="driveType" list={driveTypes} /></F>
-          <F label="Kilometre" err={errors.mileage?.message}><input className="input mt-1.5" inputMode="numeric" {...register('mileage', { valueAsNumber: true })} /></F>
+          <F label="Yakıt" err={errors.fuel?.message}><Select r={register} name="fuel" list={fuels} /></F>
+          <F label="Vites" err={errors.transmission?.message}><Select r={register} name="transmission" list={transmissions} /></F>
+          <F label="Çekiş"><Select r={register} name="driveType" list={driveTypes} /></F>
+          <F label="Kilometre" err={errors.mileage?.message}><input className="input mt-1.5" inputMode="numeric" {...register('mileage', req)} /></F>
           <F label="Motor hacmi (cc)"><input className="input mt-1.5" inputMode="numeric" {...register('engineCc', opt)} /></F>
           <F label="Motor gücü (HP)"><input className="input mt-1.5" inputMode="numeric" {...register('enginePowerHp', opt)} /></F>
           <F label="Silindir sayısı"><input className="input mt-1.5" inputMode="numeric" {...register('cylinders', opt)} /></F>
-          <div className="flex items-end"><Check name="turbo" label="Turbo" /></div>
+          <div className="flex items-end"><Check r={register} name="turbo" label="Turbo" /></div>
         </div>}
 
         {step === 2 && <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
-            <F label="Hasar durumu"><Select name="damageStatus" list={damageStatuses} /></F>
+            <F label="Hasar durumu"><Select r={register} name="damageStatus" list={damageStatuses} /></F>
             <F label="TRAMER toplam tutarı (₺)" err={errors.tramerAmount?.message}><input className="input mt-1.5" inputMode="numeric" {...register('tramerAmount', opt)} /></F>
           </div>
-          <div className="flex flex-wrap gap-x-6"><Check name="firstOwner" label="İlk sahibinden" /><Check name="warranty" label="Garantili" /><Check name="authorizedService" label="Yetkili servis bakımlı" /></div>
+          <div className="flex flex-wrap gap-x-6"><Check r={register} name="firstOwner" label="İlk sahibinden" /><Check r={register} name="warranty" label="Garantili" /><Check r={register} name="authorizedService" label="Yetkili servis bakımlı" /></div>
           <fieldset><legend className="mb-2 text-sm font-medium">Kaporta durumu</legend>
-            <Check name="panelsVerified" label="Kaporta bilgilerini kontrol ettim ve doğruluyorum (işaretlenmezse sitede gösterilmez ve araç “hatasız” sayılmaz)" />
+            <Check r={register} name="panelsVerified" label="Kaporta bilgilerini kontrol ettim ve doğruluyorum (işaretlenmezse sitede gösterilmez ve araç “hatasız” sayılmaz)" />
             <div className="grid gap-2 sm:grid-cols-2">{panelNames.map((p) => (
               <label key={p} className="flex items-center justify-between gap-3 rounded-xl bg-paper px-3 py-2 text-sm">{p}
                 <select disabled={!w.panelsVerified} className="rounded-lg border border-neutral-300 bg-white px-2 py-1.5 disabled:opacity-50" value={w.panels?.[p] ?? 'Orijinal'} onChange={(e) => setValue('panels', { ...getValues('panels'), [p]: e.target.value }, { shouldDirty: true })}>
@@ -227,12 +235,12 @@ export default function VehicleForm() {
         </div>}
 
         {step === 4 && <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2"><F label="İlan başlığı" err={errors.title?.message}><input className="input mt-1.5" {...register('title')} onFocus={() => { if (!getValues('title')) setValue('title', [getValues('brand'), getValues('model'), getValues('package')].filter(Boolean).join(' ')) }} /></F></div>
-          <F label="Fiyat" err={errors.price?.message}><input className="input mt-1.5" inputMode="numeric" {...register('price', { valueAsNumber: true })} /></F>
+          <div className="sm:col-span-2"><F label="İlan başlığı" err={errors.title?.message}><input className="input mt-1.5" {...register('title')} onFocus={() => { if (!getValues('title')) setValue('title', [names.brand, names.model, names.variant ?? names.package].filter(Boolean).join(' ')) }} /></F></div>
+          <F label="Fiyat" err={errors.price?.message}><input className="input mt-1.5" inputMode="numeric" {...register('price', req)} /></F>
           <F label="Para birimi"><select className="input mt-1.5" {...register('currency')}><option value="TRY">₺ TL</option><option value="EUR">€ Euro</option><option value="USD">$ Dolar</option></select></F>
-          <F label="İl"><Select name="province" list={provinces} /></F>
+          <F label="İl"><Select r={register} name="province" list={provinces} /></F>
           <F label="İlçe"><input className="input mt-1.5" {...register('district')} /></F>
-          <div className="flex flex-wrap gap-x-6 sm:col-span-2"><Check name="negotiable" label="Pazarlık payı var" /><Check name="exchange" label="Takas olur" /><Check name="financing" label="Kredi uygun" /><Check name="featured" label="Öne çıkar" /></div>
+          <div className="flex flex-wrap gap-x-6 sm:col-span-2"><Check r={register} name="negotiable" label="Pazarlık payı var" /><Check r={register} name="exchange" label="Takas olur" /><Check r={register} name="financing" label="Kredi uygun" /><Check r={register} name="featured" label="Öne çıkar" /></div>
           <div className="sm:col-span-2"><F label="Açıklama"><textarea className="input mt-1.5 min-h-36 py-3" {...register('description')} /></F></div>
           <div className="sm:col-span-2"><F label="YouTube video bağlantısı" err={errors.videoUrl?.message}><input className="input mt-1.5" {...register('videoUrl')} placeholder="https://www.youtube.com/watch?v=…" /></F></div>
         </div>}

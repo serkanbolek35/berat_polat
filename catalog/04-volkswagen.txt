@@ -1,0 +1,117 @@
+B|Volkswagen|otomobil,suv,elektrikli-araclar,minibus,kamyonet,pick-up|derin
+M|Polo
+GG|86,1975,1981,Hatchback;86C,1981,1994,Hatchback;6N,1994,2002,Hatchback;9N,2001,2009,Hatchback;6R,2009,2014,Hatchback;6C,2014,2017,Hatchback;AW,2017,-,Hatchback
+V|1.0;1.2;1.4;1.6;1.8 GTI|B|9N,6R,6C
+V|1.4 TDI;1.9 TDI|D|9N
+V|1.2 TSI;1.4 TSI;1.2 TDI;1.4 TDI;1.6 TDI|B|6R
+V|1.2 TDI;1.4 TDI;1.6 TDI|D|6R,6C
+V|1.0 TSI;1.2 TSI;1.4 TSI;1.8 TSI GTI|B|6C
+V|1.0 TSI;1.0 MPI;2.0 TSI GTI|B|AW
+V|1.6 TDI|D|AW
+P|Trendline;Comfortline;Highline;Sportline|6R,6C|-|-
+P|Trendline;Comfortline;Highline;R-Line;Life;Style|AW|-|-
+M|Golf
+GG|Golf 1,1974,1983,Hatchback;Golf 2,1983,1992,Hatchback;Golf 3,1991,1997,Hatchback;Golf 4,1997,2003,Hatchback;Golf 5,2003,2008,Hatchback;Golf 6,2008,2012,Hatchback;Golf 7,2012,2019,Hatchback;Golf 8,2019,-,Hatchback
+V|1.2 TSI;1.4 TSI;1.6;2.0 TSI|B|Golf 6
+V|1.6 TDI;2.0 TDI|D|Golf 6
+V|1.0 TSI;1.2 TSI;1.4 TSI;1.5 TSI;2.0 TSI|B|Golf 7
+V|1.6 TDI;2.0 TDI|D|Golf 7
+V|1.0 TSI;1.5 TSI;1.5 eTSI;2.0 TSI|B|Golf 8
+V|2.0 TDI|D|Golf 8
+V|1.4 TSI;1.6;1.6 FSI;2.0 FSI|B|Golf 5
+V|1.9 TDI;2.0 TDI|D|Golf 5
+V|1.4;1.6;1.8T;2.0|B|Golf 4
+V|1.9 TDI|D|Golf 4
+P|Trendline;Comfortline;Highline;GTI;GTD;R|Golf 5,Golf 6|-|-
+P|Trendline;Comfortline;Highline;R-Line;GTI;GTD;GTE;R;Alltrack|Golf 7|-|-
+P|Life;Style;R-Line;GTI;GTD;GTE;R|Golf 8|-|-
+M|Passat
+GG|B1,1973,1980,Sedan;B2,1980,1988,Sedan;B3,1988,1993,Sedan;B4,1993,1996,Sedan;B5,1996,2005,Sedan;B6,2005,2010,Sedan;B7,2010,2014,Sedan;B8,2014,2023,Sedan;B9,2023,-,Variant
+V|1.6;1.8;1.8T;2.0;2.8 V6|B|B5
+V|1.9 TDI;2.5 TDI|D|B5
+V|1.4 TSI;1.8 TSI;2.0 FSI;3.2 V6|B|B6
+V|1.6 TDI;2.0 TDI|D|B6,B7
+V|1.4 TSI;1.8 TSI;2.0 TSI|B|B7
+V|1.4 TSI;1.5 TSI;1.8 TSI;2.0 TSI|B|B8
+V|1.6 TDI;2.0 TDI|D|B8
+V|1.4 TSI GTE|P|B8
+V|1.5 eTSI;2.0 TSI|B|B9
+V|2.0 TDI|D|B9
+P|Trendline;Comfortline;Highline;Sportline|B6,B7|-|-
+P|Trendline;Comfortline;Highline;R-Line;Business;Alltrack|B8|-|-
+P|Business;Elegance;R-Line|B9|-|-
+M|Jetta
+GG|A1,1979,1984,Sedan;A2,1984,1992,Sedan;A3,1992,1998,Sedan;A4,1998,2005,Sedan;A5,2005,2010,Sedan;A6,2010,2018,Sedan;A7,2018,-,Sedan
+V|1.4 TSI;1.6;2.0|B|A5,A6
+V|1.6 TDI;2.0 TDI|D|A5,A6
+V|1.4 TSI|B|A7
+M|Arteon
+GG|3H,2017,2024,Fastback
+V|1.5 TSI;2.0 TSI;R|B|3H
+V|2.0 TDI|D|3H
+P|Elegance;R-Line|3H|-|-
+M|Tiguan|suv
+GG|5N,2007,2016,SUV;AD1,2016,2024,SUV;CT1,2024,-,SUV
+V|1.4 TSI;2.0 TSI|B|5N,AD1
+V|2.0 TDI|D|5N,AD1
+V|1.5 TSI|B|AD1,CT1
+V|2.0 TDI|D|CT1
+P|Trendline;Comfortline;Highline;Sport&Style;R-Line;Track&Field|5N|-|-
+P|Trendline;Comfortline;Highline;R-Line;Elegance|AD1|-|-
+M|Touareg|suv
+GG|7L,2002,2010,SUV;7P,2010,2018,SUV;CR,2018,-,SUV
+V|3.2 V6;3.6 V6;4.2 V8|B|7L
+V|2.5 TDI;3.0 TDI|D|7L
+V|3.6 V6;3.0 TSI|B|7P,CR
+V|3.0 TDI|D|7P,CR
+M|T-Roc|suv
+GG|A1,2017,2025,SUV
+V|1.0 TSI;1.5 TSI;2.0 TSI R|B|A1
+V|1.6 TDI;2.0 TDI|D|A1
+M|T-Cross|suv
+GG|C1,2018,-,SUV
+V|1.0 TSI;1.5 TSI|B|C1
+M|Taigo|suv
+GG|CS,2021,-,SUV Coupe
+V|1.0 TSI|B|CS
+M|Touran
+GG|1T,2003,2015,Minivan;5T,2015,-,Minivan
+V|1.4 TSI;1.6;2.0 FSI|B|1T
+V|1.9 TDI;2.0 TDI|D|1T
+V|1.2 TSI;1.4 TSI;1.5 TSI|B|5T
+V|1.6 TDI;2.0 TDI|D|5T
+M|Sharan
+GG|7M,1995,2010,Minivan;7N,2010,2022,Minivan
+M|Scirocco
+GG|Scirocco 1,1974,1981,Coupe;Scirocco 2,1981,1992,Coupe;Scirocco 3,2008,2017,Coupe
+M|Beetle
+GG|New Beetle (9C),1998,2010,Hatchback;Beetle (A5),2011,2019,Hatchback
+M|Caddy|kamyonet,minibus
+GG|9K,1995,2004,Van;2K,2003,2020,Van;SA,2020,-,Doğrulanmadı (kullanıcı listesinden);SB,2020,-,Van
+V|1.2 TSI;1.4;1.6;2.0 SDI|B|2K
+V|1.6 TDI;1.9 TDI;2.0 TDI|D|2K
+V|1.5 TSI|B|SB
+V|2.0 TDI|D|SB
+M|Transporter|minibus,kamyonet
+GG|T3,1979,1992,Van;T4,1990,2003,Van;T5,2003,2015,Van;T6,2015,2019,Van;T6.1,2019,2024,Van;T7,2022,-,Van
+V|1.9 TDI;2.5 TDI|D|T4
+V|1.9 TDI;2.0 TDI;2.5 TDI|D|T5
+V|2.0 TDI|D|T6,T6.1
+M|Caravelle|minibus
+GG|T4 Caravelle,1990,2003,Minibüs;T5 Caravelle,2003,2015,Minibüs;T6 Caravelle,2015,2019,Minibüs;T6.1 Caravelle,2019,2024,Minibüs
+M|Multivan|minibus
+GG|T5 Multivan,2003,2015,Minibüs;T6 Multivan,2015,2019,Minibüs;T6.1 Multivan,2019,2024,Minibüs;T7 Multivan,2021,-,Minibüs
+M|Amarok|pick-up
+GG|2H,2010,2022,Pick-up;NF,2022,-,Pick-up
+V|2.0 TDI;3.0 TDI V6|D|2H
+M|Crafter|minibus,kamyonet
+GG|Crafter 1,2006,2016,Van;Crafter 2,2016,-,Van
+V|2.0 TDI;2.5 TDI|D|*
+M|ID.3|elektrikli-araclar
+GG|ID.3,2020,-,Hatchback
+M|ID.4|elektrikli-araclar,suv
+GG|ID.4,2021,-,SUV
+M|ID.5|elektrikli-araclar,suv
+GG|ID.5,2021,-,SUV Coupe
+M|ID.7|elektrikli-araclar
+GG|ID.7,2023,-,Sedan

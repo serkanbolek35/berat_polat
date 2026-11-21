@@ -1,0 +1,68 @@
+B|Fiat Professional|kamyonet,minibus|modeller
+M|Doblo Cargo
+M|Fiorino
+M|Scudo
+M|Talento
+M|Ducato
+M|Fullback|pick-up
+B|Iveco|kamyonet,kamyon,minibus,otobus,cekici|modeller
+M|Daily
+M|Eurocargo|kamyon
+M|Stralis|cekici
+M|S-Way|cekici
+M|Trakker|kamyon
+M|Massif|arazi-araclari
+B|MAN|kamyon,cekici,otobus|modeller
+M|TGL|kamyon
+M|TGM|kamyon
+M|TGS|kamyon
+M|TGX|cekici
+M|Lion's Coach|otobus
+B|DAF|kamyon,cekici|modeller
+M|LF|kamyon
+M|CF|kamyon,cekici
+M|XF|cekici
+M|XG|cekici
+B|Scania|kamyon,cekici,otobus|modeller
+M|P Serisi|kamyon
+M|G Serisi|kamyon,cekici
+M|R Serisi|cekici
+M|S Serisi|cekici
+M|Touring|otobus
+B|Volvo Trucks|kamyon,cekici|modeller
+M|FH|cekici
+M|FM|kamyon,cekici
+M|FMX|kamyon
+M|FL|kamyon
+B|BMC|kamyon,cekici,otobus,midibus,kamyonet|modeller
+M|Fatih|kamyon
+M|Profesyonel|kamyon,cekici
+M|Pro|kamyon
+M|Levend|midibus
+M|Probus|otobus
+M|Tuğra|kamyon
+B|Temsa|otobus,midibus,minibus|modeller
+M|Safir|otobus
+M|Maraton|otobus
+M|MD9|otobus
+M|Prestij|midibus
+M|Avenue|otobus
+B|Otokar|otobus,midibus,kamyon|modeller
+M|Sultan|midibus
+M|Vectio|otobus
+M|Doruk|midibus
+M|Navigo|midibus
+M|Kent|otobus
+B|Karsan|otobus,midibus,minibus|modeller
+M|Jest|minibus
+M|Atak|midibus
+M|e-Atak|midibus
+M|e-Jest|minibus
+M|Star|midibus
+B|Anadolu Isuzu|kamyon,otobus,midibus,kamyonet|modeller
+M|NPR|kamyon
+M|NQR|kamyon
+M|NLR|kamyonet
+M|Novo|midibus
+M|Citiport|otobus
+M|Turquoise|otobus

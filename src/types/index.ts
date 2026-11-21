@@ -46,6 +46,8 @@ export interface Vehicle {
   brandId?: string
   modelId?: string
   generationId?: string
+  variantId?: string
+  variant?: string
   packageId?: string
   tramerAmount?: number
   equipment?: string[]
