@@ -1,0 +1,134 @@
+# BEP CAR Arazi / SUV / Pick-up Marka-Model-Kasa-Paket Kataloğu raporundan eklenenler.
+# Yalnızca model adları ve üretim yılı bilinen kasa kodları eklenmiştir. Raporun marka geneli paket listeleri eklenmemiştir
+# (hangi model/nesil/yıla ait oldukları belirtilmediği için); bkz. catalog/rapor-arazi-suv-pickup-paket-adaylari.txt
+# ---- Yeni markalar
+B|DFM|suv|modeller
+MM|suv|AX7
+B|DFSK|suv,minibus|modeller
+MM|suv|Glory 500;Glory 580;Glory 600;Fengon 5;Fengon 7
+B|Forthing|otomobil,suv,elektrikli-araclar|modeller
+MM|suv|T5 EVO;T5;Friday
+MM|otomobil|U-Tour
+B|Foton|suv,pick-up|modeller
+MM|pick-up|Tunland
+MM|suv|Sauvana
+B|GMC|suv,pick-up,elektrikli-araclar|modeller
+MM|suv|Terrain;Acadia;Yukon;Yukon XL
+MM|suv,elektrikli-araclar|Hummer EV SUV
+B|Hongqi|suv,elektrikli-araclar|modeller
+MM|suv|HS3;HS5;HS7
+MM|suv,elektrikli-araclar|E-HS9
+B|Hummer|suv,arazi-araclari,elektrikli-araclar|modeller
+MM|suv,arazi-araclari|H1
+MM|suv|H2;H3
+MM|suv,elektrikli-araclar|Hummer EV SUV
+B|Mahindra|suv,arazi-araclari,elektrikli-araclar|modeller
+MM|suv|XUV300;XUV500;XUV700;Scorpio
+MM|suv,elektrikli-araclar|XUV400
+MM|suv,arazi-araclari|Thar;Bolero
+B|Santana|suv,arazi-araclari|modeller
+MM|suv,arazi-araclari|PS-10;300;350;Anibal
+B|Seres|suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Seres 3;Seres 5;Seres 7
+B|Skywell|suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|ET5;BE11
+B|SWM|suv|modeller
+MM|suv|G01;G01F;G03F;G05 Pro
+B|Voyah|otomobil,suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Free;Courage
+MM|otomobil,elektrikli-araclar|Dream
+# ---- Mevcut markalara eksik modeller
+B|Aston Martin|suv|modeller
+MM|suv|DBX707
+B|Audi|suv,elektrikli-araclar|derin
+MM|suv,elektrikli-araclar|Q6 e-tron
+M|Q6 e-tron
+GG|GF,2024,-,SUV
+V|Q6 e-tron;Q6 e-tron quattro;SQ6 e-tron|E|GF
+B|Bentley|suv|modeller
+MM|suv|Bentayga EWB
+B|BYD|suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Song Plus
+B|Chery|suv|modeller
+MM|suv|Tiggo 4 Pro;Tiggo 7 Pro;Tiggo 8 Pro
+B|Chevrolet|suv,arazi-araclari|kismi
+MM|suv|Trailblazer;Equinox;Traverse
+MM|suv,arazi-araclari|Niva
+B|Chrysler|suv|modeller
+MM|suv|Aspen
+B|Daihatsu|suv,arazi-araclari|modeller
+MM|suv,arazi-araclari|Taft;Rugger
+B|Fiat|suv|kismi
+MM|suv|Sedici;Panda 4x4
+B|Ford|suv|kismi
+MM|suv|Bronco Sport;Everest;Territory
+B|Honda|suv,elektrikli-araclar|kismi
+MM|suv|ZR-V;Pilot;Passport;BR-V
+MM|suv,elektrikli-araclar|e:Ny1
+B|Hyundai|suv,elektrikli-araclar|kismi
+MM|suv|ix55;Nexo
+MM|suv,elektrikli-araclar|IONIQ 5;IONIQ 7;IONIQ 9
+B|Infiniti|suv|modeller
+MM|suv|QX55
+B|Isuzu|suv,arazi-araclari|modeller
+MM|suv,arazi-araclari|Trooper;Rodeo;VehiCROSS
+B|JAECOO|suv|modeller
+MM|suv|Jaecoo 8
+B|Jeep|suv,arazi-araclari|kismi
+MM|suv|Commander;Wagoneer;Grand Wagoneer
+M|Grand Cherokee
+GG|Grand Cherokee ZJ,1993,1998,SUV
+M|Cherokee
+GG|Cherokee XJ,1984,2001,SUV;Cherokee KJ,2001,2007,SUV;Cherokee KK,2008,2013,SUV
+M|Wrangler
+GG|Wrangler YJ,1987,1995,Arazi;Wrangler TJ,1996,2006,Arazi
+B|SsangYong / KG Mobility|suv|modeller
+MM|suv|Torres;Actyon
+B|Kia|suv,elektrikli-araclar|kismi
+MM|suv|XCeed;Seltos
+MM|suv,elektrikli-araclar|EV5
+B|Lada|suv,arazi-araclari|modeller
+MM|suv,arazi-araclari|Niva Legend;4x4
+B|Lamborghini|suv|modeller
+M|Urus|suv
+GG|Urus I,2018,-,SUV
+V|Urus;Urus S;Urus Performante|B|Urus I
+V|Urus SE|P|Urus I
+B|Lexus|suv|kismi
+MM|suv|LBX
+B|Lynk & Co|suv|modeller
+MM|suv|02;06;08;09
+B|Mazda|suv|kismi
+MM|suv|CX-50;CX-70;CX-80;CX-90
+B|MG|suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|EHS;S5 EV
+B|Mitsubishi|suv,arazi-araclari|modeller
+MM|suv,arazi-araclari|Pajero Sport
+M|Outlander
+GG|Outlander CW,2005,2012,SUV;Outlander GF,2012,2021,SUV;Outlander GN,2021,-,SUV
+M|Pajero
+GG|Pajero V20,1991,1999,Arazi;Pajero V60,1999,2006,Arazi;Pajero V80/V90,2006,2021,Arazi
+B|Nissan|suv|kismi
+MM|suv|Terrano
+B|OMODA|suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Omoda E5
+B|Opel|suv,arazi-araclari|kismi
+MM|suv,arazi-araclari|Monterey
+B|Porsche|suv|kismi
+MM|suv|Cayenne Coupé
+B|Renault|suv|kismi
+MM|suv|Koleos;Arkana;Rafale
+M|Koleos
+GG|Koleos HY,2008,2016,SUV;Koleos HC,2016,-,SUV
+B|Subaru|suv|kismi
+MM|suv|Ascent
+B|Tata|suv|modeller
+MM|suv|Sierra
+B|Toyota|suv,arazi-araclari,elektrikli-araclar|kismi
+MM|suv|Highlander
+MM|suv,elektrikli-araclar|bZ4X
+M|Land Cruiser
+GG|Land Cruiser J70,1984,-,Arazi;Land Cruiser J80,1989,1997,Arazi;Land Cruiser J90,1996,2002,Arazi;Land Cruiser J120,2002,2009,Arazi;Land Cruiser J150,2009,-,Arazi;Land Cruiser J300,2021,-,Arazi
+B|Volkswagen|suv,elektrikli-araclar|derin
+MM|suv|Tiguan Allspace;Atlas
+MM|suv,elektrikli-araclar|ID.6

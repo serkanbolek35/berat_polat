@@ -124,11 +124,12 @@ Eski (yalnızca ad içeren) ilanlar formda açılınca adları otomatik katalog 
 Genel filtrede Motor/Sürüm menüsü nesil seçilince, Paket menüsü model seçilince açılır; paketler seçili nesil, yıl aralığı ve sürüme göre süzülür.
 
 ### Veri kalitesi ve kapsam (önemli)
-Güncel sayılar `catalog/REPORT.md` içindedir: 18 kategori, 93 marka, 662 model, 865 nesil/şasi, 1.866 motor/sürüm, 354 paket.
+Güncel sayılar `catalog/REPORT.md` içindedir: 18 kategori. 159 marka. 1.528 model. 1.024 nesil/şasi. 1.909 motor/sürüm. 409 paket.
 - **Derin (4 marka):** BMW, Mercedes-Benz, Audi, Volkswagen: istediğiniz şasi kodları, üretim yılları, motor sürümleri ve paketlerin bir kısmı.
-- **Kısmi (22 marka):** modeller ve ana nesiller; sürüm ve paket büyük oranda eksik.
-- **Yalnızca modeller (67 marka):** nesil/sürüm/paket yok (ticari araç, motosiklet, tarım ve iş makinesi markalarının tamamı ile bazı binek markaları).
-- Nesil yılları, sürüm eşleşmeleri ve paket adları **resmî kataloglarla satır satır doğrulanmamıştır**. Yalnızca 11 paket ve 15 sürüm kaynakla doğrulanmıştır (BMW F10 paketleri, Mercedes W214 Türkiye paketleri/sürümleri, TOGG sürümleri; kaynak kaydın `source` alanında). Diğer tüm paketler `verified:false` ile işaretlidir ve araç formunda "(doğrulanmamış)" görünür. Pazar bilgisi yalnızca doğrulanmış kayıtlarda doludur.
+- **Kısmi (34 marka):** modeller ve ana nesiller; sürüm ve paket büyük oranda eksik.
+- **Yalnızca modeller (121 marka):** nesil/sürüm/paket yok (ticari araç, motosiklet, tarım ve iş makinesi markalarının tamamı, bazı binek markaları ve rapordan eklenen düşük adetli markalar).
+- **Rapor entegrasyonu:** "BEP CAR Otomobil Marka-Model-Paket Katalog Raporu"ndaki 95 markanın tamamı katalogdadır; eksik markalar ve model aileleri eklendi. Raporun marka geneli paket listeleri hangi model ve nesle ait olmadığı için **eklenmedi** (`catalog/rapor-paket-adaylari.txt`). İkinci rapor (Arazi / SUV / Pick-up) da aynı kurallarla işlendi: 72 markasının tamamı katalogda, paketleri eklenmedi (`catalog/rapor-arazi-suv-pickup-paket-adaylari.txt`). Üçüncü rapor (Elektrikli Otomobil) da işlendi; mikro/golf/yük araçları "Otomobil" kategorisine alınmadı. Ayrıntılar: `catalog/RAPOR-ENTEGRASYON.md`.
+- Nesil yılları, sürüm eşleşmeleri ve paket adları **resmî kataloglarla satır satır doğrulanmamıştır**. Yalnızca 21 paket ve 17 sürüm kaynakla doğrulanmıştır (BMW F10 paketleri, Mercedes W214 Türkiye paketleri/sürümleri, TOGG sürümleri, MINI Countryman Electric ve Hyundai INSTER/IONIQ 5/IONIQ 9 paketleri; kaynak kaydın `source` alanında). Diğer tüm paketler `verified:false` ile işaretlidir ve araç formunda "(doğrulanmamış)" görünür. Pazar bilgisi yalnızca doğrulanmış kayıtlarda doludur.
 - Bu katalog "tamamdır" iddiasında değildir; eksikleri yönetim panelinden veya `catalog/*.txt` üzerinden tamamlayın. Doğrulanmamış bir paketi doğruladığınızda kaydı düzenleyip "Doğrulandı" kutusunu işaretleyin.
 
 ### Testler

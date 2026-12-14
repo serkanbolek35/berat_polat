@@ -1,0 +1,75 @@
+# BEP CAR Arazi/SUV/Pick-up katalog raporundaki (marka geneli) paket/donanım örnekleri.
+# DİKKAT: Hangi model/nesil/yıla ait oldukları belirtilmemiştir; rapor paketlerin ruhsat/broşür/VIN ile doğrulanmasını ister. Build'e dahil DEĞİLDİR.
+
+Alfa Romeo: Super, Sprint, Veloce, Ti, Quadrifoglio
+Arora: Model-yıl bazında bayi kataloğundan doğrulanmalı
+Aston Martin: Base, 707, AMR (yıl/pazara göre)
+Audi: advanced, S line, Black Edition, Vorsprung; SQ5, SQ7, SQ8, RS Q8
+Bentley: Azure, S, Speed, Mulliner
+BMW: sDrive, xDrive; xLine, M Sport, M Performance, M Competition
+BYD: Design, Comfort, Excellence, Boost, Comfort/Design (model-yıl bazında doğrula)
+Cadillac: Luxury, Premium Luxury, Sport, Platinum, V-Series
+Chery: Comfort, Luxury, Excellent, Avantgarde (yıl/pazar bazında)
+Chevrolet: LS, LT, LTZ, Premier, RS, Z71, High Country
+Chrysler: Touring, Limited, Pinnacle
+Citroen: Feel, Feel Bold, Shine, Shine Bold, Max
+Cupra: V, VZ, VZ5, Tribe Edition
+Dacia: Essential, Expression, Extreme, Journey
+Daewoo: Donanımlar model yılı ve pazara göre değişir
+Daihatsu: SX, CX, Limited ve ülkeye özgü paketler
+DFM: Paketler ülke ve model yılına göre doğrulanmalı
+DFSK: Comfort, Luxury, Intelligent; yerel katalogla doğrula
+Dodge: SXT, GT, R/T, Citadel, SRT, Hellcat
+DS Automobiles: Pallas, Étoile, Rivoli, Opera, Performance Line
+Ferrari: Standart konfigürasyon; kişiselleştirme seçenekleri paket yerine opsiyon olarak tutulmalı
+Fiat: Pop, Lounge, Cross, Sport, Urban, City Cross
+Ford: Trend, Titanium, ST-Line, Active, Vignale, Platinum, Wildtrak, Badlands
+Forthing: Luxury, Premium, Exclusive; yerel katalogdan doğrula
+Foton: Comfort, Luxury, Premium; model yılı bazında doğrula
+GMC: Elevation, AT4, Denali, Denali Ultimate
+Honda: Elegance, Executive, Advance, Sport, Black Edition (pazara göre)
+Hongqi: Comfort, Deluxe, Flagship; ülke kataloğundan doğrula
+Hummer: Base, Adventure, Alpha, Edition 1 (modele göre)
+Hyundai: Jump, Style, Elite, Prime, N Line, Progressive, Advance
+Infiniti: Pure, Luxe, Essential, Sensory, Autograph, Red Sport
+Isuzu: LS, LS-M, LS-U, LS-T (pazara göre)
+Jaecoo: Revive, Evolve, Exceed, Exclusive (pazar/yıl bazında)
+Jaguar: S, SE, HSE, R-Dynamic, SVR, Black
+Jeep: Sport, Longitude, Limited, Trailhawk, Overland, Summit, Rubicon, Sahara, Willys, Moab
+KGM SsangYong: Crystal, Platinum, Titanium, Deluxe, Limited, Adventure; model yılına göre
+Kia: Cool, Elegance, Prestige, Prestige Plus, GT-Line, GT, Concept, Business
+Lada: Classic, Comfort, Luxe, Urban, Black
+Lamborghini: S, Performante, SE; Ad Personam opsiyonları
+Land Rover: S, SE, HSE, Dynamic SE, Autobiography, First Edition, X-Dynamic, Octa
+Lexus: Comfort, Executive, Luxury, F Sport, Premium, Overtrail
+Lincoln: Premiere, Reserve, Black Label
+Lotus: S, R; donanım/opsiyon paketi pazara göre
+Lynk & Co: Core, More, Pro, Halo (pazar ve model yılına göre)
+Mahindra: W4/W6/W8, AX3/AX5/AX7, Z4/Z6/Z8; modele göre
+Maserati: GT, Modena, Trofeo, Folgore
+Mazda: Prime-Line, Centre-Line, Exclusive-Line, Homura, Takumi, GT
+Mercedes-Benz: Style, Progressive, AMG Line, AMG, 4MATIC, Edition; motor kodu/paket ayrımı korunmalı
+MG: Comfort, Luxury, Trophy, Excite, Exclusive
+Mini: Essential, Classic, Favoured, John Cooper Works (JCW)
+Mitsubishi: Invite, Intense, Instyle, Inform, Intense+, Ultimate
+Nissan: Visia, Acenta, N-Connecta, Tekna, Platinum, N-Design, N-Trek
+Omoda: Comfort, Luxury, Premium; pazara göre
+Opel: Edition, Elegance, GS, Ultimate, Innovation, Cosmo, OPC Line
+Peugeot: Active, Allure, GT, GT-Line, Roadtrip, Black Edition
+Porsche: Base, S, GTS, Turbo, Turbo GT, Platinum Edition, Dakar
+Renault: Evolution, Techno, Esprit Alpine, Iconic, Intens, Touch, Joy, GT Line
+Rolls-Royce: Black Badge, Series II, Bespoke
+Santana: Donanımlar ülkeye ve üretim dönemine göre doğrulanmalı
+Seat: Reference, Style, Xcellence, FR, FR Sport
+Seres: Comfort, Premium, Luxury; pazar/yıl bazında
+Skoda: Elite, Premium, Prestige, Sportline, L&K, Selection, 85x
+Skywell: Comfort, Premium, Luxury; yerel model yılına göre
+Subaru: Comfort, Elegance, Premium, Sport, Limited, Touring, Wilderness
+Suzuki: GL, GL+, GLX, AllGrip, Hybrid, Elegance
+SWM: Comfort, Premium, Luxury; pazara göre
+Tata: XE, XM, XT, XZ, XZ+, Creative, Fearless
+TOGG: V1, V2; standart/uzun menzil ve opsiyon paketleri ayrıca modellenmeli
+Toyota: Dream, Flame, Passion, Passion X-Pack, Adventure, Premium, Executive, GR Sport
+Volkswagen: Life, Style, Elegance, R-Line, Elegance, 4Motion, GTX, Black Style
+Volvo: Core, Plus, Ultra, Inscription, Momentum, R-Design, Ultimate
+Voyah: Free, Sport, Luxury, Flagship; pazara göre

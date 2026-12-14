@@ -1,0 +1,213 @@
+# BEP CAR Elektrikli Otomobil Marka-Model-Paket Raporu (11.12.2026) içinden eklenenler.
+# Kural: yalnızca raporda adı geçen modeller; paketler yalnızca raporda BELİRLİ BİR MODELE bağlanmış olanlar (marka geneli listeler eklenmedi).
+# Raporun ikincil kaynaklara dayanan paket adları doğrulanmamıştır (verified:false). Yalnızca MINI Countryman Electric ve Hyundai
+# INSTER/IONIQ 5/IONIQ 9 paketleri Türkiye fiyat listeleri ve üretici sayfalarıyla ayrıca kontrol edilip doğrulanmıştır (source alanı).
+# Mikro araç, golf/yardımcı ve yük araçları "Otomobil" kategorisine DEĞİL "Elektrikli Araçlar" (ve özel amaçlı/kamyonet) kategorisine alınmıştır.
+# ---- Yeni markalar
+B|Volta|elektrikli-araclar,kamyonet|modeller
+MM|elektrikli-araclar|EV1;EV2;V1
+MM|kamyonet,elektrikli-araclar|VMP1
+B|Microlino|elektrikli-araclar|modeller
+MM|elektrikli-araclar|Microlino;Microlino Lite;Spiaggina
+# ---- Mikro / şehir araçları ve özel amaçlı elektrikli araçlar (mevcut markalar)
+B|Arora|elektrikli-araclar|modeller
+MM|elektrikli-araclar|S4
+B|Karea|elektrikli-araclar|modeller
+MM|elektrikli-araclar|Fit
+B|Kuba|elektrikli-araclar|modeller
+MM|elektrikli-araclar|Kuba City;Kuba M5
+B|Forever|elektrikli-araclar,kamyonet|modeller
+MM|elektrikli-araclar|XEV;FAM
+MM|kamyonet,elektrikli-araclar|TRAGO
+B|Motolux|elektrikli-araclar|modeller
+MM|elektrikli-araclar|WOW-01
+B|Nieve|otomobil,elektrikli-araclar|modeller
+MM|elektrikli-araclar|Q-EN
+MM|otomobil,elektrikli-araclar|EVZOOM
+B|Yuki|elektrikli-araclar|modeller
+MM|elektrikli-araclar|Amy Lithium;Hector Pro
+B|Reeder|elektrikli-araclar|modeller
+MM|elektrikli-araclar|ReeV Aura;ReeV Fancy;ReeV Fancy Lite;ReeV Fancy S
+B|Rainwoll|elektrikli-araclar,kamyonet|modeller
+MM|elektrikli-araclar|RW10 Macaron;RW20
+MM|kamyonet,elektrikli-araclar|Rino E-Truck
+M|RW10 Macaron
+P|BASIC|-|-|-||| Rainwoll RW10 ürün sayfası (rapor)
+B|Regal Raptor|elektrikli-araclar,ozel-amacli-araclar|modeller
+MM|elektrikli-araclar|K3-KLS;K4;K5 LONG;ROMEO
+MM|ozel-amacli-araclar,elektrikli-araclar|SOLO PRO;FENIX PRO;LİDYA;RG28000 PRO
+B|Relive|elektrikli-araclar|modeller
+MM|elektrikli-araclar|BAW01;EZI;NOMAD XL
+B|Luqi|elektrikli-araclar,kamyonet|modeller
+MM|elektrikli-araclar|EV300 M1;EV400 M2
+MM|kamyonet,elektrikli-araclar|EV600 Pickup;EV600 Cargo
+B|Ortimobil|ozel-amacli-araclar,elektrikli-araclar|modeller
+MM|ozel-amacli-araclar,elektrikli-araclar|O Mobil;Orti Alexa;Orti Premium;Orti UTV;Mini Van;Mini W;Trafik;100 K Kerem;200 Asil;Kargo 100 K;Ambulans;Golf;Mini M;200 B Hazel;100 B Rüzgar;300 Yağız
+B|Zlin Motors|ozel-amacli-araclar,elektrikli-araclar|modeller
+MM|ozel-amacli-araclar,elektrikli-araclar|Pick Up;Thor Golf;Spark-H;Spark;Troya Eco;Pars-1;Lulu;Şahin 1;Thor Max;Feniks Pro;Luna Pro;Troya Pro;Troya;Thor Pro;Luna;Feniks;Z-1;EW1;Holiday
+B|The London Taxi|otomobil|modeller
+MM|otomobil|LEVC TX
+# ---- Abarth, Aion, Alpine, Leapmotor
+B|Abarth|otomobil,elektrikli-araclar|modeller
+MM|otomobil,elektrikli-araclar|500e;600e
+M|500e
+P|Turismo;Scorpionissima|-|-|-||| Rapor: global katalog, Türkiye'de teyit edilmedi
+M|600e
+P|Turismo;Scorpionissima|-|-|-||| Rapor: global katalog, Türkiye'de teyit edilmedi
+B|Aion|suv,otomobil,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Y Plus;UT
+MM|otomobil,elektrikli-araclar|S Max;RT
+B|Alpine|otomobil,elektrikli-araclar|kismi
+M|A290
+GG|A290,2024,-,Hatchback
+V|A290 GT Performance;A290 GTS|E|A290
+B|Leapmotor|otomobil,suv,elektrikli-araclar|modeller
+MM|otomobil,elektrikli-araclar|A10
+MM|suv,elektrikli-araclar|B05
+# ---- Audi, BMW, BYD, Citroën, Cupra, Fiat
+B|Audi|otomobil,suv,elektrikli-araclar|derin
+MM|suv,elektrikli-araclar|Q4 Sportback e-tron;Q6 Sportback e-tron
+MM|otomobil,elektrikli-araclar|A6 Sportback e-tron;A6 Avant e-tron
+M|e-tron GT
+V|S e-tron GT;RS e-tron GT performance|E|J1
+B|BMW|otomobil,suv,elektrikli-araclar|derin
+M|iX1
+P|Sport Line;xLine;M Sport|U11 iX1|-|-||| Rapor: BMW Türkiye iX1 paketleri
+M|iX3
+GG|iX3 (yeni nesil),2025,-,SUV
+V|iX3 50 xDrive|E|iX3 (yeni nesil)
+P|M Sport|iX3 (yeni nesil)|-|-||| Rapor: iX3 50 xDrive için M Sport
+B|BYD|suv,otomobil,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Atto 2;Sealion 7
+M|Atto 3
+P|Comfort|-|-|-||| Rapor: Türkiye katalogları
+M|Seal
+P|Excellence|-|-|-||| Rapor: Türkiye katalogları
+B|Citroën|otomobil,suv,kamyonet,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|ë-C3;ë-C4;ë-C4 X
+MM|suv,elektrikli-araclar|ë-C3 Aircross;ë-C5 Aircross
+MM|kamyonet,elektrikli-araclar|ë-Berlingo;ë-Jumpy
+M|ë-C3
+P|Plus|-|-|-||| Rapor: güncel Türkiye kataloglarında görülebilir, teyit gerekli
+B|CUPRA|otomobil,suv,elektrikli-araclar|kismi
+M|Tavascan
+V|Endurance;VZ|E|Tavascan
+P|Drive Pack;Adrenaline Pack;Winter Pack|Tavascan|-|-||| Rapor: Cupra Tavascan 2026 kataloğundaki opsiyon paketleri
+B|Fiat|otomobil,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|500e;600e;Grande Panda
+MM|elektrikli-araclar|Topolino
+M|600e
+P|La Prima|-|-|-||| Rapor: Türkiye konfigüratöründen teyit edilmeli
+M|Grande Panda
+P|La Prima|-|-|-||| Rapor: Türkiye konfigüratöründen teyit edilmeli
+# ---- Honda, Hyundai, Maserati, Mercedes-Benz, MG, MINI
+B|Honda|otomobil,suv,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|Honda e;N-One e:;Super-One
+MM|suv,elektrikli-araclar|Prologue;P7;S7
+B|Hyundai|otomobil,suv,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|INSTER;IONIQ 3;IONIQ 6
+MM|suv,elektrikli-araclar|IONIQ 5 N
+M|INSTER
+P|Dynamic;Advance;Cross Advance|-|2025|-|TR|v|Hyundai Türkiye INSTER donanım sayfası ve Aralık 2026 fiyat listesi (hyundai.com/tr; webtekno.com Hyundai Aralık 2026)
+M|IONIQ 5
+P|Dynamic Vision Roof;Progressive|-|-|-|TR|v|Hyundai Türkiye Aralık 2026 fiyat listesi (webtekno.com)
+M|IONIQ 9
+P|Progressive;Calligraphy|-|-|-|TR|v|Hyundai Türkiye Aralık 2026 fiyat listesi (webtekno.com)
+M|IONIQ 6
+P|Advance;Progressive|-|-|-||| Rapor: Hyundai Türkiye; ayrıca doğrulanmadı
+B|Maserati|otomobil,suv,elektrikli-araclar|kismi
+M|Grecale
+V|Grecale Folgore|E|M182
+M|GranTurismo
+V|GranTurismo Folgore|E|M189
+M|GranCabrio
+GG|GranCabrio (M189),2024,-,Cabrio
+V|GranCabrio Folgore|E|GranCabrio (M189)
+B|Mercedes-Benz|otomobil,suv,elektrikli-araclar,minibus,kamyonet|derin
+MM|otomobil,elektrikli-araclar|CLA Electric;C-Serisi Electric;AMG GT 4-Kapı Coupé Electric
+MM|suv,elektrikli-araclar|GLA Electric;GLB Electric;GLC Electric;G 580
+MM|minibus,kamyonet,elektrikli-araclar|EQV;eVito;eSprinter
+M|CLA Electric
+P|AMG|-|-|-||| Rapor: Türkiye resmî sayfası (ikincil katalog)
+M|GLB Electric
+P|AMG|-|-|-||| Rapor: Türkiye resmî sayfası (ikincil katalog)
+M|GLC Electric
+P|AMG;Edition 1 AMG|-|-|-||| Rapor: Türkiye resmî sayfası (ikincil katalog)
+M|G 580
+P|Heritage|-|-|-||| Rapor
+M|EQA
+P|Night Edition|H243|-|-||| Rapor: eski Night Edition
+B|MG|otomobil,suv,elektrikli-araclar|modeller
+MM|otomobil,elektrikli-araclar|MGS6 EV;IM5
+MM|suv,elektrikli-araclar|IM6
+B|MINI|otomobil,suv,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|Cooper Electric
+MM|suv,elektrikli-araclar|Countryman Electric
+M|Countryman Electric
+GG|Countryman Electric (U25),2024,-,SUV
+V|Countryman E;Countryman SE ALL4|E|Countryman Electric (U25)|v|MINI Türkiye fiyat listeleri 2026 (webtekno.com MINI Temmuz-Aralık 2026) ve MINI Türkiye Tamamen Elektrikli Countryman e-broşürü
+P|Favoured;Favoured Plus;John Cooper Works|Countryman Electric (U25)|2024|-|TR|v|MINI Türkiye e-broşürü ve 2026 fiyat listeleri; Favoured Plus Eylül 2026'da satışa çıktı (motor1.com, chip.com.tr)
+# ---- Opel, Peugeot, Polestar, Porsche
+B|Opel|otomobil,suv,kamyonet,minibus,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|Corsa Electric
+MM|suv,elektrikli-araclar|Frontera Electric;Mokka Electric;Grandland Electric
+MM|kamyonet,minibus,elektrikli-araclar|Combo Electric;Vivaro Electric;Zafira Electric
+MM|elektrikli-araclar|Rocks Electric
+M|Frontera Electric
+P|GS|-|-|-||| Rapor: Türkiye Opel sayfası; 44 kWh ve 54 kWh Long Range batarya seçenekleri ayrı alandır
+M|Corsa Electric
+P|GS|-|-|-||| Rapor: Türkiye Opel sayfası
+B|Peugeot|otomobil,suv,kamyonet,minibus,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|E-208
+MM|suv,elektrikli-araclar|E-2008;E-3008;E-5008
+MM|kamyonet,minibus,elektrikli-araclar|E-Rifter;E-Partner;E-Expert;E-Boxer
+M|E-208
+P|GT|-|-|-||| Rapor: Peugeot Türkiye; model yılına bağlı
+M|E-2008
+P|Allure;GT|-|-|-||| Rapor: Peugeot Türkiye; model yılına bağlı
+M|E-3008
+P|Allure;GT|-|-|-||| Rapor: Peugeot Türkiye; model yılına bağlı
+M|E-5008
+P|Allure;GT|-|-|-||| Rapor: Peugeot Türkiye; model yılına bağlı
+B|Polestar|otomobil,suv,elektrikli-araclar|kismi
+M|2
+GG|Polestar 2,2020,-,Sedan
+V|Standard Range Single Motor;Long Range Single Motor;Long Range Dual Motor|E|Polestar 2
+P|Performance Pack|Polestar 2|-|-||| Rapor: Polestar 2 teknik sayfası
+B|Porsche|otomobil,suv,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|Taycan Sport Turismo;Taycan Cross Turismo
+MM|suv,elektrikli-araclar|Cayenne Electric
+M|Taycan
+V|Taycan;Taycan 4;Taycan 4S;Taycan GTS;Taycan Turbo;Taycan Turbo S|E|Taycan 9J1
+# ---- Renault, Rolls-Royce, SEAT, Smart, Tesla, Toyota, Volkswagen
+B|Renault|otomobil,elektrikli-araclar|kismi
+M|R5
+P|Techno|-|2024|-||| Rapor: Türkiye kataloglarında yer alır
+B|Rolls-Royce|otomobil,elektrikli-araclar|kismi
+M|Spectre
+V|Black Badge Spectre|E|Spectre
+B|SEAT|otomobil,elektrikli-araclar|kismi
+MM|otomobil,elektrikli-araclar|Mii Electric
+M|Mii Electric
+GG|Mii electric,2019,2021,Hatchback
+P|Plus|Mii electric|-|-||| Rapor: Avrupa ürün gamı (geçmiş/ithal)
+B|Smart|otomobil,suv,elektrikli-araclar|kismi
+M|#1
+GG|#1,2022,-,SUV
+V|BRABUS|E|#1
+P|Pure;Pro;Pro+;Premium|#1|-|-||| Rapor: bazı pazarlarda; ülkeye göre değişir
+B|Tesla|otomobil,suv,elektrikli-araclar|kismi
+M|Model Y
+V|Standard RWD;Premium Long Range RWD;Premium Long Range AWD;Performance AWD|E|Model Y
+B|Toyota|otomobil,suv,elektrikli-araclar,minibus,kamyonet,pick-up|kismi
+MM|suv,elektrikli-araclar|bZ4X Touring;bZ3;bZ5
+MM|pick-up,elektrikli-araclar|Hilux BEV
+MM|minibus,kamyonet,elektrikli-araclar|Proace Electric;Proace City Electric;Proace Max Electric
+MM|elektrikli-araclar|C+pod
+B|Volkswagen|otomobil,suv,elektrikli-araclar,minibus,kamyonet|derin
+MM|minibus,elektrikli-araclar|ID. Buzz
+MM|kamyonet,minibus,elektrikli-araclar|e-Transporter;e-Crafter
+M|ID. Buzz
+P|Pure;Pro;GTX|-|-|-||| Rapor: bazı kataloglarda
+M|ID.4
+P|Pure|-|-|-||| Rapor: bazı kataloglarda

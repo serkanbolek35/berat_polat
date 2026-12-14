@@ -1,0 +1,358 @@
+# BEP CAR Otomobil Marka-Model-Paket Katalog Raporu (09.12.2026) içinden eklenenler.
+# Yalnızca raporda adı geçen marka/model adları ve nesil kodları eklenmiştir; paket verisi eklenmemiştir (rapor, doğrulanmamış paketlerin
+# seçenek olarak eklenmemesini ister). Raporun marka geneli paket listeleri catalog/rapor-paket-adaylari.txt dosyasında saklanır.
+# ---- Yeni markalar (raporun 95 markalık listesinden, katalogda olmayanlar)
+B|Abarth|otomobil|modeller
+MM||500;500C;595;695;Grande Punto Abarth;Punto Evo Abarth;124 Spider
+B|Aion|otomobil,suv,elektrikli-araclar|modeller
+MM|suv,elektrikli-araclar|Y;V;LX
+MM|otomobil,elektrikli-araclar|S;Hyper GT;Hyper SSR
+B|Alpine|otomobil,elektrikli-araclar|modeller
+MM|otomobil|A110;A310;GTA
+MM|otomobil,elektrikli-araclar|A290
+MM|suv,elektrikli-araclar|A390
+B|Anadol|otomobil|modeller
+MM||A1;A2;A4;STC-16;Böcek
+B|Arora|otomobil,elektrikli-araclar|modeller
+B|Aston Martin|otomobil,suv|modeller
+MM|otomobil|DB7;DB9;DB11;DB12;DBS;Vantage;Vanquish;Virage;Rapide;Lagonda;Valkyrie
+MM|suv|DBX
+B|Bentley|otomobil,suv|modeller
+MM|otomobil|Arnage;Azure;Brooklands;Continental GT;Continental Flying Spur;Flying Spur;Mulsanne
+MM|suv|Bentayga
+B|Buick|otomobil,suv|modeller
+MM|otomobil|Century;Electra;LaCrosse;LeSabre;Regal;Riviera;Roadmaster
+MM|suv|Enclave;Encore;Encore GX;Envision
+B|Daewoo|otomobil,suv|modeller
+MM|otomobil|Tico;Matiz;Lanos;Nexia;Espero;Leganza;Nubira;Kalos;Lacetti;Evanda
+MM|suv|Musso;Korando
+B|Daihatsu|otomobil,suv,kamyonet|modeller
+MM|otomobil|Cuore;Charade;Applause;Sirion;Materia;Copen;Move;Mira;Tanto
+MM|suv|Terios;Feroza;Rocky
+MM|kamyonet|Hijet
+B|Eagle|otomobil|modeller
+MM||Talon;Vision;Premier
+B|Ferrari|otomobil,suv|modeller
+MM|otomobil|208;308;328;348;360 Modena;F430;458 Italia;488;F8;296 GTB;Roma;Portofino;California;812;F12;LaFerrari;SF90
+MM|suv|Purosangue
+B|Forever|otomobil|modeller
+B|I-GO|otomobil|modeller
+B|IKCO|otomobil|modeller
+B|Karea|otomobil|modeller
+B|Lada|otomobil,suv,arazi-araclari|modeller
+MM|otomobil|1200/1300/1500;Samara;Vega;Kalina;Priora;Granta;Vesta;Largus
+MM|suv,arazi-araclari|Niva;Niva Travel
+MM|suv|XRAY
+B|Lamborghini|otomobil,suv|modeller
+MM|otomobil|350 GT;400 GT;Miura;Espada;Countach;Diablo;Murciélago;Gallardo;Aventador;Huracán;Revuelto;Temerario
+MM|suv|Urus
+B|Lancia|otomobil|modeller
+MM||Y10;Delta;Dedra;Thema;Kappa;Lybra;Thesis;Musa;Ypsilon;Phedra;Voyager;Fulvia;Stratos
+B|Leapmotor|otomobil,suv,elektrikli-araclar|modeller
+MM|otomobil,elektrikli-araclar|T03;C01
+MM|suv,elektrikli-araclar|B10;C10;C11;C16;T10
+B|Lincoln|otomobil,suv|modeller
+MM|otomobil|Continental;LS;MKS;MKZ;Town Car
+MM|suv|Aviator;Corsair;MKC;MKT;MKX;Nautilus;Navigator
+B|Lotus|otomobil,suv|modeller
+MM|otomobil|Elan;Elise;Exige;Evora;Emira;Esprit;Emeya
+MM|suv|Eletre
+B|Luqi|otomobil,elektrikli-araclar|modeller
+B|Marcos|otomobil|modeller
+MM||GT;Mantis;Mantara;LM serisi;TSO
+B|Maserati|otomobil,suv|kismi
+MM|otomobil|Biturbo;Ghibli;Quattroporte;3200 GT;Coupe;Spyder;GranTurismo;GranCabrio;MC20
+MM|suv|Levante;Grecale
+M|Levante|suv
+G|M161|2016|-|SUV
+M|Grecale|suv
+G|M182|2022|-|SUV
+M|GranTurismo|otomobil
+GG|M145,2007,2019,Coupe;M189,2023,-,Coupe
+B|McLaren|otomobil|modeller
+MM||540C;570S;600LT;650S;675LT;720S;750S;Artura;GT;GTS;P1;Senna;Speedtail
+B|Mercury|otomobil,suv|modeller
+MM|otomobil|Cougar;Grand Marquis;Marauder;Milan;Montego;Sable;Villager
+MM|suv|Mountaineer
+B|Micro|otomobil|modeller
+MM||M.Go;M8;Dué;Virgo
+B|Morgan|otomobil|modeller
+MM||3 Wheeler;Plus Four;Plus Six;Plus Eight;Aero 8;Super 3
+B|Motolux|otomobil|modeller
+B|Nieve|otomobil|modeller
+B|Ortimobil|otomobil|modeller
+B|Plymouth|otomobil|modeller
+MM||Breeze;Neon;Prowler;Voyager;Acclaim;Laser;Sundance
+B|Polestar|otomobil,suv,elektrikli-araclar|modeller
+MM|otomobil|1
+MM|otomobil,elektrikli-araclar|2;5;6
+MM|suv,elektrikli-araclar|3;4
+B|Pontiac|otomobil|modeller
+MM||Fiero;Firebird;GTO;Grand Am;Grand Prix;Solstice;Sunfire;Trans Am;Vibe
+B|Proton|otomobil,suv|modeller
+MM|otomobil|315;Persona;Gen-2;Satria;Savvy;Waja;Wira
+MM|suv|X70;X50
+B|Rainwoll|otomobil|modeller
+B|Reeder|otomobil,elektrikli-araclar|modeller
+B|Regal Raptor|otomobil,elektrikli-araclar|modeller
+B|Relive|otomobil|modeller
+B|Rover|otomobil|modeller
+MM||25;45;75;100;200;400;600;800;Metro;Mini;Streetwise
+B|Saab|otomobil,suv|modeller
+MM|otomobil|9-2X;9-3;9-5;900;9000;99;90
+MM|suv|9-4X
+B|Saipa|otomobil|modeller
+MM||Tiba;Saina;Quick;Shahin;Pride;Aria
+B|Rolls-Royce|otomobil,suv|kismi
+MM|otomobil|Silver Shadow;Silver Spirit;Silver Seraph;Phantom;Ghost;Wraith;Dawn
+MM|otomobil,elektrikli-araclar|Spectre
+MM|suv|Cullinan
+M|Phantom|otomobil
+GG|Phantom VII,2003,2017,Sedan;Phantom VIII,2017,-,Sedan
+M|Ghost|otomobil
+GG|Ghost I,2009,2020,Sedan;Ghost II,2020,-,Sedan
+M|Wraith|otomobil
+GG|Wraith,2013,2023,Coupe
+M|Dawn|otomobil
+GG|Dawn,2015,2023,Cabrio
+M|Cullinan|suv
+GG|Cullinan,2018,-,SUV
+M|Spectre|otomobil,elektrikli-araclar
+GG|Spectre,2023,-,Coupe
+B|Tata|otomobil,suv,pick-up|modeller
+MM|otomobil|Indica;Indigo;Vista;Manza;Nano;Tiago;Tigor;Altroz;Bolt;Zest;Sumo
+MM|suv|Nexon;Harrier;Safari;Punch
+MM|pick-up|Xenon
+B|The London Taxi|otomobil|modeller
+MM||TX1;TXII;TX4;TX eCity;TX
+B|Tofaş|otomobil|modeller
+MM||Şahin;Doğan;Kartal;Serçe;Murat 124;Murat 131
+B|Vanderhall|otomobil|modeller
+MM||Venice;Carmel;Brawley;Edison2
+B|XEV|otomobil,elektrikli-araclar|modeller
+MM||YOYO;Kitty
+B|Yuki|otomobil,elektrikli-araclar|modeller
+B|Zlin Motors|otomobil|modeller
+# ---- Raporda otomobil olarak da geçen, katalogda motosiklet olarak bulunan markalar (kategori eklenir)
+B|Kuba|otomobil|modeller
+B|RKS|otomobil|modeller
+# ---- Mevcut markalara eksik modeller
+B|BMW|otomobil|derin
+MM|otomobil|8 Serisi
+GG|G14,2018,-,Cabrio;G15,2018,-,Coupe;G16,2019,-,Gran Coupe
+V|840i;M850i xDrive|B|*
+V|840d xDrive|D|*
+MM|suv,elektrikli-araclar|iX1;iX2
+M|iX1|suv,elektrikli-araclar
+GG|U11 iX1,2022,-,SUV
+M|iX2|suv,elektrikli-araclar
+GG|U10 iX2,2023,-,SUV
+B|Mercedes-Benz|otomobil|derin
+MM|otomobil|CLE;R Serisi
+M|CLE
+GG|C236,2023,-,Coupe;A236,2024,-,Cabrio
+M|R Serisi
+GG|W251,2005,2017,Minivan
+B|Audi|otomobil|derin
+MM|otomobil|80;90;100;200
+M|80
+GG|B1,1972,1978,Sedan;B2,1978,1986,Sedan;B3,1986,1991,Sedan;B4,1991,1996,Sedan
+M|100
+GG|C1,1968,1976,Sedan;C2,1976,1982,Sedan;C3,1982,1990,Sedan;C4,1990,1994,Sedan
+B|Volkswagen|otomobil|derin
+MM|otomobil|Bora;CC;Eos
+M|Bora
+GG|Bora (1J),1998,2005,Sedan
+M|CC
+GG|CC,2008,2017,Sedan
+M|Eos
+GG|Eos (1F),2006,2015,Cabrio
+B|Renault|otomobil|kismi
+MM|otomobil|5;9;11;12;19;21;25;Safrane;Espace;Modus;Twingo
+MM|suv|Duster
+M|Twingo
+GG|Twingo I,1992,2007,Hatchback;Twingo II,2007,2014,Hatchback;Twingo III,2014,2024,Hatchback
+M|Espace
+GG|Espace I,1984,1991,Minivan;Espace II,1991,1996,Minivan;Espace III,1996,2002,Minivan;Espace IV,2002,2014,Minivan;Espace V,2015,2023,Minivan;Espace VI,2023,-,SUV
+M|Safrane
+GG|Safrane,1992,2000,Sedan
+M|Modus
+GG|Modus,2004,2012,Hatchback
+B|Fiat|otomobil|kismi
+MM|otomobil|124;126;127;128;131;500L;600;Marea;Palio;Stilo;Tempra;Uno;Ulysse
+MM|suv|Freemont
+B|Ford|otomobil|kismi
+MM|otomobil|Anglia;Capri;Escort;Taunus;Sierra;Scorpio;S-Max;Galaxy
+MM|suv|Explorer;Bronco
+MM|suv,elektrikli-araclar|Mustang Mach-E
+MM|minibus,kamyonet|Tourneo Connect;Tourneo Courier
+B|Toyota|otomobil|kismi
+MM|otomobil|Aygo;Carina;Celica;Corolla Verso;Verso;Supra;MR2
+MM|suv|Corolla Cross;Yaris Cross
+M|RAV4
+GG|RAV4 XA10,1994,2000,SUV;RAV4 XA20,2000,2005,SUV
+B|Honda|otomobil|kismi
+MM|otomobil|Legend;S2000;FR-V;Stream
+B|Hyundai|otomobil|kismi
+MM|otomobil|Atos;Coupe;Excel;Getz;Grandeur;ix20
+MM|suv|ix35
+MM|minibus|Staria
+B|Opel|otomobil|kismi
+MM|otomobil|Adam;Agila;Ampera;Ascona;Calibra;Kadett;Karl;Manta;Omega;Signum;Tigra
+MM|suv|Antara
+B|Peugeot|otomobil|kismi
+MM|otomobil|205;309;405;408;605;607
+MM|suv|4008
+B|Citroën|otomobil|kismi
+MM|otomobil|2CV;AX;Saxo;C3 Picasso;C4 X;C6
+B|Škoda|otomobil|kismi
+MM|otomobil|Citigo;Felicia;Favorit;Roomster
+MM|suv,elektrikli-araclar|Elroq
+B|SEAT|otomobil|kismi
+MM|otomobil|Arosa;Alhambra;Exeo;Mii
+B|Dacia|otomobil|kismi
+MM|otomobil|1300/1310
+B|Kia|otomobil|kismi
+MM|otomobil|Avella;Carens;Carnival;Clarus;Magentis;Opirus;Pride;Sephia;Soul;Stinger;Venga
+B|Nissan|otomobil|kismi
+MM|otomobil|Sunny;Maxima;Teana;350Z;370Z;GT-R
+MM|suv|Murano
+MM|suv,arazi-araclari|Patrol
+MM|suv,elektrikli-araclar|Ariya
+M|Patrol
+GG|Y60,1987,1997,Arazi;Y61,1997,2010,Arazi;Y62,2010,-,Arazi
+B|Volvo|otomobil|kismi
+MM|otomobil|240;340;440;460;480;740;760;850;940;960
+MM|suv,elektrikli-araclar|C40;EX30;EX40;EX90
+B|Mazda|otomobil|kismi
+MM|otomobil|Mazda 5;Mazda 121;Mazda 323;Mazda 626;Mazda 929;Demio;MX-3;MX-6;RX-7;RX-8
+MM|suv|CX-9
+MM|pick-up|BT-50
+M|Mazda 3
+GG|BK,2003,2009,Hatchback/Sedan;BL,2009,2013,Hatchback/Sedan;BM,2013,2019,Hatchback/Sedan;BP,2019,-,Hatchback/Sedan
+M|Mazda 6
+GG|GG,2002,2007,Sedan;GH,2007,2012,Sedan;GJ,2012,2024,Sedan
+M|MX-5
+GG|NA,1989,1997,Roadster;NB,1998,2005,Roadster;NC,2005,2015,Roadster;ND,2015,-,Roadster
+M|CX-5
+GG|KE,2012,2017,SUV;KF,2017,-,SUV
+B|Mitsubishi|otomobil|modeller
+MM|otomobil|Galant;Eclipse;Space Star;Space Wagon;Grandis
+B|Suzuki|otomobil|kismi
+MM|otomobil|Alto;Celerio;Splash;Kizashi
+MM|suv|Across
+M|Swift
+GG|Swift MZ/EZ,2004,2010,Hatchback;Swift FZ,2010,2017,Hatchback;Swift AZ,2017,-,Hatchback
+M|Jimny
+GG|Jimny LJ,1970,1981,Arazi;Jimny SJ,1981,1998,Arazi;Jimny JB43,1998,2018,Arazi;Jimny JB74,2018,-,Arazi
+M|Vitara
+GG|Vitara LY,2015,-,SUV
+B|Porsche|otomobil|kismi
+MM|otomobil|356;912;914;924;928;944;968;Boxster;Cayman
+M|911
+GG|911 (930),1975,1989,Coupe
+M|Boxster
+GG|Boxster 986,1996,2004,Roadster;Boxster 987,2004,2012,Roadster;Boxster 981,2012,2016,Roadster
+M|Cayman
+GG|Cayman 987C,2005,2012,Coupe;Cayman 981C,2012,2016,Coupe
+B|Lexus|otomobil,suv|kismi
+MM|otomobil|RC;LC;LFA
+MM|suv|GX;LX
+MM|suv,elektrikli-araclar|RZ
+M|IS
+GG|XE10,1998,2005,Sedan;XE20,2005,2013,Sedan;XE30,2013,-,Sedan
+M|GS
+GG|S160,1997,2004,Sedan;S190,2004,2011,Sedan;L10,2011,2020,Sedan
+M|LS
+GG|XF10,1989,1994,Sedan;XF20,1994,2000,Sedan;XF30,2000,2006,Sedan;XF40,2006,2017,Sedan;XF50,2017,-,Sedan
+M|RX|suv
+GG|XU10,1998,2003,SUV;XU30,2003,2009,SUV;AL10,2009,2015,SUV;AL20,2015,2022,SUV;AL30,2022,-,SUV
+M|NX|suv
+GG|AZ10,2014,2021,SUV;AZ20,2021,-,SUV
+B|Tesla|otomobil|kismi
+MM|otomobil,elektrikli-araclar|Roadster
+B|BYD|otomobil|modeller
+MM|suv,elektrikli-araclar|Song;Yuan
+MM|otomobil,elektrikli-araclar|e6
+B|MG|otomobil|modeller
+MM|otomobil|MG6;Midget;MGB;MGF;TF
+MM|suv|GS;RX5
+B|Chery|otomobil|modeller
+MM|suv|Tiggo 2;Tiggo 3;Tiggo 5
+MM|otomobil|Arrizo 5;Arrizo 6;Arrizo 8
+B|Alfa Romeo|otomobil,suv|kismi
+MM|otomobil|145;146;147;155;164;166;33;75;90;Brera;GT;GTV;Spider
+MM|suv|Tonale
+M|Giulia
+GG|Giulia (952),2015,-,Sedan
+M|Giulietta
+GG|Giulietta (940),2010,2020,Hatchback
+M|Stelvio|suv
+GG|Stelvio (949),2017,-,SUV
+M|MiTo
+GG|MiTo (955),2008,2018,Hatchback
+M|156
+GG|156 (932),1997,2007,Sedan
+M|159
+GG|159 (939),2005,2011,Sedan
+M|147
+GG|147 (937),2000,2010,Hatchback
+M|Tonale|suv
+GG|Tonale (965),2022,-,SUV
+B|Jaguar|otomobil,suv|kismi
+MM|otomobil|X-Type;S-Type;XK;XJS
+MM|suv,elektrikli-araclar|I-Pace
+M|XJ
+GG|X300,1994,1997,Sedan;X308,1997,2003,Sedan;X350,2003,2009,Sedan;X351,2009,2019,Sedan
+M|XF
+GG|X250,2007,2015,Sedan;X260,2015,-,Sedan
+M|XE
+GG|X760,2015,2024,Sedan
+M|F-Pace|suv
+GG|X761,2015,-,SUV
+M|E-Pace|suv
+GG|X540,2017,2024,SUV
+B|MINI|otomobil|kismi
+MM|otomobil|Cabrio;Coupe;Roadster
+MM|suv|Paceman;Aceman
+B|Subaru|otomobil,suv|kismi
+MM|otomobil|WRX STI;BRZ
+MM|suv|Tribeca
+MM|suv,elektrikli-araclar|Solterra
+M|Impreza
+GG|GC,1992,2000,Sedan;GD,2000,2007,Sedan;GE/GH,2007,2011,Hatchback;GJ/GP,2011,2016,Sedan;GT,2016,2023,Sedan
+M|Forester|suv
+GG|SF,1997,2002,SUV;SG,2002,2008,SUV;SH,2008,2012,SUV;SJ,2012,2018,SUV;SK,2018,2024,SUV;SL,2024,-,SUV
+B|Chevrolet|otomobil,suv,pick-up|kismi
+MM|otomobil|Kalos;Matiz;Epica;Evanda;Nubira;Corvette;Malibu;Impala
+MM|suv|Trax;Orlando;Blazer;Tahoe;Suburban
+MM|pick-up|Silverado
+M|Aveo
+GG|T200,2002,2008,Sedan/Hatchback;T250,2006,2011,Sedan/Hatchback;T300,2011,2020,Sedan/Hatchback
+M|Cruze
+GG|J300,2009,2016,Sedan;J400,2016,2019,Sedan
+M|Captiva|suv
+GG|C100,2006,2011,SUV;C140,2011,2018,SUV
+M|Spark
+GG|M200,2005,2009,Hatchback;M300,2009,2015,Hatchback;M400,2015,2022,Hatchback
+B|DS Automobiles|otomobil|modeller
+MM|otomobil|DS 5;DS N°4;DS N°8
+B|CUPRA|otomobil|kismi
+MM|suv|Ateca;Terramar
+MM|otomobil,elektrikli-araclar|Raval
+B|Smart|otomobil|modeller
+MM|suv,elektrikli-araclar|#5
+B|Cadillac|otomobil,suv|modeller
+MM|otomobil|CT4;CT5;DeVille;DTS;Eldorado;Seville;XTS
+MM|suv|SRX;XT4;XT6
+MM|suv,elektrikli-araclar|Lyriq
+B|Chrysler|otomobil|modeller
+MM|otomobil|200;300M;Concorde;Crossfire;Sebring;Grand Voyager;Pacifica
+B|Dodge|otomobil,suv|modeller
+MM|otomobil|Avenger;Caliber;Dart;Viper
+MM|suv|Journey;Nitro
+B|Geely|otomobil,suv|modeller
+MM|suv|Atlas;Boyue;Tugella;Monjaro;Galaxy
+B|Infiniti|otomobil,suv|modeller
+MM|otomobil|G;M;Q60;Q70
+MM|suv|QX30;QX60;QX80;FX

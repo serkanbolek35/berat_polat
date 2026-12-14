@@ -145,7 +145,7 @@ describe('uçtan uca: form → Firestore → genel filtre', () => {
     const open = async (label: RegExp) => { await user.click(screen.getByRole('button', { name: label })); return within(await screen.findByRole('listbox')).getAllByRole('option').map((o) => o.textContent) }
     const choose = async (name: string | RegExp) => { await user.click(within(screen.getByRole('listbox')).getByRole('option', { name })); await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull()) }
     await count(3)
-    expect((await open(/^Marka/)).slice(0, 3)).toEqual(['Tüm Markalar', 'Alfa Romeo', 'Anadolu Isuzu'])
+    expect((await open(/^Marka/)).slice(0, 3)).toEqual(['Tüm Markalar', ...data.brands.map((b: any) => b.name as string).sort((a: string, b: string) => a.localeCompare(b, 'tr')).slice(0, 2)])
     await choose('BMW'); await count(2)
     const models = await open(/^Model/); expect(models).toContain('5 Serisi'); expect(models).not.toContain('E Serisi'); expect(models).not.toContain('Golf')   // yalnızca BMW modelleri
     await choose('3 Serisi'); await count(1)

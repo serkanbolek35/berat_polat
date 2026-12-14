@@ -1,0 +1,50 @@
+# BEP CAR katalog raporundaki (09.12.2026) MARKA GENELİ paket/donanım örnekleri.
+# DİKKAT: Bu adlar hangi model/nesil/yıla ait olduğu belirtilmeden verilmiştir; rapor da doğrulanmamış paketlerin seçenek olarak eklenmemesini ister.
+# Bu dosya build'e dahil DEĞİLDİR; doğrulanmış model/nesil eşleşmeleri çıkarıldıkça catalog/0X-*.txt içine 'P|' satırı olarak taşınmalıdır.
+
+BMW: Base/Standard, Advantage, Business, Sport Line, Luxury Line, Modern Line, M Sport, M Performance; M, Competition, CS, CSL. Hepsi her kasa ve motorda bulunmaz.
+Mercedes-Benz: Classic, Elegance, Avantgarde, Exclusive, AMG Line, AMG Sport, Progressive, Style, Urban, Premium, Premium Plus, Night Package, Edition. 4MATIC çekiştir; paket değildir.
+Audi: Attraction, Ambition, Ambiente, Advanced, Design, Sport, S line, Black Edition; performans serileri S, RS. Ülke/yıl uyumu kontrol edilmeli.
+Volkswagen: Basis, Trendline, Comfortline, Highline, Sportline, R-Line, Life, Style, Elegance, Business, GTI, GTD, GTE, R, Alltrack.
+Renault: RN, RL, RT, RXE, Authentique, Expression, Dynamique, Privilege, Joy, Touch, Icon, GT Line, RS Line, Intens, Techno, Esprit Alpine.
+Fiat: Active, Easy, Urban, Lounge, Pop, Popstar, Street, Cross, Trekking, Mirror, Sport, Lounge Plus, Premio, Premio Plus, Urban Plus.
+Ford: Ambiente, Trend, Titanium, ST-Line, ST, Vignale, Active, Platinum, XLT, Limited, Wildtrak, Raptor.
+Toyota: Terra, Sol, Comfort, Active, Advance, Flame, Passion, Dream, Vision, Premium, Hybrid, GR Sport, Executive, Elegant.
+Honda: S, LS, ES, Elegance, Executive, Executive+, Premium, Dream, Eco, Sport, Type R, Type S.
+Hyundai: Team, Select, Style, Prime, Elite, Elite Plus, Jump, Sense, Mode, Blue, Progressive, N Line, Prime Plus.
+Opel: Essentia, Enjoy, Edition, Elegance, Cosmo, Sport, Innovation, Design, GS, Ultimate, OPC, GSi.
+Peugeot: Access, Active, Allure, GT Line, GT, Premium, Premium Pack, Style, Roadtrip, Féline, Roland Garros.
+Citroën: X, SX, VTR, VTS, Attraction, Live, Feel, Shine, Shine Bold, Plus, Max, Exclusive.
+Škoda: Classic, Ambiente, Elegance, Active, Ambition, Style, Prestige, Premium, Sportline, L&K, RS, Selection.
+SEAT: Reference, Style, Style Plus, Sport, FR, Xcellence, Cupra, Business, Excellence.
+Dacia: Ambiance, Laureate, Prestige, Comfort, Essential, Expression, Journey, Extreme, Stepway.
+Kia: Concept, Comfort, Elegance, Prestige, Cool, Motion, GT Line, GT, Prestige Design, Elegance Design.
+Nissan: Visia, Acenta, Tekna, Tekna+, Platinum, N-Connecta, N-Design, N-Tec, Black Edition.
+Volvo: Kinetic, Momentum, Inscription, R-Design, Summum, Core, Plus, Ultimate, Ultra, Cross Country.
+Mazda: Prime-Line, Centre-Line, Exclusive-Line, Takumi, Dynamic, Power, Touring, Sport, Revolution, Homura (pazara göre).
+Mitsubishi: Invite, Intense, Instyle, Inform, Invite+, Intense+, Instyle+, Diamond, Ultimate (pazar/yıl doğrulaması).
+Suzuki: GL, GLX, GL+, GLX Premium, Comfort, Elegance, Premium, AllGrip.
+Porsche: Base, S, 4, 4S, GTS, Turbo, Turbo S, GT3, GT3 RS, GT2 RS, Targa, Sport Chrono (bazısı opsiyon/paket, bazısı model türevi).
+Lexus: Base, Luxury, F Sport, Executive, Premium, President, Business, Comfort (pazara göre).
+Tesla: Standard Range, Long Range, Performance, Rear-Wheel Drive, Dual Motor, Plaid, Launch Edition.
+TOGG: V1, V2; uzun menzil/kısa menzil, arkadan itiş/çift motorlu dört çeker gibi varyantlar ayrı teknik versiyon alanlarında.
+BYD: Comfort, Design, Boost, Comfort/Design gibi adlar model ve pazara göre değişebilir; Türkiye fiyat listesiyle doğrulanmalı.
+MG: Excite, Exclusive, Trophy, Comfort, Luxury, XPower (model/pazara göre).
+Chery: Comfort, Luxury, Excellent, Prestige, Pro, Max gibi adlar pazara ve yıla göre değişir; Türkiye'de satılan versiyonla eşleştirilmeli.
+Alfa Romeo: Distinctive, Progression, Turismo, Lusso, Veloce, Super, Sprint, Ti, Quadrifoglio, Competizione (modele/yıla göre).
+Jaguar: S, SE, HSE, Portfolio, Prestige, R-Sport, R-Dynamic, Autobiography (model uyumuna göre), SVR.
+Maserati: Base, S, S Q4, GranSport, GranLusso, Trofeo, Modena, GT, Folgore.
+MINI: One, Cooper, Cooper S, John Cooper Works/JCW, Classic, Sport, Yours, Resolute, Untamed, Favoured.
+Subaru: R, RS, Sport, Premium, Limited, Touring, Executive, Platinum, STI, tS (pazar/yıl uyumuna göre).
+Chevrolet: LS, LT, LTZ, Premier, RS, SS, ZL1, High Country (model ve pazara göre).
+DS Automobiles: Chic, So Chic, Be Chic, Performance Line, Performance Line+, Rivoli, Opera, Bastille, Étoile, Esprit de Voyage.
+CUPRA: V, VZ, VZ5, Tribe Edition, özel seri adları; motor ve güç varyantı ayrıca tutulmalı.
+Lada: Standard, Norma, Luxe, Comfort, Classic, Club, Prestige (model/yıl uyumu doğrulanmalı).
+Lancia: LE, LS, LX, Platino, Oro, Argento, Gold, Platinum, HF Integrale (uyumlu modellerde).
+Lamborghini: LP, Performante, Superleggera, SV, SVJ, STO, Tecnica, Sterrato, SE, S, Performante, Urus S, Urus Performante.
+Rolls-Royce: Bespoke, Black Badge, Extended Wheelbase, özel kişiselleştirme adları.
+Smart: Pure, Pulse, Passion, Prime, Proxy, Brabus, Pro, Premium (model/pazar doğrulaması).
+Tata: XE, XM, XT, XZ, XZ+, Pure, Adventure, Accomplished, Creative (model/yıl/pazar doğrulaması).
+Daewoo: SE, SX, CDX, Elite gibi adlar yalnızca doğrulandığı model/yıl için kullanılmalı.
+Daihatsu: CX, CL, EL, SX, SE, Limited, Custom gibi isimler pazar ve yıla göre doğrulanmalı.
+Tofaş: Şahin, Şahin S, Doğan, Doğan L, Doğan SL, Doğan SLX, Kartal, Kartal SLX gibi Türkiye'de kullanılan fabrika/model türevleri; ruhsat ve dönemle doğrula.

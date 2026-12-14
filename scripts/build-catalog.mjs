@@ -47,25 +47,34 @@ for (const f of readdirSync('catalog').filter((n) => /^\d.*\.txt$/.test(n)).sort
     } else if (k === 'M') {
       if (!brand) { errors.push(`${where()}: marka yok`); continue }
       const id = `${brand.id}-${slugify(p[1])}`
-      if (models.has(id)) { model = models.get(id); warnings.push(`${where()}: model yeniden açıldı (${p[1]})`); continue }
+      if (models.has(id)) { model = models.get(id); continue }
       model = { id, brandId: brand.id, name: p[1], categoryIds: cats(p[2], brandCats), isActive: true }; models.set(id, model)
+    } else if (k === 'MM') {
+      if (!brand) { errors.push(`${where()}: marka yok`); continue }
+      for (const name of p[2].split(';').map((x) => x.trim()).filter(Boolean)) {
+        const id = `${brand.id}-${slugify(name)}`
+        if (models.has(id)) { warnings.push(`${where()}: yinelenen model atlandı (${name})`); model = models.get(id); continue }
+        model = { id, brandId: brand.id, name, categoryIds: cats(p[1], brandCats), isActive: true }; models.set(id, model)
+      }
     } else if (k === 'G') addGen(p[1], p[2], p[3], p[4])
     else if (k === 'GG') for (const item of p.slice(1).join('|').split(';')) { const [n, s, e, ...b] = item.split(','); addGen(n.trim(), s, e, b.join(',').trim() || undefined) }
     else if (k === 'V') {
       if (!model) { errors.push(`${where()}: model yok`); continue }
       const fuel = fuels[p[2]]; if (!fuel) { errors.push(`${where()}: bilinmeyen yakıt "${p[2]}"`); continue }
       for (const g of genIds(p[3])) for (const name of p[1].split(';')) {
-        const id = `${g.id}--${slugify(name)}`
+        let id = `${g.id}--${slugify(name)}`
+        if (variants.has(id) && name.trim().endsWith('+')) id += '-plus'   // "Pro" ve "Pro+" aynı kimliğe düşmesin
         if (variants.has(id)) { warnings.push(`${where()}: yinelenen sürüm atlandı (${model.name} ${g.name} ${name})`); continue }
-        variants.set(id, { id, brandId: brand.id, modelId: model.id, generationId: g.id, name: name.trim(), fuelType: fuel, ...(p[4] === 'v' ? { verified: true, source: p[5] } : {}), isActive: true })
+        variants.set(id, { id, brandId: brand.id, modelId: model.id, generationId: g.id, name: name.trim(), fuelType: fuel, ...(p[4] === 'v' ? { verified: true, source: (p[5] ?? '').trim() } : {}), isActive: true })
       }
     } else if (k === 'P') {
       if (!model) { errors.push(`${where()}: model yok`); continue }
       const targets = p[2] === '-' ? [null] : genIds(p[2])
       for (const g of targets) for (const name of p[1].split(';')) {
-        const id = `${g ? g.id : model.id}--${slugify(name)}`
+        let id = `${g ? g.id : model.id}--${slugify(name)}`
+        if (packages.has(id) && name.trim().endsWith('+')) id += '-plus'   // "Pro" ve "Pro+" aynı kimliğe düşmesin
         if (packages.has(id)) { warnings.push(`${where()}: yinelenen paket atlandı (${model.name} ${name})`); continue }
-        packages.set(id, { id, brandId: brand.id, modelId: model.id, generationId: g ? g.id : null, name: name.trim(), startYear: year(p[3]), endYear: year(p[4]), market: p[5] || null, verified: p[6] === 'v', ...(p[7] ? { source: p[7] } : {}), isActive: true })
+        packages.set(id, { id, brandId: brand.id, modelId: model.id, generationId: g ? g.id : null, name: name.trim(), startYear: year(p[3]), endYear: year(p[4]), market: p[5] || null, verified: p[6] === 'v', ...(p[7] ? { source: p[7].trim() } : {}), isActive: true })
       }
     } else errors.push(`${where()}: bilinmeyen satır türü "${k}"`)
   }
