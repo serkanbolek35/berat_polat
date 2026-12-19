@@ -5,6 +5,7 @@ import { formatDate, formatKm, formatPrice, vehiclePath, whatsappLink } from '..
 import { useFavorites } from '../hooks/useFavorites'
 import { useSettings } from '../hooks/useVehicles'
 import { useCompare } from '../hooks/useCompare'
+import { imgUrl } from '../lib/media'
 
 export default function VehicleCard({ v, list = false }: { v: Vehicle; list?: boolean }) {
   const { isFav, toggle } = useFavorites()
@@ -18,7 +19,7 @@ export default function VehicleCard({ v, list = false }: { v: Vehicle; list?: bo
     <article className={`group relative overflow-hidden rounded-[20px] border border-neutral-200 bg-white transition-colors hover:border-accent ${list ? 'sm:flex' : ''}`}>
       <Link to={vehiclePath(v)} className={`relative block bg-graphite ${list ? 'sm:w-72 sm:shrink-0' : ''}`} aria-label={v.title}>
         {v.images?.[0] ? (
-          <img src={v.images[0].url} alt={v.title} loading="lazy" className={`w-full object-cover ${list ? 'h-52 sm:h-full' : 'h-52'}`} />
+          <img src={imgUrl(v.images[0].url, 640)} alt={v.title} loading="lazy" className={`w-full object-cover ${list ? 'h-52 sm:h-full' : 'h-52'}`} />
         ) : (
           <div className="grid h-52 place-items-center text-sm text-neutral-500">Fotoğraf yok</div>
         )}

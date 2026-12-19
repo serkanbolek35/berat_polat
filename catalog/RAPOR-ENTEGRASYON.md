@@ -52,3 +52,19 @@ Rapor da "başlangıç kataloğu" olduğunu, her ülke ve yıl için eksiksiz/ha
 - **Doğrulanmamış tek tek öğeler:** Honda e:N2, MG4 EV Urban ve "Leapmotor B03X" gibi başka adların takma adı veya belirsiz olanlar atlandı. SEAT, Toyota, Honda ve Leapmotor'daki global modeller raporun "C" (Türkiye satışı teyitsiz) statüsündedir; katalogda model olarak bulunur ama bu, Türkiye'de satışta olduğu anlamına gelmez.
 - **Paketler:** Brand-wide listeler (örn. Mercedes AMG Line/AMG, Tesla Premium/Performance) ve opsiyon/özel seri adları (Black Edition, Night Package gibi) modele bağlanmadıkça eklenmedi. Tesla Premium/Performance adları sürüm olarak girildi.
 - **Batarya kapasitesi (kWh), menzil ve araç sınıfı (M1/L7e):** Katalogda bu alanlar yoktur. Rapor bunların ayrı alanlarda tutulmasını önerir; ilan formuna eklenmesi ayrı bir iştir.
+
+---
+
+# Rapor 4 ve 5: Motor / güç raporları (15.12.2026)
+Kaynak: "Otomobil Marka-Model-Motor-Paket Kataloğu" (bölüm 12) ve "Elektrikli Otomobil Marka-Model-Motor-Paket Raporu" (bölüm 10).
+
+## Eklenenler
+- Sürüm kayıtlarına **güç (kW / HP / PS), motor hacmi (cc), batarya (kWh), çekiş (FWD/RWD/AWD) ve not** alanları eklendi. Yönetim panelindeki sürüm formunda düzenlenebilir.
+- **78 yeni motor/sürüm** ve **32 yeni nesil** eklendi; ayrıca daha önce var olan **23 sürüme** güç/çekiş bilgisi işlendi (MINI Countryman, TOGG, Polestar 2, Alpine A290, Maserati Folgore, Cupra Tavascan, Rolls-Royce Spectre, Smart #1 BRABUS ve diğerleri). Doğrulanmış kayıtların doğrulama bilgisi korundu. Toplam 101 sürümde güç/hacim/çekiş bilgisi var.
+- **Araç formunda otomatik doldurma:** Yönetici bir sürüm seçince, katalogda değeri varsa boş "Motor hacmi" ve "Motor gücü (HP)" alanları doldurulur (kW × 1,3596; PS değeri HP olarak alınır). Yönetici elle girdiği değer yeniden seçimde ezilmez.
+
+## Bilerek eklenmeyenler
+- **Marka geneli motor aileleri** (örn. "BMW: B48, B58, N47…", "Hyundai: 1.0/1.2 MPI…"): Hangi model, nesil ve model yılına ait oldukları belirtilmediği için eklenmedi. Raporlar da motor bilgisinin model/yıl ile eşleştirilmeden kullanılmamasını ister. Tablolar `catalog/rapor-motor-aileleri.txt` içinde saklanır; doğrulanmış eşleşmeler çıkarıldıkça `V`/`VE` satırı olarak taşınabilir.
+- **Belirsiz eşleşmeler:** Aralık olarak verilenler (örn. Opel Corsa/Mokka Electric 100/115 kW "nesle göre", Citroën ë-C4 100/115 kW, VW ID.4 125–210 kW, Leapmotor T03 70–80 kW, Renault Zoe) hangi nesle ait olduğu belli olmadığı için eklenmedi.
+- Tüm yeni sürümler **doğrulanmamıştır**; kaynak alanı raporu gösterir. Mikro araçların (Ami, Topolino, Volta, Kuba, Yuki, Regal Raptor, Arora) güç değerleri üretici sayfalarına dayandığı belirtilen rapor verileridir ve bu araçlar M1 otomobil değildir.
+- **Moto kodu, tork, şanzıman:** Raporların önerdiği bu alanlar sürüm kaydında yoktur (yalnızca güç, hacim, batarya, çekiş ve not). Gerekirse sonradan eklenebilir.

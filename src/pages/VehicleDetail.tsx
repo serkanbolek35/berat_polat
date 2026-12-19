@@ -9,6 +9,7 @@ import VehicleCard from '../components/VehicleCard'
 import NotFound from './NotFound'
 import Lightbox from '../components/Lightbox'
 import { panelNames } from '../data/options'
+import { imgUrl } from '../lib/media'
 
 const ytId = (u?: string) => u?.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1]
 
@@ -62,7 +63,7 @@ export default function VehicleDetail() {
           <div className="relative overflow-hidden rounded-3xl bg-graphite">
             {v.images[i] ? (
               <button type="button" onClick={() => setLb(true)} className="block w-full cursor-zoom-in" aria-label="Fotoğrafı tam ekran aç">
-                <img src={v.images[i].url} alt={`${v.title} fotoğraf ${i + 1}`} className="aspect-[4/3] w-full object-cover" /></button>
+                <img src={imgUrl(v.images[i].url, 1600)} alt={`${v.title} fotoğraf ${i + 1}`} className="aspect-[4/3] w-full object-cover" /></button>
             ) : <div className="grid aspect-[4/3] place-items-center text-neutral-500">Fotoğraf yok</div>}
             {sold && <span className="absolute left-4 top-4 rounded-full bg-accent px-4 py-2 text-sm font-bold tracking-wider text-ink">SATILDI</span>}
           </div>
@@ -70,7 +71,7 @@ export default function VehicleDetail() {
             <ul className="mt-3 flex gap-2 overflow-x-auto pb-2">
               {v.images.map((im, n) => (
                 <li key={im.path}><button onClick={() => setI(n)} aria-label={`Fotoğraf ${n + 1}`} aria-current={n === i} className={`block overflow-hidden rounded-xl border-2 ${n === i ? 'border-accent' : 'border-transparent'}`}>
-                  <img src={im.url} alt="" loading="lazy" className="h-20 w-28 object-cover" /></button></li>
+                  <img src={imgUrl(im.url, 320)} alt="" loading="lazy" className="h-20 w-28 object-cover" /></button></li>
               ))}
             </ul>
           )}

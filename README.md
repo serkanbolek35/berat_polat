@@ -135,3 +135,23 @@ Güncel sayılar `catalog/REPORT.md` içindedir: 18 kategori. 159 marka. 1.528 m
 ### Testler
 `npm test` (vitest + jsdom): katalog doğrulaması ve tekrar çalıştırma güvenliği; BMW F10, BMW F30 ve Mercedes W214 için gerçek formu adım adım doldurma → kayıt → genel sitede tıklamalı filtrelerle bulma; üst seçim değişince alt seçimlerin temizlenmesi; silme koruması, pasife alma, yeniden adlandırma, içe aktarma. Testler **bellek içi sahte bir Firestore** kullanır; gerçek Firebase'e bağlanmaz, bu yüzden güvenlik kuralları ve indeksler bu testlerle sınanmış değildir.
 Testler sırasında bulunup düzeltilen hatalar: sayısal alan (km/fiyat/yıl) silinince kutuda "NaN" görünmesi; form alanlarının her tuş vuruşunda yeniden oluşturulup imlecin kaybolması.
+
+## Vercel'e yayın
+
+`vercel.json` tüm adresleri `index.html`'e yönlendirir; bu olmadan `/admin/giris`, `/satilik-araclar` gibi adreslere doğrudan girince Vercel 404 verir.
+Vercel ayarları: Framework **Vite**, Build Command `npm run build`, Output Directory `dist`. Project Settings → Environment Variables bölümüne `.env.example` içindeki tüm `VITE_...` değişkenlerini ekleyin (`VITE_SITE_URL` yayın adresiniz olsun), sonra yeniden dağıtın (Redeploy). Değişkenler derleme anında koda gömüldüğü için sonradan eklenince yeniden derleme gerekir.
+
+### Motor / güç bilgisi
+Sürüm kayıtları isteğe bağlı olarak güç (kW, HP, PS), motor hacmi (cc), batarya (kWh), çekiş (FWD/RWD/AWD) ve not taşır (`catalog/*.txt` içinde `VE|ad|yakıt|nesiller|kw=..;hp=..;cc=..;drive=..;note=..` satırı). Araç formunda sürüm seçilince boş motor hacmi ve güç alanları bu değerlerle doldurulur. Marka geneli motor aileleri modele bağlanmadığı için eklenmemiştir (`catalog/rapor-motor-aileleri.txt`).
+
+## Ücretsiz fotoğraf depolama (Cloudinary)
+
+Fotoğraflar varsayılan olarak **Cloudinary** ücretsiz planında tutulur (kredi kartı gerekmez; ayda 25 kredi, örn. 10 GB depolama + 10 GB trafik + 5.000 dönüşüm; görsel başına en çok 10 MB). Yüklemeden önce görseller zaten 1920 px WebP'ye küçültülür, sitede de boyuta uygun ve otomatik biçimle servis edilir (`f_auto,q_auto,w_…`), bu yüzden kota uzun süre yeter.
+Güvenlik: Cloudinary API gizli anahtarı tarayıcıya hiç gelmez. Yükleme ve silme izni `api/media-sign.js` ve `api/media-delete.js` (Vercel fonksiyonları) üzerinden verilir; bu fonksiyonlar Firebase oturum belirtecini doğrular ve yalnızca `admin` yetkisi olanlara imza verir. Sunucu yalnızca kendi ürettiği biçimdeki dosya kimliklerini siler.
+
+Kurulum:
+1. cloudinary.com'da ücretsiz hesap açın. Dashboard → **API Keys** sayfasından *Cloud name*, *API Key* ve *API Secret* değerlerini alın.
+2. Vercel → projeniz → Settings → **Environment Variables**: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` ekleyin (`VITE_FIREBASE_PROJECT_ID` de tanımlı olmalı). Sonra **Redeploy**.
+3. İsteğe bağlı: Ekspertiz raporunu PDF olarak yüklemek için Cloudinary → Settings → Security bölümünde PDF teslimine izin verin (ücretsiz planlarda varsayılan olarak kapalıdır). Açmazsanız PDF yerine rapor bağlantısı kullanın.
+4. Canlı sitede `/admin` → araç → Fotoğraflar adımından bir fotoğraf yükleyin. **Yerelde (`npm run dev`) yükleme çalışmaz**, çünkü `/api` fonksiyonlarını yalnızca Vercel çalıştırır (yerelde denemek için `npx vercel dev`).
+Eski Firebase Storage kayıtları (`provider` alanı olmayanlar) çalışmaya devam eder. Firebase Storage kullanmak isterseniz `VITE_MEDIA_PROVIDER=firebase` yapın. Cloudinary kullanımını Dashboard'dan izleyin; kota dolarsa hesap ay sonuna kadar kısıtlanır, ücretli plana geçmek zorunlu değildir ama yeni yüklemeler duraksar.

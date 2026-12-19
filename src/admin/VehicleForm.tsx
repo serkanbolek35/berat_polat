@@ -108,6 +108,12 @@ export default function VehicleForm() {
     setValue(name, v as never, { shouldDirty: true, shouldValidate: !!errors[name as keyof typeof errors] })
     clear.forEach((k) => setValue(k, '' as never, { shouldDirty: true }))
   }
+  // Katalogdaki sürümün güç/hacim değeri biliniyorsa ve alan boşsa forma doldurulur (yönetici değiştirebilir).
+  const prefillEngine = (v: { engineCc?: number; powerHp?: number; powerPs?: number; powerKw?: number }) => {
+    const hp = v.powerHp ?? v.powerPs ?? (v.powerKw ? Math.round(v.powerKw * 1.3596) : undefined)
+    if (v.engineCc && !getValues('engineCc')) setValue('engineCc', v.engineCc, { shouldDirty: true })
+    if (hp && !getValues('enginePowerHp')) setValue('enginePowerHp', hp, { shouldDirty: true })
+  }
   const categories = active(cat.categories)
   const categoryName = categories.find((x) => x.id === w.categoryId)?.name
   const brandOpts = active(cat.brands).filter((b) => !w.categoryId || !b.categoryIds?.length || b.categoryIds.includes(w.categoryId))
@@ -187,7 +193,7 @@ export default function VehicleForm() {
           <Dropdown label="Marka" allLabel="Seçiniz" value={w.brandId} options={brandOpts} emptyHint="Bu kategoride marka yok" error={errors.brandId?.message} onChange={(id) => pick('brandId', id, ['modelId', 'generationId', 'variantId', 'packageId'])} />
           <Dropdown label="Model" allLabel="Seçiniz" value={w.modelId} options={modelOpts} disabled={!w.brandId} disabledHint="Önce marka seçin" emptyHint="Bu markada model yok" error={errors.modelId?.message} onChange={(id) => pick('modelId', id, ['generationId', 'variantId', 'packageId'])} />
           <Dropdown label="Nesil / Şasi" allLabel="Seçilmedi" value={w.generationId ?? ''} options={genOpts.map((g) => ({ id: g.id, name: g.startYear ? `${g.name} (${g.startYear}–${g.endYear ?? ''})` : g.name }))} disabled={!w.modelId} disabledHint="Önce model seçin" emptyHint="Tanımlı nesil yok" onChange={(id) => pick('generationId', id, ['variantId', 'packageId'])} />
-          <Dropdown label="Motor / Sürüm" allLabel="Seçilmedi" value={w.variantId ?? ''} options={varOpts} disabled={!w.generationId} disabledHint="Önce nesil seçin" emptyHint="Tanımlı sürüm yok" onChange={(id) => pick('variantId', id, ['packageId'])} />
+          <Dropdown label="Motor / Sürüm" allLabel="Seçilmedi" value={w.variantId ?? ''} options={varOpts} disabled={!w.generationId} disabledHint="Önce nesil seçin" emptyHint="Tanımlı sürüm yok" onChange={(id) => { pick('variantId', id, ['packageId']); const sv = varOpts.find((x) => x.id === id); if (sv) prefillEngine(sv) }} />
           <Dropdown label="Paket" allLabel="Seçilmedi" value={w.packageId ?? ''} options={pkgOpts} disabled={!w.modelId} disabledHint="Önce model seçin" emptyHint="Tanımlı paket yok" onChange={(id) => pick('packageId', id)} />
           <p className="text-sm text-neutral-600 sm:col-span-2">Listede olmayan bir marka, model, nesil, sürüm veya paket mi var? <Link className="underline" to="/admin/katalog" target="_blank">Katalogdan ekleyin</Link>, sonra bu sayfada yeniden seçin. Böylece ilan filtrelerde doğru görünür.</p>
           <F label="Model yılı" err={errors.year?.message}><input className="input mt-1.5" inputMode="numeric" {...register('year', req)} /></F>

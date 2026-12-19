@@ -7,7 +7,7 @@ export interface Category { id: string; name: string; order?: number; isActive?:
 export interface Brand { id: string; name: string; slug?: string; categoryIds?: string[]; isActive?: boolean; catalogStatus?: 'derin' | 'kismi' | 'yalnizca-model' }
 export interface Model { id: string; name: string; brandId: string; categoryIds?: string[]; isActive?: boolean }
 export interface Generation { id: string; name: string; brandId?: string; modelId: string; bodyType?: string; startYear?: number | null; endYear?: number | null; note?: string; verified?: boolean; isActive?: boolean }
-export interface Variant { id: string; name: string; brandId?: string; modelId: string; generationId: string; fuelType?: string; verified?: boolean; source?: string; isActive?: boolean }
+export interface Variant { id: string; name: string; brandId?: string; modelId: string; generationId: string; fuelType?: string; powerKw?: number; powerHp?: number; powerPs?: number; engineCc?: number; batteryKwh?: number; drive?: string; note?: string; verified?: boolean; source?: string; isActive?: boolean }
 export interface Pkg { id: string; name: string; brandId?: string; modelId: string; generationId?: string | null; variantIds?: string[]; startYear?: number | null; endYear?: number | null; market?: string | null; verified?: boolean; source?: string; isActive?: boolean }
 export interface Equip { id: string; name: string; group: string }
 export interface CatalogData { categories: Category[]; brands: Brand[]; models: Model[]; generations: Generation[]; variants: Variant[]; packages: Pkg[] }

@@ -12,6 +12,20 @@ const fuels = { B: 'Benzin', D: 'Dizel', H: 'Hibrit', P: 'Plug-in Hibrit', E: 'E
 const statusMap = { derin: 'derin', kismi: 'kismi', modeller: 'yalnizca-model' }
 const rank = { 'yalnizca-model': 0, kismi: 1, derin: 2 }
 
+const attrKeys = { kw: 'powerKw', hp: 'powerHp', ps: 'powerPs', cc: 'engineCc', kwh: 'batteryKwh', drive: 'drive', note: 'note' }
+function parseAttrs(str = '') {
+  const out = {}
+  // note= her zaman sonda olmalı ve satırın geri kalanını alır (içinde ';' olabilir)
+  const ni = str.indexOf('note=')
+  if (ni >= 0) { out.note = str.slice(ni + 5).trim(); str = str.slice(0, ni) }
+  for (const part of str.split(';').map((x) => x.trim()).filter(Boolean)) {
+    const i = part.indexOf('='); const k = attrKeys[part.slice(0, i).trim()]; const raw = part.slice(i + 1).trim()
+    if (!k) { errors.push(`${where()}: bilinmeyen özellik "${part}"`); continue }
+    out[k] = ['drive', 'note'].includes(k) ? raw : Number(raw.replace(',', '.'))
+    if (typeof out[k] === 'number' && Number.isNaN(out[k])) errors.push(`${where()}: sayı bekleniyordu "${part}"`)
+  }
+  return out
+}
 const brands = new Map(), models = new Map(), gens = new Map(), variants = new Map(), packages = new Map()
 const warnings = []; const errors = []
 let brand = null, brandCats = [], model = null, file = '', line = 0
@@ -67,6 +81,18 @@ for (const f of readdirSync('catalog').filter((n) => /^\d.*\.txt$/.test(n)).sort
         if (variants.has(id)) { warnings.push(`${where()}: yinelenen sürüm atlandı (${model.name} ${g.name} ${name})`); continue }
         variants.set(id, { id, brandId: brand.id, modelId: model.id, generationId: g.id, name: name.trim(), fuelType: fuel, ...(p[4] === 'v' ? { verified: true, source: (p[5] ?? '').trim() } : {}), isActive: true })
       }
+    } else if (k === 'VE') {
+      // VE|ad;ad|yakıt|nesiller|kw=..;hp=..;ps=..;cc=..;kwh=..;drive=FWD;note=..|v|kaynak  (mevcut sürüm varsa özellikleri eklenir)
+      if (!model) { errors.push(`${where()}: model yok`); continue }
+      const fuel = fuels[p[2]]; if (!fuel) { errors.push(`${where()}: bilinmeyen yakıt "${p[2]}"`); continue }
+      const attrs = parseAttrs(p[4])
+      for (const g of genIds(p[3])) for (const name of p[1].split(';')) {
+        const id = `${g.id}--${slugify(name)}`
+        const v = variants.get(id) ?? { id, brandId: brand.id, modelId: model.id, generationId: g.id, name: name.trim(), fuelType: fuel, isActive: true }
+        Object.assign(v, attrs)
+        if (p[5] === 'v') { v.verified = true; v.source = (p[6] ?? '').trim() } else if (p[6] && !v.source) v.source = p[6].trim()
+        variants.set(id, v)
+      }
     } else if (k === 'P') {
       if (!model) { errors.push(`${where()}: model yok`); continue }
       const targets = p[2] === '-' ? [null] : genIds(p[2])
@@ -103,6 +129,7 @@ Bu rapor \`npm run catalog:build\` ile otomatik üretilir ve yalnızca **gerçek
 - Motor / sürüm: ${data.variants.length}
 - Paket / donanım: ${data.packages.length} (kaynakla doğrulanan: ${data.packages.filter((x) => x.verified).length}; geri kalanı **doğrulanmamış** olarak işaretlidir)
 - Kaynakla doğrulanan motor/sürüm kaydı: ${data.variants.filter((x) => x.verified).length}
+- Güç (kW/HP/PS), motor hacmi veya çekiş bilgisi girilmiş sürüm: ${data.variants.filter((x) => x.powerKw || x.powerHp || x.powerPs || x.engineCc || x.drive).length}
 
 ## Veri durumu
 - **Derin**: nesil, şasi kodu, üretim yılı, motor sürümleri ve (kısmen) paketler var.

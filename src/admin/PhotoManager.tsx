@@ -1,9 +1,27 @@
 import { useRef, useState } from 'react'
-import { deleteFile, uploadImage } from '../lib/vehicleOps'
+import { deleteImage, uploadImage } from '../lib/vehicleOps'
+import { imgUrl } from '../lib/media'
 import type { VehicleImage } from '../types'
 
 const OK = ['image/jpeg', 'image/png', 'image/webp']
 const MAX = 20 * 1024 * 1024
+
+/** Firebase Storage hata kodlarını yöneticinin anlayacağı bir açıklamaya çevirir. */
+function hint(code?: string) {
+  switch (code) {
+    case 'media/not-configured': return 'Cloudinary ayarları eksik: Vercel ortam değişkenlerini (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) ekleyip yeniden dağıtın.'
+    case 'media/unauthorized': return 'Yönetici oturumu doğrulanamadı; çıkış yapıp tekrar girin.'
+    case 'media/network': return 'Bağlantı kesildi veya sunucuya ulaşılamadı. Yerelde (npm run dev) yükleme çalışmaz; canlı sitede deneyin.'
+    case 'media/upload-failed': return 'Cloudinary dosyayı reddetti (dosya 10 MB üzerinde veya biçim desteklenmiyor olabilir).'
+    case 'media/server': return 'Sunucu hatası; biraz sonra tekrar deneyin.'
+    case 'storage/unauthorized': return 'Yetki yok: Storage güvenlik kuralları yüklenmemiş olabilir veya yönetici oturumunu yenilemeniz gerekebilir (çıkış yapıp tekrar girin).'
+    case 'storage/bucket-not-found': case 'storage/project-not-found': return 'Firebase Storage bu projede henüz etkinleştirilmemiş (Console → Build → Storage → Get started).'
+    case 'storage/quota-exceeded': return 'Storage kotası dolmuş.'
+    case 'storage/retry-limit-exceeded': case 'storage/canceled': return 'Bağlantı kesildi; tekrar deneyin.'
+    case 'storage/unauthenticated': return 'Oturum açık değil; yeniden giriş yapın.'
+    default: return code ? `Hata kodu: ${code}.` : 'Tarayıcı konsolundaki (F12) hata mesajına bakın.'
+  }
+}
 
 interface Props { vehicleId: string; images: VehicleImage[]; onChange: (imgs: VehicleImage[]) => void }
 
@@ -28,7 +46,7 @@ export default function PhotoManager({ vehicleId, images, onChange }: Props) {
       try {
         const img = await uploadImage(vehicleId, f, (pct) => setProgress((p) => ({ ...p, [key]: pct })))
         latest.current = [...latest.current, img]; onChange(latest.current)
-      } catch { setErrors((e) => [...e, `${f.name}: yüklenemedi.`]) }
+      } catch (err) { console.error('Fotoğraf yükleme hatası:', err); setErrors((e) => [...e, `${f.name}: yüklenemedi. ${hint((err as { code?: string })?.code)}`]) }
       setProgress((p) => { const { [key]: _, ...rest } = p; return rest })
     }))
   }
@@ -39,7 +57,8 @@ export default function PhotoManager({ vehicleId, images, onChange }: Props) {
   }
   const remove = async (i: number) => {
     if (!confirm('Fotoğraf silinsin mi?')) return
-    await deleteFile(images[i].path); onChange(images.filter((_, k) => k !== i))
+    try { await deleteImage(images[i]) } catch { setErrors(['Fotoğraf sağlayıcıdan silinemedi; listeden kaldırıldı, dosya depoda kalmış olabilir.']) }
+    onChange(images.filter((_, k) => k !== i))
   }
   const btn = 'rounded-md bg-white/90 px-2 py-1 text-xs font-medium text-ink hover:bg-white'
 
@@ -57,7 +76,7 @@ export default function PhotoManager({ vehicleId, images, onChange }: Props) {
         {images.map((im, i) => (
           <li key={im.path} draggable onDragStart={() => { drag.current = i }} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag.current !== null) move(drag.current, i); drag.current = null }}
             className="relative cursor-grab overflow-hidden rounded-xl bg-graphite">
-            <img src={im.url} alt={`Fotoğraf ${i + 1}`} className="aspect-[4/3] w-full object-cover" />
+            <img src={imgUrl(im.url, 480)} alt={`Fotoğraf ${i + 1}`} className="aspect-[4/3] w-full object-cover" />
             {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-ink">Kapak</span>}
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-1 bg-gradient-to-t from-black/70 p-2">
               <button type="button" className={btn} aria-label="Sola taşı" onClick={() => move(i, i - 1)}>←</button>

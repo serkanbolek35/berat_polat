@@ -1,7 +1,7 @@
 import { collection, deleteDoc, deleteField, doc, runTransaction, serverTimestamp, setDoc, Timestamp, updateDoc } from 'firebase/firestore'
-import { deleteObject, getDownloadURL, ref, uploadBytesResumable } from 'firebase/storage'
-import { db, storage } from './firebase'
-import type { Vehicle, VehicleImage, VehicleStatus } from '../types'
+import { deleteImage } from './media'
+import { db } from './firebase'
+import type { Vehicle, VehicleStatus } from '../types'
 
 export const newVehicleId = () => doc(collection(db, 'vehicles')).id
 
@@ -51,37 +51,8 @@ export async function duplicateVehicle(v: Vehicle) {
 }
 
 export async function removeVehicle(v: Vehicle) {
-  await Promise.all((v.images ?? []).map((i) => deleteObject(ref(storage, i.path)).catch(() => {})))
+  await Promise.all((v.images ?? []).map((i) => deleteImage(i).catch(() => {})))
   await deleteDoc(doc(db, 'vehicles', v.id))
 }
 
-/** Yüklemeden önce 1920px'e küçültüp WebP'ye çevirir. */
-async function compress(file: File): Promise<Blob> {
-  try {
-    const bmp = await createImageBitmap(file)
-    const k = Math.min(1, 1920 / Math.max(bmp.width, bmp.height))
-    const c = document.createElement('canvas')
-    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k)
-    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height)
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/webp', 0.82))
-    return blob && blob.size < file.size ? blob : file
-  } catch { return file }
-}
-
-export async function uploadImage(vehicleId: string, file: File, onProgress: (pct: number) => void): Promise<VehicleImage> {
-  const blob = await compress(file)
-  const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg'
-  const path = `vehicles/${vehicleId}/images/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
-  const task = uploadBytesResumable(ref(storage, path), blob, { contentType: blob.type })
-  await new Promise<void>((res, rej) => task.on('state_changed', (s) => onProgress(Math.round((s.bytesTransferred / s.totalBytes) * 100)), rej, () => res()))
-  return { url: await getDownloadURL(task.snapshot.ref), path }
-}
-
-export async function uploadPdf(vehicleId: string, file: File) {
-  const path = `vehicles/${vehicleId}/documents/${Date.now()}-expert.pdf`
-  const task = uploadBytesResumable(ref(storage, path), file, { contentType: 'application/pdf' })
-  await new Promise<void>((res, rej) => task.on('state_changed', undefined, rej, () => res()))
-  return getDownloadURL(task.snapshot.ref)
-}
-
-export const deleteFile = (path: string) => deleteObject(ref(storage, path)).catch(() => {})
+export { uploadImage, uploadPdf, deleteImage } from './media'

@@ -1,0 +1,230 @@
+# BEP CAR motor/güç raporları (15.12.2026): "Otomobil Marka-Model-Motor-Paket Kataloğu" (bölüm 12) ve "Elektrikli Otomobil ... Motor Paket Raporu" (bölüm 10).
+# Yalnızca raporda BELİRLİ BİR MODELE bağlanmış ve sayısal değeri verilmiş motor/güç bilgileri eklenmiştir. Marka geneli motor aileleri
+# modele bağlanmadığı için eklenmemiştir (catalog/rapor-motor-aileleri.txt). "Yaklaşık" değerler raporda geçtiği gibidir, tahmin eklenmemiştir.
+# Tüm kayıtlar doğrulanmamıştır (verified:false); kaynak alanı raporu gösterir. Pazar/model yılı ile kesinleştirin.
+# ---- Elektrikli: Abarth, Alpine, Arora
+B|Abarth|otomobil,elektrikli-araclar|modeller
+M|500e
+GG|Abarth 500e,2023,-,Hatchback
+VE|500e 114 kW (155 HP)|E|Abarth 500e|kw=114;hp=155;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): global versiyon, Türkiye teyidi gerekir
+M|600e
+GG|Abarth 600e,2024,-,SUV
+VE|600e Turismo 177 kW (240 HP)|E|Abarth 600e|kw=177;hp=240;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|600e Scorpionissima 207 kW (280 HP)|E|Abarth 600e|kw=207;hp=280;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Alpine|otomobil,elektrikli-araclar|kismi
+M|A290
+VE|A290 GT Performance|E|A290|kw=130;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|A290 GTS|E|A290|kw=160;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Arora|elektrikli-araclar|modeller
+M|S4
+GG|S4 E-Car,?,?,Mikro
+VE|S4 E-Car 4 kW|E|S4 E-Car|kw=4;note=Mikro araç; üretici teknik sayfası (72 V 100 Ah LFP batarya)||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Audi, BMW, BYD, Citroën, Cupra
+B|Audi|otomobil,suv,elektrikli-araclar|derin
+M|Q4 e-tron
+VE|Q4 e-tron 150 kW|E|FZ|kw=150;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye konfigüratöründe görüldüğü belirtiliyor
+VE|Q4 e-tron performance 210 kW|E|FZ|kw=210;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Q4 e-tron quattro 250 kW|E|FZ|kw=250;drive=AWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|BMW|otomobil,suv,elektrikli-araclar|derin
+M|iX1
+VE|iX1 eDrive20|E|U11 iX1|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): BMW teknik sayfası
+VE|iX1 xDrive30|E|U11 iX1|kw=230;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026): BMW teknik sayfası
+M|iX2
+VE|iX2 eDrive20|E|U10 iX2|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|iX2 xDrive30|E|U10 iX2|kw=230;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|BYD|suv,otomobil,elektrikli-araclar|modeller
+M|Atto 2
+GG|Atto 2,2024,-,SUV
+VE|Atto 2 tek motor 130 kW (FWD)|E|Atto 2|kw=130;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye üretici sayfasına dayandığı belirtiliyor
+M|Atto 3
+GG|Atto 3,2022,-,SUV
+VE|Atto 3 tek motor 150 kW (FWD)|E|Atto 3|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Dolphin
+GG|Dolphin,2021,-,Hatchback
+VE|Dolphin tek motor 150 kW (FWD)|E|Dolphin|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye sayfası
+M|Seal
+GG|Seal,2022,-,Sedan
+VE|Seal tek motor 160 kW (RWD)|E|Seal|kw=160;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Seal çift motor 390 kW (AWD)|E|Seal|kw=390;drive=AWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Sealion 7
+GG|Sealion 7,2024,-,SUV
+VE|Sealion 7 tek motor 160 kW (RWD)|E|Sealion 7|kw=160;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Sealion 7 çift motor 390 kW (AWD)|E|Sealion 7|kw=390;drive=AWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Citroën|otomobil,suv,kamyonet,elektrikli-araclar|kismi
+M|Ami
+VE|Ami 6 kW|E|Ami|kw=6;note=Düşük hızlı mikro araç (L6e/L7e olabilir); M1 değildir||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|ë-C3
+GG|ë-C3,2024,-,Hatchback
+VE|ë-C3 83 kW|E|ë-C3|kw=83;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|ë-C3 113 kW|E|ë-C3|kw=113;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|CUPRA|otomobil,suv,elektrikli-araclar|kismi
+M|Born
+VE|Born 150 kW|E|Born|kw=150;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): global katalog
+VE|Born 170 kW|E|Born|kw=170;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Born VZ|E|Born|kw=240;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Tavascan
+VE|Endurance|E|Tavascan|kw=210;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|VZ|E|Tavascan|kw=250;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Fiat, Honda, Hyundai, Leapmotor
+B|Fiat|otomobil,elektrikli-araclar|kismi
+M|500e
+GG|500e (2020),2020,-,Hatchback
+VE|500e 70 kW|E|500e (2020)|kw=70;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|500e 87 kW|E|500e (2020)|kw=87;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|600e
+GG|600e,2023,-,SUV
+VE|600e 115 kW|E|600e|kw=115;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Grande Panda
+GG|Grande Panda,2025,-,Hatchback
+VE|Grande Panda Electric 83 kW|E|Grande Panda|kw=83;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Topolino
+GG|Topolino,2023,-,Mikro
+VE|Topolino 6 kW|E|Topolino|kw=6;note=Düşük hızlı L kategorisi mikro araç||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Honda|otomobil,suv,elektrikli-araclar|kismi
+M|Honda e
+GG|Honda e,2020,2024,Hatchback
+VE|Honda e 113 kW|E|Honda e|kw=113;drive=RWD;note=Tek arka motor||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye'de güncel satış teyitsiz
+M|e:Ny1
+GG|e:Ny1,2023,-,SUV
+VE|e:Ny1 150 kW|E|e:Ny1|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Hyundai|otomobil,suv,elektrikli-araclar|kismi
+M|INSTER
+GG|INSTER,2024,-,Hatchback
+VE|INSTER standart menzil 71 kW|E|INSTER|kw=71;kwh=42;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): üretici föyü
+VE|INSTER uzun menzil 85.5 kW|E|INSTER|kw=85.5;kwh=49;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): üretici föyü
+M|IONIQ 5
+GG|IONIQ 5,2021,-,SUV
+VE|IONIQ 5 125 kW (RWD)|E|IONIQ 5|kw=125;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye örnekleri
+VE|IONIQ 5 160 kW (RWD)|E|IONIQ 5|kw=160;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye örnekleri
+M|IONIQ 6
+GG|IONIQ 6,2022,-,Sedan
+VE|IONIQ 6 125 kW (RWD)|E|IONIQ 6|kw=125;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|IONIQ 6 160 kW (RWD)|E|IONIQ 6|kw=160;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Kona
+VE|Kona Electric 100 kW|E|Kona OS|kw=100;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): "100/150 kW sınıfları"
+VE|Kona Electric 150 kW|E|Kona OS|kw=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): "100/150 kW sınıfları"
+B|Leapmotor|otomobil,suv,elektrikli-araclar|modeller
+M|C10
+GG|C10,2024,-,SUV
+VE|C10 BEV 160 kW (RWD)|E|C10|kw=160;drive=RWD;note=REEV versiyonu ayrı sınıf||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Maserati, Mercedes-Benz, MG, MINI
+B|Maserati|otomobil,suv,elektrikli-araclar|kismi
+M|Grecale
+VE|Grecale Folgore|E|M182|kw=410;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|GranTurismo
+VE|GranTurismo Folgore|E|M189|kw=560;drive=AWD;note=Üç motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|GranCabrio
+VE|GranCabrio Folgore|E|GranCabrio (M189)|kw=560;drive=AWD;note=Üç motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Mercedes-Benz|otomobil,suv,elektrikli-araclar|derin
+M|CLA Electric
+GG|CLA Electric,2025,-,Coupe
+VE|CLA Electric tek motor 200 kW (RWD)|E|CLA Electric|kw=200;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|CLA Electric çift motor 260 kW (4MATIC)|E|CLA Electric|kw=260;drive=AWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|G 580
+GG|G 580 EQ,2024,-,Arazi
+VE|G 580 EQ 432 kW (4 motor AWD)|E|G 580 EQ|kw=432;drive=AWD;note=Dört motor, toplam sistem gücü||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|MG|otomobil,suv,elektrikli-araclar|modeller
+M|MG4
+GG|MG4,2022,-,Hatchback
+VE|MG4 125 kW (RWD)|E|MG4|kw=125;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|MG4 150 kW (RWD)|E|MG4|kw=150;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|MG4 180 kW (RWD)|E|MG4|kw=180;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|MG4 XPower 320 kW (AWD)|E|MG4|kw=320;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|MINI|otomobil,suv,elektrikli-araclar|kismi
+M|Countryman Electric
+VE|Countryman E|E|Countryman Electric (U25)|kw=150;drive=FWD
+VE|Countryman SE ALL4|E|Countryman Electric (U25)|kw=230;drive=AWD
+M|Cooper Electric
+GG|Cooper Electric (J01),2024,-,Hatchback
+VE|Cooper E|E|Cooper Electric (J01)|kw=135;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Cooper SE|E|Cooper Electric (J01)|kw=160;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Opel, Peugeot, Polestar, Renault, Rolls-Royce, SEAT, Smart, TOGG, London Taxi
+B|Opel|otomobil,suv,elektrikli-araclar|kismi
+M|Frontera Electric
+GG|Frontera Electric,2024,-,SUV
+VE|Frontera Electric 83 kW|E|Frontera Electric|kw=83;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Frontera Electric 113 kW|E|Frontera Electric|kw=113;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Peugeot|otomobil,suv,elektrikli-araclar|kismi
+M|E-3008
+GG|E-3008 (P64),2024,-,SUV
+VE|E-3008 157 kW|E|E-3008 (P64)|kw=157;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|E-3008 170 kW|E|E-3008 (P64)|kw=170;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Polestar|otomobil,suv,elektrikli-araclar|kismi
+M|2
+VE|Standard Range Single Motor|E|Polestar 2|kw=200;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Polestar teknik sayfası
+VE|Long Range Single Motor|E|Polestar 2|kw=220;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Long Range Dual Motor|E|Polestar 2|kw=310;drive=AWD;note=Performance Pack ile 350 kW||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Renault|otomobil,elektrikli-araclar|kismi
+M|R5
+VE|R5 90 kW (120 HP)|E|R5 E-Tech|kw=90;hp=120;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye resmî sayfası
+VE|R5 110 kW (150 HP)|E|R5 E-Tech|kw=110;hp=150;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Megane
+VE|Megane E-Tech 160 kW (220 HP)|E|Megane E-Tech|kw=160;hp=220;drive=FWD;note=Tek ön motor||BEP CAR Elektrikli Motor Raporu (15.12.2026): Türkiye versiyonu
+B|Rolls-Royce|otomobil,elektrikli-araclar|kismi
+M|Spectre
+VE|Spectre|E|Spectre|kw=430;drive=AWD;note=Çift motor, toplam sistem gücü||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|Black Badge Spectre|E|Spectre|kw=485;drive=AWD;note=Çift motor, toplam sistem gücü||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|SEAT|otomobil,elektrikli-araclar|kismi
+M|Mii Electric
+VE|Mii electric 61 kW (83 HP)|E|Mii electric|kw=61;hp=83;drive=FWD||BEP CAR Elektrikli Motor Raporu (15.12.2026): geçmiş Avrupa ürünü
+B|Smart|otomobil,suv,elektrikli-araclar|kismi
+M|#1
+VE|#1 tek motor 200 kW (RWD)|E|#1|kw=200;drive=RWD||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+VE|BRABUS|E|#1|kw=315;drive=AWD;note=Çift motor||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|TOGG|otomobil,suv,elektrikli-araclar|kismi
+M|T10X
+VE|V1 RWD Standart Menzil;V2 RWD Standart Menzil;V1 RWD Uzun Menzil;V2 RWD Uzun Menzil|E|T10X|kw=160;hp=218;drive=RWD;note=Tek motor
+VE|V2 4More Obsidiyen|E|T10X|kw=320;hp=435;drive=AWD;note=Çift motor
+M|T10F
+VE|V1 RWD Standart Menzil;V1 RWD Uzun Menzil;V2 RWD Uzun Menzil|E|T10F|kw=160;hp=218;drive=RWD;note=Tek motor
+VE|V2 4More|E|T10F|kw=320;hp=435;drive=AWD;note=Çift motor
+B|The London Taxi|otomobil|modeller
+M|LEVC TX
+GG|LEVC TX,2018,-,Taksi
+VE|LEVC TX (EREV)|P|LEVC TX|kw=110;note=Elektrikli tahrik motoru + 1.5 litre benzinli menzil uzatıcı jeneratör (EREV); saf BEV değildir||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Mikro araçlar (üretici teknik sayfasında güç açıkça verilenler; M1 otomobil değildir)
+B|Volta|elektrikli-araclar,kamyonet|modeller
+M|EV1
+GG|EV1,?,?,Mikro
+VE|EV1 2.0 kW|E|EV1|kw=2;note=72 V 58 Ah batarya; resmî kullanım kılavuzu||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Kuba|elektrikli-araclar|modeller
+M|Kuba City
+GG|Kuba City,?,?,Mikro
+VE|Kuba City 2.5 kW|E|Kuba City|kw=2.5;note=Nominal güç; üretici sayfasında maksimum 3.0 kW da belirtiliyor; 72 V 58 Ah||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Kuba M5
+GG|Kuba M5,?,?,Mikro
+VE|Kuba M5 2.5 kW|E|Kuba M5|kw=2.5;note=Fırçasız motor; 72 V 58 Ah||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Yuki|elektrikli-araclar|modeller
+M|Amy Lithium
+GG|Amy Lithium,?,?,Mikro
+VE|Amy Lithium 4.0 kW|E|Amy Lithium|kw=4;note=DC motor; 72 V 100 Ah||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+M|Hector Pro
+GG|Hector Pro,?,?,Mikro
+VE|Hector Pro 4.0 kW|E|Hector Pro|kw=4;note=DC motor; 72 V 100 Ah||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+B|Regal Raptor|elektrikli-araclar,ozel-amacli-araclar|modeller
+M|K3-KLS
+GG|K3-KLS,?,?,Mikro
+VE|K3-KLS 2.1 kW|E|K3-KLS|kw=2.1;note=Fırçasız motor; 72 V 23 Ah||BEP CAR Elektrikli Motor Raporu (15.12.2026)
+# ---- Benzinli/dizel/hibrit raporundaki modele bağlı Türkiye 2026 örnekleri
+B|Toyota|otomobil|kismi
+M|Corolla
+VE|1.5 (125 HP)|B|Corolla E210|cc=1500;hp=125||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye sayfası örneği
+VE|1.8 Hybrid (140 HP)|H|Corolla E210|cc=1800;hp=140;note=Toplam sistem gücü||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye sayfası örneği
+B|Hyundai|otomobil,suv|kismi
+M|i20
+VE|1.0 T-GDi 90 PS|B|i20 BC3|cc=1000;ps=90||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye örneği
+VE|1.2 MPI|B|i20 BC3|cc=1200||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye örneği
+M|Tucson
+VE|1.6 T-GDi 150 PS|B|Tucson NX4|cc=1600;ps=150||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye örneği
+VE|1.6 T-GDi HEV|H|Tucson NX4|cc=1600||BEP CAR Otomobil Motor Raporu (15.12.2026): HEV seçeneği (güç değeri raporda yok)
+VE|1.6 T-GDi PHEV|P|Tucson NX4|cc=1600||BEP CAR Otomobil Motor Raporu (15.12.2026): PHEV seçeneği (güç değeri raporda yok)
+B|Škoda|otomobil,suv|kismi
+M|Octavia
+VE|1.5 TSI mHEV 150 PS|H|Octavia IV|cc=1500;ps=150;note=Mild hybrid||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 örneği
+VE|2.0 TSI 265 PS|B|Octavia IV|cc=2000;ps=265||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 örneği
+M|Kodiaq
+VE|1.5 TSI mHEV 150 PS|H|Kodiaq II|cc=1500;ps=150;note=Mild hybrid||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 örneği
+VE|2.0 TSI 265 PS|B|Kodiaq II|cc=2000;ps=265||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 örneği
+B|Kia|otomobil,suv|kismi
+M|Sportage
+VE|1.6 T-GDi 150 PS|B|Sportage NQ5|cc=1600;ps=150;note=DCT şanzıman||BEP CAR Otomobil Motor Raporu (15.12.2026): 2026 Türkiye listesi

@@ -209,3 +209,35 @@ describe('yönetim: katalog işlemleri', () => {
     expect(r3.errors.length).toBeGreaterThan(0); expect(h.col('vehicleModels').size).toBe(count)
   })
 })
+
+describe('motor / güç bilgisi', () => {
+  const v = (id: string) => (data.variants as any[]).find((x) => x.id === id)
+  it('raporlardaki güç, çekiş ve hacim bilgileri sürümlere işlenmiştir; mevcut doğrulama korunur', () => {
+    const c = v('mini-countryman-electric-countryman-electric-u25--countryman-e')
+    expect(c).toMatchObject({ powerKw: 150, drive: 'FWD', verified: true })                 // önceden doğrulanmış kayıt güç bilgisi aldı, doğrulaması korundu
+    expect(v('togg-t10x-t10x--v2-4more-obsidiyen')).toMatchObject({ powerKw: 320, powerHp: 435, drive: 'AWD', verified: true })
+    expect(v('hyundai-inster-inster--inster-uzun-menzil-85-5-kw')).toMatchObject({ powerKw: 85.5, batteryKwh: 49 })
+    expect(v('hyundai-inster-inster--inster-uzun-menzil-85-5-kw').verified).toBeFalsy()          // rapor kaynaklı değerler doğrulanmış sayılmaz
+    expect(v('toyota-corolla-corolla-e210--1-8-hybrid-140-hp')).toMatchObject({ fuelType: 'Hibrit', engineCc: 1800, powerHp: 140 })
+    // sayısal alanlar gerçekten sayı olmalı
+    for (const x of data.variants as any[]) for (const k of ['powerKw', 'powerHp', 'powerPs', 'engineCc', 'batteryKwh']) if (x[k] !== undefined) expect(typeof x[k]).toBe('number')
+  })
+  it('formda sürüm seçilince boş motor gücü alanı katalogdan dolar', async () => {
+    const user = u()
+    render(<MemoryRouter initialEntries={['/admin/araclar/yeni']}><Routes><Route path="/admin/araclar/yeni" element={<VehicleForm />} /></Routes></MemoryRouter>)
+    const pick = async (label: RegExp, option: string | RegExp) => {
+      await user.click(await screen.findByRole('button', { name: label })); await user.click(within(await screen.findByRole('listbox')).getByRole('option', { name: option }))
+      await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    }
+    await pick(/^Kategori/, 'SUV'); await pick(/^Marka/, 'MINI')
+    await waitFor(() => expect((screen.getByRole('button', { name: /^Model/ }) as HTMLButtonElement).disabled).toBe(false))
+    await pick(/^Model/, 'Countryman Electric'); await pick(/^Nesil/, /^Countryman Electric/); await pick(/^Motor/, 'Countryman E')
+    await user.click(screen.getByRole('button', { name: '2. Teknik' }))
+    expect((screen.getByLabelText('Motor gücü (HP)') as HTMLInputElement).value).toBe('204')        // 150 kW × 1,3596
+    // yönetici değeri elle değiştirirse yeniden seçimde üzerine yazılmaz
+    await user.clear(screen.getByLabelText('Motor gücü (HP)')); await user.type(screen.getByLabelText('Motor gücü (HP)'), '999')
+    await user.click(screen.getByRole('button', { name: '1. Kimlik' })); await pick(/^Motor/, 'Countryman SE ALL4')
+    await user.click(screen.getByRole('button', { name: '2. Teknik' }))
+    expect((screen.getByLabelText('Motor gücü (HP)') as HTMLInputElement).value).toBe('999')
+  }, 60000)
+})

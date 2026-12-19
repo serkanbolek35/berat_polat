@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import type { VehicleImage } from '../types'
+import { imgUrl } from '../lib/media'
 
 interface Props { images: VehicleImage[]; index: number; alt: string; onIndex: (i: number) => void; onClose: () => void }
 
@@ -43,7 +44,7 @@ export default function Lightbox({ images, index, alt, onIndex, onClose }: Props
         </div>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-        <img src={images[index].url} alt={`${alt} fotoğraf ${index + 1}`} onClick={toggle} draggable={false}
+        <img src={imgUrl(images[index].url, 1600)} alt={`${alt} fotoğraf ${index + 1}`} onClick={toggle} draggable={false}
           className={`max-h-full max-w-full select-none object-contain transition-transform duration-200 ${zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
           style={{ transform: zoom ? 'scale(2.2)' : 'none', transformOrigin: origin }} />
         {n > 1 && <>
@@ -54,7 +55,7 @@ export default function Lightbox({ images, index, alt, onIndex, onClose }: Props
       {n > 1 && (
         <ul className="flex gap-2 overflow-x-auto p-3">
           {images.map((im, k) => <li key={im.path}><button onClick={() => { setZoom(false); onIndex(k) }} aria-label={`Fotoğraf ${k + 1}`} aria-current={k === index}
-            className={`block overflow-hidden rounded-lg border-2 ${k === index ? 'border-accent' : 'border-transparent opacity-70'}`}><img src={im.url} alt="" className="h-14 w-20 object-cover" /></button></li>)}
+            className={`block overflow-hidden rounded-lg border-2 ${k === index ? 'border-accent' : 'border-transparent opacity-70'}`}><img src={imgUrl(im.url, 240)} alt="" className="h-14 w-20 object-cover" /></button></li>)}
         </ul>
       )}
     </div>

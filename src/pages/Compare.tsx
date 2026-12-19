@@ -5,6 +5,7 @@ import { useTitle } from '../hooks/useTitle'
 import { formatKm, formatPrice, vehiclePath } from '../lib/format'
 import { Empty, Skeletons } from '../components/States'
 import type { Vehicle } from '../types'
+import { imgUrl } from '../lib/media'
 
 const rows: [string, (v: Vehicle) => string | number | undefined][] = [
   ['Fiyat', (v) => (v.status === 'sold' ? 'Satıldı' : formatPrice(v))], ['Model yılı', (v) => v.year], ['Kilometre', (v) => formatKm(v.mileage)],
@@ -37,7 +38,7 @@ export default function Compare() {
               <thead><tr><td className="w-36 bg-paper p-4" />
                 {list.map((v) => (
                   <th key={v.id} scope="col" className="bg-paper p-4 text-left align-top">
-                    {v.images[0] && <img src={v.images[0].url} alt="" className="mb-3 aspect-[4/3] w-full rounded-xl object-cover" />}
+                    {v.images[0] && <img src={imgUrl(v.images[0].url, 640)} alt="" className="mb-3 aspect-[4/3] w-full rounded-xl object-cover" />}
                     <Link to={vehiclePath(v)} className="text-base font-semibold hover:text-accent-deep">{v.title}</Link>
                     <button className="mt-2 block text-xs font-normal underline" onClick={() => toggle(v.id)}>Karşılaştırmadan çıkar</button>
                   </th>))}</tr></thead>

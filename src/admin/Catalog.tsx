@@ -21,6 +21,7 @@ function RecordForm({ kind, initial, ctx, onSave, onCancel }: { kind: Kind; init
   const set = (k: string, val: unknown) => setV((o) => ({ ...o, [k]: val }))
   const num = (k: string, label: string) => <label className="block text-xs font-medium">{label}<input className="input mt-1" inputMode="numeric" value={v[k] ?? ''} onChange={(e) => set(k, e.target.value === '' ? null : Number(e.target.value.replace(/\D/g, '')))} /></label>
   const toggle = (k: string, id: string) => { const cur: string[] = v[k] ?? []; set(k, cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]) }
+  const dec = (k: string, label: string) => <label className="block text-xs font-medium">{label}<input className="input mt-1" type="number" step="any" min="0" value={v[k] ?? ''} onChange={(e) => set(k, e.target.value === '' ? null : Number(e.target.value))} /></label>
   const pkgVariants = kind === 'package' && v.generationId ? ctx.variants.filter((x) => x.generationId === v.generationId && x.isActive !== false) : []
 
   const submit = async (e: FormEvent) => {
@@ -39,7 +40,12 @@ function RecordForm({ kind, initial, ctx, onSave, onCancel }: { kind: Kind; init
       )}
       {kind === 'category' && num('order', 'Sıra')}
       {kind === 'generation' && <><label className="block text-xs font-medium">Kasa tipi<input className="input mt-1" value={v.bodyType ?? ''} onChange={(e) => set('bodyType', e.target.value)} /></label>{num('startYear', 'Başlangıç yılı')}{num('endYear', 'Bitiş yılı (üretimdeyse boş)')}</>}
-      {kind === 'variant' && <label className="block text-xs font-medium">Yakıt<select className="input mt-1" value={v.fuelType ?? ''} onChange={(e) => set('fuelType', e.target.value)}><option value="">Seçin</option>{fuels.map((f) => <option key={f}>{f}</option>)}</select></label>}
+      {kind === 'variant' && <>
+        <label className="block text-xs font-medium">Yakıt<select className="input mt-1" value={v.fuelType ?? ''} onChange={(e) => set('fuelType', e.target.value)}><option value="">Seçin</option>{fuels.map((f) => <option key={f}>{f}</option>)}</select></label>
+        <label className="block text-xs font-medium">Çekiş<select className="input mt-1" value={v.drive ?? ''} onChange={(e) => set('drive', e.target.value || null)}><option value="">Belirtilmemiş</option>{['FWD', 'RWD', 'AWD', '4WD'].map((d) => <option key={d}>{d}</option>)}</select></label>
+        {dec('engineCc', 'Motor hacmi (cc)')}{dec('powerHp', 'Güç (HP)')}{dec('powerPs', 'Güç (PS)')}{dec('powerKw', 'Güç (kW)')}{dec('batteryKwh', 'Batarya (kWh)')}
+        <p className="text-xs text-neutral-600 sm:col-span-2">Bilmediğiniz değeri boş bırakın; tahmin yazmayın. Hibritte toplam sistem gücünü kullanın.</p>
+      </>}
       {kind === 'package' && <>
         <label className="block text-xs font-medium">Nesil<select className="input mt-1" value={v.generationId ?? ''} onChange={(e) => { set('generationId', e.target.value || null); set('variantIds', []) }}><option value="">Tüm nesiller (yıl aralığıyla)</option>{ctx.generations.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
         <label className="block text-xs font-medium">Pazar<input className="input mt-1" placeholder="TR" value={v.market ?? ''} onChange={(e) => set('market', e.target.value || null)} /></label>
@@ -173,7 +179,7 @@ export default function Catalog() {
           </div>
           <Section kind="model" title={`Modeller${brand ? ` – ${brand.name}` : ''}`} rows={c.models.filter((m) => m.brandId === brandId) as Rec[]} searchable ctx={ctx} parentOk={!!brandId} parentHint="Model eklemek için yukarıdan marka seçin." run={run} createExtra={{ brandId }} meta={(r) => ((r as Model).categoryIds ?? []).map(catName).join(', ')} />
           <Section kind="generation" title="Nesiller / şasi kodları" rows={gens as Rec[]} ctx={ctx} parentOk={!!modelId} parentHint="Nesil eklemek için model seçin." run={run} createExtra={{ brandId, modelId }} meta={(r) => [years(r), (r as Generation).bodyType].filter(Boolean).join(' · ')} />
-          <Section kind="variant" title="Motor / sürümler" rows={vars as Rec[]} ctx={ctx} parentOk={!!genId} parentHint="Sürüm eklemek için nesil seçin." run={run} createExtra={{ brandId, modelId, generationId: genId }} meta={(r) => (r as Variant).fuelType ?? ''} />
+          <Section kind="variant" title="Motor / sürümler" rows={vars as Rec[]} ctx={ctx} parentOk={!!genId} parentHint="Sürüm eklemek için nesil seçin." run={run} createExtra={{ brandId, modelId, generationId: genId }} meta={(r) => { const x = r as Variant; return [x.fuelType, x.powerKw ? `${x.powerKw} kW` : x.powerHp ? `${x.powerHp} HP` : x.powerPs ? `${x.powerPs} PS` : '', x.engineCc ? `${x.engineCc} cc` : '', x.batteryKwh ? `${x.batteryKwh} kWh` : '', x.drive].filter(Boolean).join(' · ') }} />
           <Section kind="package" title="Paketler / donanım seviyeleri" rows={pkgs as Rec[]} ctx={ctx} parentOk={!!modelId} parentHint="Paket eklemek için model seçin." run={run} createExtra={{ brandId, modelId }}
             meta={(r) => [(r as Pkg).generationId ? gens.find((g) => g.id === (r as Pkg).generationId)?.name : 'tüm nesiller', years(r), (r as Pkg).market].filter(Boolean).join(' · ')} />
         </div>

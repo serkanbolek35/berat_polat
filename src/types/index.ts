@@ -2,7 +2,8 @@ import type { Timestamp } from 'firebase/firestore'
 
 export type VehicleStatus = 'draft' | 'published' | 'reserved' | 'sold' | 'archived'
 
-export interface VehicleImage { url: string; path: string }
+/** path: Cloudinary public_id veya Firebase Storage yolu; provider yoksa Firebase kabul edilir (eski kayıtlar). */
+export interface VehicleImage { url: string; path: string; provider?: 'cloudinary' | 'firebase' }
 
 export interface Vehicle {
   id: string

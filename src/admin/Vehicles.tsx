@@ -4,6 +4,7 @@ import { useAllVehicles } from './useAdminData'
 import { changeStatus, duplicateVehicle, editSale, removeVehicle, setFeatured } from '../lib/vehicleOps'
 import { formatDate, formatPrice, vehiclePath } from '../lib/format'
 import type { Vehicle, VehicleStatus } from '../types'
+import { imgUrl } from '../lib/media'
 
 const labels: Record<VehicleStatus, string> = { draft: 'Taslak', published: 'Yayında', reserved: 'Rezerve', sold: 'Satıldı', archived: 'Arşiv' }
 const tabs: [string, string][] = [['', 'Tümü'], ...Object.entries(labels)]
@@ -55,7 +56,7 @@ export default function Vehicles() {
         <ul className="mt-2 space-y-3">
           {rows.map((v) => (
             <li key={v.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4">
-              {v.images[0] ? <img src={v.images[0].url} alt="" className="h-16 w-24 rounded-lg object-cover" /> : <div className="grid h-16 w-24 place-items-center rounded-lg bg-paper text-xs text-neutral-500">Foto yok</div>}
+              {v.images[0] ? <img src={imgUrl(v.images[0].url, 240)} alt="" className="h-16 w-24 rounded-lg object-cover" /> : <div className="grid h-16 w-24 place-items-center rounded-lg bg-paper text-xs text-neutral-500">Foto yok</div>}
               <div className="min-w-[200px] flex-1">
                 <p className="font-semibold">{v.title || 'Başlıksız taslak'} {v.featured && <span className="ml-1 rounded-full bg-[#ffe8d9] px-2 py-0.5 text-xs text-[#9a3412]">Öne çıkan</span>}</p>
                 <p className="text-sm text-neutral-600">{v.listingNo} · {labels[v.status]} · {v.price ? formatPrice(v) : 'Fiyat yok'}{v.status === 'sold' && ` · Satış: ${formatDate(v.soldAt)}`}</p>
